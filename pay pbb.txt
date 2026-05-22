@@ -1,0 +1,660 @@
+20260414 10:27:03.650|[http-nio-8080-exec-71]|c.a.b.a.p.s.a.GenericEngineAdapter|traceId=939e977b17f8269e|INFO |>> engine url [http://smb-paymentservice:9006/engine-api/payment/v1/multiSofPayment/getPaymentConfirmation/{processType}/{locale}] request [com.adidata.bjb.app.plugin.service.adapter.model.pbb.PBBConfirmationRequest@40401ba8[parent=23,payeeCode=BPT0052,payeeName=PEMKAB SUKABUMI/PL RATU,tahun=2026,custNo=320413000804400200,amount=57697.0,adminFee=2500.0,totalPayment=60197.0,serviceCode=1,accFromList=[com.adidata.bjb.app.plugin.service.adapter.model.common.SourceOfFund@cccdf090],metadata=com.adidata.bjb.app.plugin.service.adapter.model.common.Metadata@9e27ada4[datetime=2026-04-14T10:27:03.650Z,deviceId=56c01e01674ade1e,devicePlatform=Android,deviceOSVersion=34,deviceType=SM-A546E,latitude=-6.9671398,longitude=106.8700513,appId=4,appVersion=1.0,location=<null>],executionType=0,dateTrx=<null>,recDateInitiate=<null>,recDateExpire=<null>,recMode=<null>,recParam=<null>,refNo=<null>,locale=<null>,processType=<null>,hpNo=6281563335730,refId=<null>,code=<null>,errors=<null>,status=<null>,successful=<null>,deviceType=<null>,serviceCode=<null>,pendingStatus=<null>]] 
+20260414 10:27:03.650|[http-nio-8080-exec-71]|c.a.b.a.p.PgiServiceFactory|traceId=939e977b17f8269e|INFO |get Plugin (PPBB): com.adidata.bjb.app.plugin.service.PaymentPBBPgiService@a62c0e27
+20260414 10:27:03.763|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|DEBUG|# Cek Validate #
+20260414 10:27:03.762|[http-nio-9006-exec-3]|c.a.m.c.PaymentMultiSofController|traceId=939e977b17f8269e|DEBUG|Service Code : 1
+20260414 10:27:03.769|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|DEBUG|checkAndloadUserInformation : userInformation + fix oar com.adidata.mb.entities.MbUserInformation@632e31b1[accounts=[com.adidata.mb.entities.MbAccountInformation@fbf25aef[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@7611f96[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@b71280d6[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016]],address1=<null>,address2=<null>,address3=<null>,address4=<null>,address5=<null>,cif=18JSZW,confirmNewPin=<null>,dateActivation=<null>,dateChangePin=Wed Apr 09 11:48:48 WIB 2025,dateLastLogin=Tue Apr 14 10:27:00 WIB 2026,dateOfBirth=<null>,dateRegistration=<null>,ecsVa=<null>,email=NAZDADARA8@GMAIL.COM,fcmToken=cTgOYh30QoejuB8xcPZvuf:APA91bGM1xLmXvBfSB108gxU3H08aUyhps6tgMIIRfCiI41nY5o5XwlHbg9ZEo44-U6dLtVCI-sIQYLT_8u9pvhoYKzogS2vjz3K37lYrGfFSWDbI_-NOqc,hpNo=6281563335730,isUePremium=0,lang=<null>,name=DARA NAZDA AMALI,newPin=<null>,nik=<null>,numFailedInputPin=<null>,oarStatus=0,pan=622011220011420298,pdpChat=<null>,pdpContent=<null>,pdpEmail=<null>,pdpStatus=Y,pin=801D4D2B493DCDA5D5933C4F3E817A1A9496E50FF186A63F2CF536676160333C,resetPin=0,segmentId=5,status=4,statusDataDonline=11,statusDataTrf=11,statusUe=<null>,uePassword=<null>,userAccount=<null>,userId=1253010731718016] 
+20260414 10:27:03.769|[http-nio-9006-exec-3]|c.a.m.d.M.getTotalByUserIdAndAccountNo|traceId=939e977b17f8269e|DEBUG|==>  Preparing: SELECT count(1) FROM mb_account_information WHERE user_id = ? and account_no = ? and status = 1
+20260414 10:27:03.761|[http-nio-9006-exec-3]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=939e977b17f8269e|DEBUG|>> AdminFee1 2500.0
+20260414 10:27:03.763|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|DEBUG|## code :251
+20260414 10:27:03.761|[http-nio-9006-exec-3]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=939e977b17f8269e|DEBUG|SourceOfFund 0142523671100
+20260414 10:27:03.765|[http-nio-9006-exec-3]|c.a.m.d.M.getAllUserInformation|traceId=939e977b17f8269e|DEBUG|==> Parameters: 6281563335730(String)
+20260414 10:27:03.762|[http-nio-9006-exec-3]|c.a.m.c.PaymentMultiSofController|traceId=939e977b17f8269e|DEBUG|>>> Jumlah Bulan = null
+20260414 10:27:03.769|[http-nio-9006-exec-3]|c.a.m.u.ValidatorServiceImpl|traceId=939e977b17f8269e|INFO |Executing validation based on validators 
+20260414 10:27:03.762|[http-nio-9006-exec-3]|c.a.m.c.PaymentMultiSofController|traceId=939e977b17f8269e|DEBUG|>> conf pt: 1, ui: com.adidata.mb.entities.MbUserInformation@ee52fdbc[accounts=<null>,address1=<null>,address2=<null>,address3=<null>,address4=<null>,address5=<null>,cif=<null>,confirmNewPin=<null>,dateActivation=<null>,dateChangePin=<null>,dateLastLogin=<null>,dateOfBirth=<null>,dateRegistration=<null>,ecsVa=<null>,email=<null>,fcmToken=<null>,hpNo=6281563335730,isUePremium=<null>,lang=<null>,name=<null>,newPin=<null>,nik=<null>,numFailedInputPin=<null>,oarStatus=<null>,pan=<null>,pdpChat=<null>,pdpContent=<null>,pdpEmail=<null>,pdpStatus=<null>,pin=<null>,resetPin=<null>,segmentId=<null>,status=<null>,statusDataDonline=<null>,statusDataTrf=<null>,statusUe=<null>,uePassword=<null>,userAccount=<null>,userId=<null>]
+20260414 10:27:03.769|[http-nio-9006-exec-3]|c.a.m.u.ValidatorServiceImpl|traceId=939e977b17f8269e|DEBUG|Retrived validators [com.adidata.mb.validations.PaymentMultiSourceValidation@ba63b200, com.adidata.mb.validations.PMSLimitValidation@6db5081d], for: PaymentMultiSofServiceImpl.getPaymentConfirmation
+20260414 10:27:03.763|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|DEBUG|this is a secure method
+20260414 10:27:03.761|[http-nio-9006-exec-3]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=939e977b17f8269e|WARN |>>> Mobile Request Amount : 60197.0
+20260414 10:27:03.769|[http-nio-9006-exec-3]|c.a.m.d.M.getAllUserInformation|traceId=939e977b17f8269e|DEBUG|<==      Total: 1
+20260414 10:27:03.763|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|DEBUG|is kkpd user ? null
+20260414 10:27:03.763|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|INFO |Generate refNo 0444173614135744. 
+20260414 10:27:03.770|[http-nio-9006-exec-3]|c.a.m.v.PaymentMultiSourceValidation|traceId=939e977b17f8269e|DEBUG|>> [1253010731718016] && [0142523671100] = [1]
+20260414 10:27:03.765|[http-nio-9006-exec-3]|c.a.m.d.M.getAllUserInformation|traceId=939e977b17f8269e|DEBUG|==>  Preparing: SELECT ui.user_id, ui.hp_no, ui.cif, ui.date_last_login, ui.oar_status, ui.name, ui.pin, ui.segment_id, ui.date_change_pin, ui.STATUS_SYNC_DATA_TRF, ui.STATUS_SYNC_DATA_DONLINE, ai.user_id account_user_id, ai.account_no, ai.primary_indicator, ai.account_type, ai.name account_name, ai.product_code, ai.is_ue_premium, c.currency_code, c.iso_currency_id, p.name product_name, p.service_code, ui.status, ui.date_inserted, ui.ue_password, ui.status_ue, ui.reset_pin, ui.email, ui.pan, ui.ecs_va, ui.fcm_token, ui.pdp_status FROM mb_user_information ui LEFT JOIN mb_account_information ai ON ai.user_id = ui.user_id AND ai.status = 1 LEFT JOIN ge_product p ON p.product_code = ai.product_code and p.currency_code = ai.currency_code LEFT JOIN ge_currency c ON c.currency_code = ai.currency_code WHERE ui.hp_no = ?
+20260414 10:27:03.762|[http-nio-9006-exec-3]|c.a.m.c.PaymentMultiSofController|traceId=939e977b17f8269e|DEBUG|>>> Tahun = 2026
+20260414 10:27:03.761|[http-nio-9006-exec-3]|c.a.m.c.PaymentMultiSofController|traceId=939e977b17f8269e|DEBUG|>> getPaymentConfirmation pt/loc/req: 1/0/com.adidata.mb.controller.model.PMSConfirmationRequest@21467f86[accFrom=<null>,accFromList=[com.adidata.mb.controller.model.SourceOfFund@bd395546[accountNo=0142523671100,accountType=S,amount=60197.0,currencyCode=IDR,productCode=EA,productName=Tabungan Tandamata]],adminFee=2500.0,amount=57697.0,custNo=320413000804400200,dateTrx=<null>,executionType=0,hpNo=6281563335730,jumlahBulan=<null>,maxPayment=<null>,metadata=com.adidata.mb.services.client.ue.RequestMetadata@be257170,nominal=<null>,nop=<null>,parent=23,payeeCode=BPT0052,payeeName=PEMKAB SUKABUMI/PL RATU,recDateExpire=<null>,recDateInitiate=<null>,recMode=<null>,recParam=<null>,serviceCode=1,tahun=2026,accessToken=<null>,otp=<null>,otpRefNo=<null>,pin=<null>]
+20260414 10:27:03.763|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|INFO |checkAndloadUserInformation : hpNo 6281563335730
+20260414 10:27:03.763|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|INFO |processType: 1
+20260414 10:27:03.770|[http-nio-9006-exec-3]|c.a.m.d.M.getTotalByUserIdAndAccountNo|traceId=939e977b17f8269e|DEBUG|<==      Total: 1
+20260414 10:27:03.762|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|DEBUG|First argument's value: [Module Code: null, Action Code: null, UserID: null, Status: null, Status Result: null, Skip Validation: false, Skip Execution: false, Result Code: null, Reference No: null]@769be295
+20260414 10:27:03.762|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|DEBUG|aop ----- begin
+20260414 10:27:03.769|[http-nio-9006-exec-3]|c.a.m.d.M.getTotalByUserIdAndAccountNo|traceId=939e977b17f8269e|DEBUG|==> Parameters: 1253010731718016(String), 0142523671100(String)
+20260414 10:27:03.769|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|INFO |checkAndValidateBefore input [Module Code: PaymentMultiSofServiceImpl.getPaymentConfirmation, Action Code: 251, UserID: 1253010731718016, Status: null, Status Result: null, Skip Validation: false, Skip Execution: false, Result Code: null, Reference No: 0444173614135744]@769be295
+20260414 10:27:04.276|[http-nio-9006-exec-3]|c.a.m.d.P.getMultisofSumAmountTodayPayment|traceId=939e977b17f8269e|DEBUG|==>  Preparing: Select NVL(ROUND(SUM(total_payment),0),'0') as total_payment from MB_MULTISOF_ESCROW_PAYMENT where user_id =? and status_confirm =3 and response_code IN ('00', '0000') and TRUNC(date_payment) = TRUNC(SYSDATE)
+20260414 10:27:03.771|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|INFO |>>> User Segment : 5
+20260414 10:27:04.282|[http-nio-9006-exec-3]|c.a.m.d.P.getMultisofSumAmountTodayPayment|traceId=939e977b17f8269e|DEBUG|<==      Total: 1
+20260414 10:27:04.276|[http-nio-9006-exec-3]|c.a.m.d.P.getSumAmountTodayPayment|traceId=939e977b17f8269e|DEBUG|<==      Total: 1
+20260414 10:27:03.773|[http-nio-9006-exec-3]|c.a.m.d.P.getSumAmountTodayPayment|traceId=939e977b17f8269e|DEBUG|==>  Preparing: Select NVL(ROUND(SUM(total_payment),0),'0') as total_payment from mb_payment where user_id =? and status_confirm =3 and response_code ='00' and TRUNC(date_payment) = TRUNC(SYSDATE)
+20260414 10:27:04.276|[http-nio-9006-exec-3]|c.a.m.d.P.getMultisofSumAmountTodayPayment|traceId=939e977b17f8269e|DEBUG|==> Parameters: 1253010731718016(String)
+20260414 10:27:03.771|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|INFO |Limit Validation appMessage : [Module Code: PaymentMultiSofServiceImpl.getPaymentConfirmation, Action Code: 251, UserID: 1253010731718016, Status: null, Status Result: null, Skip Validation: false, Skip Execution: false, Result Code: null, Reference No: 0444173614135744]@769be295
+20260414 10:27:03.773|[http-nio-9006-exec-3]|c.a.m.d.P.getSumAmountTodayPayment|traceId=939e977b17f8269e|DEBUG|==> Parameters: 1253010731718016(String)
+20260414 10:27:04.282|[http-nio-9006-exec-3]|c.a.m.d.P.getSuccessCount|traceId=939e977b17f8269e|DEBUG|==>  Preparing: Select count(*) from mb_payment where user_id = ? and status_confirm ='3' and response_code IN ('00', '0000') and TRUNC(DATE_PAYMENT) = TRUNC(SYSDATE)
+20260414 10:27:04.282|[http-nio-9006-exec-3]|c.a.m.d.P.getSuccessCount|traceId=939e977b17f8269e|DEBUG|==> Parameters: 1253010731718016(String)
+20260414 10:27:05.305|[http-nio-8080-exec-71]|c.a.b.a.p.s.a.GenericEngineAdapter|traceId=939e977b17f8269e|INFO |>> engine response [<200,{"refNo":"0444173614135744","accFromList":[{"accountNo":"0142523671100","accountType":"S    ","productCode":"EA","productName":"Tabungan Tandamata","currencyCode":"IDR","amount":60197.0}],"parent":"23","payeeCode":"BPT0052","payeeName":"PEMKAB SUKABUMI/PL RATU","accFrom":"0142523671100","custNo":"320413000804400200","custName":"ENEN","adminFee":2500.0,"totalPayment":60197.00,"maxPayment":0.00,"executionType":0,"amountPayment":57697.00,"statusTransaction":0,"kotaKab":"PEMKAB SUKABUMI/PL RATU","denda":0.0,"datePayment":1776137224795,"tahun":"2026","diskon":0.0,"lokasi":"JL WANGUN  - WANGUNREJA NYALINDUNG JAWA BARAT","luasTanah":"1457","luasBangunan":"0","tahunTunggak":"2026","jumlahBulan":0,"serviceCode":"1","expDate":"","groupId":"","groupName":"","description":"","collectorName":"","collectorHp":"","totalNop":""},[Server-Timing:"intid;desc=05c5f59066779e45", Set-Cookie:"JSESSIONID=212FEF7838BEAA8B297022B2164CED3C; Path=/; HttpOnly", X-Content-Type-Options:"nosniff", X-XSS-Protection:"1; mode=block", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Type:"application/json", Transfer-Encoding:"chunked", Date:"Tue, 14 Apr 2026 03:27:05 GMT", Keep-Alive:"timeout=8", Connection:"keep-alive"]>]
+20260414 10:27:05.306|[http-nio-8080-exec-71]|c.a.b.a.p.s.a.GenericEngineAdapter|traceId=939e977b17f8269e|INFO |>> engine response [com.adidata.bjb.app.plugin.service.adapter.model.pbb.PBBConfirmationResponse@f41dba3c[accFromList=[com.adidata.bjb.app.plugin.service.adapter.model.common.SourceOfFund@eedebd33],custNo=320413000804400200,custName=ENEN,parent=23,payeeCode=BPT0052,payeeName=PEMKAB SUKABUMI/PL RATU,tahun=2026,amountPayment=57697.0,denda=0.0,diskon=0.0,adminFee=2500.0,totalPayment=60197.0,lokasi=JL WANGUN  - WANGUNREJA NYALINDUNG JAWA BARAT,luasTanah=1457,luasBangunan=0,kelurahan=<null>,kotaKab=PEMKAB SUKABUMI/PL RATU,kecamatan=<null>,retrievalRefNo=<null>,statusTransaction=0,datePayment=Tue Apr 14 10:27:04 WIB 2026,serviceCode=1,njopBumi=<null>,njopBangunan=<null>,njopTKP=<null>,expiredDate=<null>,expDate=,jumlahTunggakan=0,jumlahTagihan=0,groupId=,groupName=,desc=<null>,collectorName=,collectorHp=,payCode=<null>,jmlNop=0,ntbNo=<null>,ntpNo=<null>,description=,totalNop=0,tahunTunggak=2026,refNo=0444173614135744,locale=0,processType=<null>,hpNo=<null>,refId=<null>,code=<null>,errors=<null>,status=<null>,successful=true,deviceType=<null>,serviceCode=<null>,pendingStatus=false]]
+20260414 10:27:05.306|[http-nio-8080-exec-71]|c.a.b.a.p.s.PaymentPBBPgiService|traceId=939e977b17f8269e|INFO |[6281563335730] pgi response [PPBB:!:3:!:0444173614135744:!:Nama NOP:#:ENEN:#:Tahun Pajak:#:2026:#:Lokasi:#:JL WANGUN  - WANGUNREJA NYALINDUNG JAWA BARAT:#:Luas Tanah:#:1457:#:Luas Bangunan:#:0:#:Jumlah Bayar:#:Rp 57.697,00:#:Denda:#:Rp 0,00:#:Diskon:#:Rp 0,00:#:Biaya Admin:#:Rp 2.500,00:#:Tunggak Tahun:#:2026:!:0142523671100:#:S    :%:Tabungan Tandamata:#:EA:#:IDR:#:60197.00:!:Tanggal Transaksi:#:<span style='color: #ff0000;'>Anda memilih <strong>transaksi segera</strong></span>:#:Tanggal:#:14 April 2026:!:57697.00:!:2500.00:!:60197.00:!:IDR]
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|INFO |Transfer Amount : 57697
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|INFO |Limit Validation inputAmount : 57697
+20260414 10:27:04.785|[http-nio-9006-exec-3]|c.a.m.d.P.getMultisofSuccessCount|traceId=939e977b17f8269e|DEBUG|==> Parameters: 1253010731718016(String)
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|INFO |Limit Validation userTotalDailyAllTransaction : 0
+20260414 10:27:04.792|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|DEBUG|>>> Count : 0
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|INFO |Limit Validation accumulatedDailyPerTrxType : 0
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|INFO |Limit Validation freqLimit : 10
+20260414 10:27:04.785|[http-nio-9006-exec-3]|c.a.m.d.P.getSuccessCount|traceId=939e977b17f8269e|DEBUG|<==      Total: 1
+20260414 10:27:04.785|[http-nio-9006-exec-3]|c.a.m.d.P.getMultisofSuccessCount|traceId=939e977b17f8269e|DEBUG|==>  Preparing: Select count(*) from MB_MULTISOF_ESCROW_PAYMENT where user_id = ? and status_confirm ='3' and response_code IN ('00', '0000') and TRUNC(DATE_PAYMENT) = TRUNC(SYSDATE)
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|INFO |Limit Validation inputAmount : 57697
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|INFO |Limit AdminFee : 0
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|DEBUG|>> input amount: 57697.0
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|INFO |Transfer Count Frequency : 0
+20260414 10:27:04.792|[http-nio-9006-exec-3]|c.a.m.d.P.getMultisofSuccessCount|traceId=939e977b17f8269e|DEBUG|<==      Total: 1
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|INFO |>>> LimitSegment : com.adidata.mb.entities.MbLimitSegment@5ab89766[dailyLimit=99999999999,freqLimit=10,limitId=275,limitType=1,maxLimit=99999999999,minLimit=1,name=Group Pembayaran,segmentId=5,status=1,subTransactionType=PAYMENT,transactionType=105]
+20260414 10:27:05.289|[http-nio-9006-exec-3]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=939e977b17f8269e|DEBUG|Response [{
+  "refNo" : "0444173614135744",
+  "accFromList" : [ {
+    "accountNo" : "0142523671100",
+    "accountType" : "S    ",
+    "productCode" : "EA",
+    "productName" : "Tabungan Tandamata",
+    "currencyCode" : "IDR",
+    "amount" : 60197.0
+  } ],
+  "parent" : "23",
+  "payeeCode" : "BPT0052",
+  "payeeName" : "PEMKAB SUKABUMI/PL RATU",
+  "accFrom" : "0142523671100",
+  "custNo" : "320413000804400200",
+  "custName" : "ENEN",
+  "adminFee" : 2500.0,
+  "totalPayment" : 60197.00,
+  "maxPayment" : 0.00,
+  "executionType" : 0,
+  "amountPayment" : 57697.00,
+  "statusTransaction" : 0,
+  "kotaKab" : "PEMKAB SUKABUMI/PL RATU",
+  "denda" : 0.0,
+  "datePayment" : 1776137224795,
+  "tahun" : "2026",
+  "diskon" : 0.0,
+  "lokasi" : "JL WANGUN  - WANGUNREJA NYALINDUNG JAWA BARAT",
+  "luasTanah" : "1457",
+  "luasBangunan" : "0",
+  "tahunTunggak" : "2026",
+  "jumlahBulan" : 0,
+  "serviceCode" : "1",
+  "expDate" : "",
+  "groupId" : "",
+  "groupName" : "",
+  "description" : "",
+  "collectorName" : "",
+  "collectorHp" : "",
+  "totalNop" : ""
+}]
+20260414 10:27:04.795|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|DEBUG|>>> Account com.adidata.mb.entities.MbAccountInformation@fbf25aef[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@7611f96[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@b71280d6[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016]
+20260414 10:27:04.804|[http-nio-9006-exec-3]|c.a.m.d.S.getById|traceId=939e977b17f8269e|DEBUG|<==      Total: 1
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= Cust No		 : 320413000804400200 
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= Denda		 : 0 
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.d.P.insertPayment|traceId=939e977b17f8269e|DEBUG|<==    Updates: 1
+20260414 10:27:04.798|[http-nio-9006-exec-3]|c.a.m.b.i.PaymentBSIImpl|traceId=939e977b17f8269e|DEBUG|>>> Proc Code : [341019]
+20260414 10:27:04.802|[http-nio-9006-exec-3]|c.a.m.d.S.getById|traceId=939e977b17f8269e|DEBUG|==> Parameters: 14(Integer)
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= Bill Amount  	 : 57697 
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.a.i.LoggingServiceImpl|traceId=939e977b17f8269e|DEBUG|insert user activity with AccountNo (null) 
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|INFO |Payment confirm: 0444173614135744
+20260414 10:27:04.796|[http-nio-9006-exec-3]|c.a.m.d.M.getDetailParameter|traceId=939e977b17f8269e|DEBUG|==>  Preparing: select type, module, name, value, description, app_flag from ge_parameters where app_flag = ? and module = ? and name = ? order by module, name
+20260414 10:27:04.799|[http-nio-9006-exec-3]|o.p.c.c.ISO8583AccessorImpl|traceId=939e977b17f8269e|INFO |### mux is connected!
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= Customer Name	: ENEN 
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|DEBUG|2 Status 11 ResultCode 00 
+20260414 10:27:05.287|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|DEBUG|aop ----- applicationMessage [Module Code: PaymentMultiSofServiceImpl.getPaymentConfirmation, Action Code: 251, UserID: 1253010731718016, Status: 11, Status Result: 11, Skip Validation: false, Skip Execution: false, Result Code: 00, Reference No: 0444173614135744]@769be295
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|INFO |ft confirm14: 0444173614135744
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.d.U.insertUserActivity|traceId=939e977b17f8269e|DEBUG|==> Parameters: 0444173614135744(String), 1253010731718016(String), 251(String), null, 11(Byte), 11(Byte), 00(String), null, 736141357440(String), null, null, null, null, null, null, null
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|INFO |Max Daily Limit : 99999999999
+20260414 10:27:04.796|[http-nio-9006-exec-3]|c.a.m.b.i.PaymentBSIImpl|traceId=939e977b17f8269e|DEBUG|>>> Submit To Bank1 dummy Proc Code : 9999999
+20260414 10:27:04.799|[http-nio-9006-exec-3]|o.p.c.c.ClientAdapterImpl|traceId=939e977b17f8269e|INFO |ClientAdapterImpl.buildRequest() has resulted with this message      0200 027777  
+20260414 10:27:04.794|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|DEBUG|>>> Set Charging twb com.adidata.mb.entities.MbTransferWithinBank@3715dbe6[accMode=<null>,description=<null>,metadata=<null>,retrievalRefNo=<null>,toAccount=<null>,toBank=<null>,alias=<null>,dateTransfer=<null>,saveToTransferList=false,toAccountNo=<null>,toCurrency=<null>,toNameOwner=<null>,transactionType=<null>,account=<null>,adminFee=<null>,amount=<null>,mToken=<null>,pin=<null>,refNo=<null>,responseCode=<null>,statusConfirm=0,dateCreate=<null>,dateTrx=<null>,executionType=<null>,mainFlag=<null>,recDateExpire=<null>,recDateInitiate=<null>,recMode=<null>,recParam=<null>,relRefNo=<null>,taskId=<null>,taskStatus=<null>,transactionType=<null>,user=<null>] 
+20260414 10:27:04.795|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|DEBUG|paymentType 23
+20260414 10:27:04.799|[http-nio-9006-exec-3]|c.a.m.j.Iso8583AppClient|traceId=939e977b17f8269e|DEBUG|submit() called
+20260414 10:27:05.277|[http-nio-9006-exec-3]|o.p.c.i.q.ISOConnector|traceId=939e977b17f8269e|INFO |sendMessage(): response code 00
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.d.U.insertUserActivity|traceId=939e977b17f8269e|DEBUG|==>  Preparing: INSERT INTO mb_user_activity ( ref_no, user_id, activity_type, account_no, status, status_result, result_code, time_request, time_response, device_type, retrieval_ref_no, os, LATITUDE, LONGITUDE, device, device_name, app_id, version ) VALUES ( ?, ?, ?, ?, ?, ?, ?, sysdate, sysdate, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|INFO |ft confirm account>>>: com.adidata.mb.entities.MbAccountInformation@80e8bf75[accountNo=0142523671100,accountType=<null>,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@8d2803ce[buyRate=<null>,currencyCode=IDR,isoCurrencyId=<null>,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=<null>,product=com.adidata.mb.entities.Product@8670f8d3[currency=com.adidata.mb.entities.Currency@8d2803ce[buyRate=<null>,currencyCode=IDR,isoCurrencyId=<null>,name=<null>,sellRate=<null>],name=Tabungan Tandamata,productCode=EA,serviceCode=<null>,shortName=<null>],status=<null>,type=<null>,userId=<null>]
+20260414 10:27:04.796|[http-nio-9006-exec-3]|c.a.m.d.M.getDetailParameter|traceId=939e977b17f8269e|DEBUG|==> Parameters: 0(Integer), BJB_SMB(String), mb.maintenance.mode(String)
+20260414 10:27:04.798|[http-nio-9006-exec-3]|c.a.m.b.i.PaymentBSIImpl|traceId=939e977b17f8269e|INFO |submitToBank MaintenanceMode : 0 
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= AdminFee  	 : 2500 
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.a.i.LoggingServiceImpl|traceId=939e977b17f8269e|DEBUG|insert user activity with userId (1253010731718016) 
+20260414 10:27:04.799|[http-nio-9006-exec-3]|c.a.m.j.Iso8583AdapterFactory|traceId=939e977b17f8269e|DEBUG|Iso8583AdapterFactory.getAdapter() called
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= Customer No	: 320413000804400200 
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|DEBUG|1 Status null ResultCode 00 
+20260414 10:27:05.287|[http-nio-9006-exec-3]|c.a.m.d.U.insertUserActivity|traceId=939e977b17f8269e|DEBUG|<==    Updates: 1
+20260414 10:27:05.277|[http-nio-9006-exec-3]|o.p.c.c.ClientAdapterImpl|traceId=939e977b17f8269e|INFO |ClientAdapterImpl.parseResponse() received this message  In: 0210 140840 027777  
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= Total Payment 	: 60197 
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.a.i.LoggingServiceImpl|traceId=939e977b17f8269e|DEBUG|rrn: 736141357440
+20260414 10:27:05.287|[http-nio-9006-exec-3]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=939e977b17f8269e|DEBUG|Lokasi = JL WANGUN  - WANGUNREJA NYALINDUNG JAWA BARAT
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|INFO |Max Trx Limit : 99999999999
+20260414 10:27:04.795|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= PBB Construct Req Inquiry {}
+20260414 10:27:04.799|[http-nio-9006-exec-3]|c.a.m.j.Iso8583AdapterFactory|traceId=939e977b17f8269e|INFO |adapter retrieved is org.patimura.connector.iso8583.configurableadapter.ConfigurableClientAdapter@ad42e4d6
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.j.Iso8583AdapterFactory|traceId=939e977b17f8269e|DEBUG|Iso8583AdapterFactory.getAdapter() called
+20260414 10:27:04.795|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|INFO |Normal (ISO) Payment
+20260414 10:27:04.799|[http-nio-9006-exec-3]|o.p.c.c.ClientAdapterImpl|traceId=939e977b17f8269e|INFO |getAdapter : [Module Code: PaymentMultiSofServiceImpl.getPaymentConfirmation, Action Code: 251, UserID: 1253010731718016, Status: null, Status Result: null, Skip Validation: false, Skip Execution: false, Result Code: null, Reference No: 0444173614135744]@769be295
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= Metadata Inq {"BILL_AMOUNT_57":"57697","KEC":"NYALINDUNG","DISKON":"0","TAHUN":"2026","TGL_TEMPO":"20260831","PROV":"JAWA BARAT","FIELD_RESERVED_57":"000000057697000000002500000000060197","KEL":"WANGUNREJA","DENDA":"0","LUAS_TANAH":"1457","ADDRESS":"JL WANGUN  -","LUAS_BANGUNAN":"0","TAHUN_TUNGGAK":"2026","FIELD_RESERVED_61":"3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026","BILL_AMOUNT_61":"57697"} 
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.v.PMSLimitValidation|traceId=939e977b17f8269e|INFO |Min Trx Limit : 1
+20260414 10:27:04.795|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|DEBUG|<Inq Payment> Service Code = 1
+20260414 10:27:04.799|[http-nio-9006-exec-3]|c.a.m.b.i.PaymentBSIImpl|traceId=939e977b17f8269e|DEBUG|>>> Is client of bank 2: [ false ]
+20260414 10:27:04.804|[http-nio-9006-exec-3]|o.p.c.i.q.ISOConnector|traceId=939e977b17f8269e|INFO |sendMessage(): request message -      0200 140840 027777  
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= Diskon		 : 0 
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|INFO |ft confirm4>> resp 00
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.a.i.LoggingServiceImpl|traceId=939e977b17f8269e|DEBUG|=============insert user fix ==========
+20260414 10:27:04.795|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|>>> Tahun = 2026
+20260414 10:27:04.799|[http-nio-9006-exec-3]|c.a.m.j.Iso8583AdapterFactory|traceId=939e977b17f8269e|DEBUG|Iso8583AdapterFactory.getAdapter() ended, returning org.patimura.connector.iso8583.configurableadapter.ConfigurableClientAdapter@ad42e4d6
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.j.Iso8583AdapterFactory|traceId=939e977b17f8269e|INFO |adapter retrieved is org.patimura.connector.iso8583.configurableadapter.ConfigurableClientAdapter@ad42e4d6
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= Bill Amount 	: 57697.0 
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|DEBUG|is kkpd user ? null
+20260414 10:27:05.287|[http-nio-9006-exec-3]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=939e977b17f8269e|DEBUG|aop ----- finish
+20260414 10:27:04.795|[http-nio-9006-exec-3]|c.a.m.b.i.PaymentBSIImpl|traceId=939e977b17f8269e|DEBUG|PayeeCode BPT0052
+20260414 10:27:05.277|[http-nio-9006-exec-3]|o.p.c.c.ClientAdapterImpl|traceId=939e977b17f8269e|INFO |getAdapter : [Module Code: PaymentMultiSofServiceImpl.getPaymentConfirmation, Action Code: 251, UserID: 1253010731718016, Status: null, Status Result: null, Skip Validation: false, Skip Execution: false, Result Code: null, Reference No: 0444173614135744]@769be295
+20260414 10:27:04.802|[http-nio-9006-exec-3]|c.a.m.d.S.getById|traceId=939e977b17f8269e|DEBUG|==>  Preparing: SELECT ID ,LAST FROM MB_STAN WHERE ID = ?
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= DB AdminFee  	 : 2500.0 
+20260414 10:27:05.278|[http-nio-9006-exec-3]|c.a.m.d.P.insertPayment|traceId=939e977b17f8269e|DEBUG|==> Parameters: 0444173614135744(String), 1253010731718016(String), 0142523671100(String), BPT0052(String), 320413000804400200(String), ENEN(String), 57697.0(BigDecimal), 2500.0(BigDecimal), 60197(BigDecimal), 23(Integer), 1(Byte), 00(String), 1(String), {"BILL_AMOUNT_57":"57697","KEC":"NYALINDUNG","DISKON":"0","TAHUN":"2026","TGL_TEMPO":"20260831","PROV":"JAWA BARAT","FIELD_RESERVED_57":"000000057697000000002500000000060197","KEL":"WANGUNREJA","DENDA":"0","LUAS_TANAH":"1457","ADDRESS":"JL WANGUN  -","LUAS_BANGUNAN":"0","TAHUN_TUNGGAK":"2026","FIELD_RESERVED_61":"3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026","BILL_AMOUNT_61":"57697"}(String)
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.a.i.LoggingServiceImpl|traceId=939e977b17f8269e|DEBUG|insert user activity with ActType (251) 
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.j.Iso8583AdapterFactory|traceId=939e977b17f8269e|DEBUG|Iso8583AdapterFactory.getAdapter() ended, returning org.patimura.connector.iso8583.configurableadapter.ConfigurableClientAdapter@ad42e4d6
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= AdminFee  		: 2500.0 
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.a.i.LoggingServiceImpl|traceId=939e977b17f8269e|INFO |>> timeRequest:Tue Apr 14 10:27:03 WIB 2026/Tue Apr 14 10:27:05 WIB 2026
+20260414 10:27:04.798|[http-nio-9006-exec-3]|c.a.m.b.i.PaymentBSIImpl|traceId=939e977b17f8269e|DEBUG|>>> Dummy Processing Code : 9999999
+20260414 10:27:04.799|[http-nio-9006-exec-3]|c.a.m.d.S.increment|traceId=939e977b17f8269e|DEBUG|==> Parameters: 14(Integer)
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|DEBUG|>>> Tahun Pajak  : 2026
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|DEBUG|>>> NOP  : null
+20260414 10:27:04.795|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|DEBUG|<<Inquiry Payment>>false
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|INFO |ft confirm2>> resp null  AMOUNT >> 60197.0
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.a.i.LoggingServiceImpl|traceId=939e977b17f8269e|DEBUG|insert user activity with statuscode (11) 
+20260414 10:27:04.795|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|DEBUG|Payment com.adidata.mb.entities.MbPayment@f24fbed8[RetrievalRefNo=<null>,accessToken=<null>,alamat=<null>,alias=<null>,areaCode=<null>,billAmount=<null>,billPeriod=<null>,billRefNo=<null>,customerName=<null>,customerNo=320413000804400200,datePayment=Tue Apr 14 10:27:04 WIB 2026,denda=<null>,description=<null>,idPengesahan=<null>,identityNumber=<null>,identityType=<null>,jumlahBulan=<null>,jumlahTagihan=<null>,kecamatan=<null>,kodeProduk=<null>,lang=<null>,maxPayment=<null>,merk=<null>,metadata=<null>,meterStandCubication=<null>,milikKe=<null>,milikTahun=<null>,model=<null>,namaPemilik=<null>,nik=<null>,nop=<null>,nopol=<null>,npop=<null>,ntb=<null>,payee=com.adidata.mb.entities.Payee@fbcfdee[maxAmount=0,maxLenght=0,menuId=4051,minAmount=0,minLenght=0,nameE=PEMKAB SUKABUMI/PL RATU,nameI=PEMKAB SUKABUMI/PL RATU,parent=23,payeeCode=BPT0052,payeeProducts=<null>,payeeType=BP,payeeValue=0052,status=1],payeeProduct=<null>,paymentType=23,saveToPaymentList=false,serviceCode=<null>,tahun=<null>,tahunPajak=<null>,tarifDaya=<null>,tbpkpBaru=<null>,tbpkpLama=<null>,toAccount=<null>,totalPayment=<null>,transactionId=<null>,user=com.adidata.mb.entities.MbUserInformation@632e31b1[accounts=[com.adidata.mb.entities.MbAccountInformation@fbf25aef[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@7611f96[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@b71280d6[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016]],address1=<null>,address2=<null>,address3=<null>,address4=<null>,address5=<null>,cif=18JSZW,confirmNewPin=<null>,dateActivation=<null>,dateChangePin=Wed Apr 09 11:48:48 WIB 2025,dateLastLogin=Tue Apr 14 10:27:00 WIB 2026,dateOfBirth=<null>,dateRegistration=<null>,ecsVa=<null>,email=NAZDADARA8@GMAIL.COM,fcmToken=cTgOYh30QoejuB8xcPZvuf:APA91bGM1xLmXvBfSB108gxU3H08aUyhps6tgMIIRfCiI41nY5o5XwlHbg9ZEo44-U6dLtVCI-sIQYLT_8u9pvhoYKzogS2vjz3K37lYrGfFSWDbI_-NOqc,hpNo=6281563335730,isUePremium=0,lang=<null>,name=DARA NAZDA AMALI,newPin=<null>,nik=<null>,numFailedInputPin=<null>,oarStatus=0,pan=622011220011420298,pdpChat=<null>,pdpContent=<null>,pdpEmail=<null>,pdpStatus=Y,pin=801D4D2B493DCDA5D5933C4F3E817A1A9496E50FF186A63F2CF536676160333C,resetPin=0,segmentId=5,status=4,statusDataDonline=11,statusDataTrf=11,statusUe=<null>,uePassword=<null>,userAccount=<null>,userId=1253010731718016],account=com.adidata.mb.entities.MbAccountInformation@fbf25aef[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@7611f96[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@b71280d6[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016],adminFee=2500.0,amount=60197.0,mToken=<null>,pin=<null>,refNo=0444173618362816,responseCode=<null>,statusConfirm=1,dateCreate=<null>,dateTrx=Tue Apr 14 10:27:03 WIB 2026,executionType=0,mainFlag=<null>,recDateExpire=<null>,recDateInitiate=<null>,recMode=<null>,recParam=<null>,relRefNo=<null>,taskId=<null>,taskStatus=<null>,transactionType=<null>,user=<null>]
+20260414 10:27:04.799|[http-nio-9006-exec-3]|c.a.m.b.i.PaymentBSIImpl|traceId=939e977b17f8269e|DEBUG|>>> paramCondition: [ 301099|541099 ]
+20260414 10:27:04.804|[http-nio-9006-exec-3]|o.p.c.i.q.ISOConnector|traceId=939e977b17f8269e|INFO |sendMessage(): isConnected:true/running:true/switchingMode:false
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.a.i.LoggingServiceImpl|traceId=939e977b17f8269e|DEBUG|insert user activity with resCode (00) 
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|DEBUG|AddList2 0142523671100 
+20260414 10:27:05.278|[http-nio-9006-exec-3]|c.a.m.d.P.insertPayment|traceId=939e977b17f8269e|DEBUG|==>  Preparing: insert into mb_payment ( ref_no, user_id, from_account_no, payee_code, customer_no, customer_name, bill_amount, admin_fee, total_payment, payment_type, date_payment, status_confirm, response_code, service_code, metadata ) values ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, SYSDATE, ?, ?, ?, ? )
+20260414 10:27:04.798|[http-nio-9006-exec-3]|c.a.m.b.i.PaymentBSIImpl|traceId=939e977b17f8269e|DEBUG|>>> Processing Code : 341019
+20260414 10:27:04.799|[http-nio-9006-exec-3]|c.a.m.d.S.increment|traceId=939e977b17f8269e|DEBUG|==>  Preparing: UPDATE MB_STAN SET LAST=LAST+1 WHERE ID = ?
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|DEBUG|>>> Jumlah Bulan  : null
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.a.i.LoggingServiceImpl|traceId=939e977b17f8269e|DEBUG|insert user activity with status (11) 
+20260414 10:27:04.795|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|DEBUG|icb: com.adidata.mb.entities.Bank@23952d3b[address=<null>,bankId=23,biCode=110,biFastFlag=<null>,bicCode=<null>,city=<null>,country=<null>,flipCode=<null>,flipFlag=<null>,flipName=<null>,groupName=<null>,internalFlag=true,name=Bank bjb,ordering=<null>,realtimeFlag=true,rtgsFlag=true,sknFlag=true,status=<null>]
+20260414 10:27:04.798|[http-nio-9006-exec-3]|c.a.m.b.i.PaymentBSIImpl|traceId=939e977b17f8269e|DEBUG|>>> Dummy Proc Code : [9999999]
+20260414 10:27:05.277|[http-nio-9006-exec-3]|o.p.c.i.q.ISOConnector|traceId=939e977b17f8269e|INFO |sendMessage(): received message - Out: 0200 140840 027777  
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.j.Iso8583AppClient|traceId=939e977b17f8269e|DEBUG|submit() ended
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= PBB Parse Resp {}
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= Meta Data		: {"BILL_AMOUNT_57":"57697","KEC":"NYALINDUNG","DISKON":"0","TAHUN":"2026","TGL_TEMPO":"20260831","PROV":"JAWA BARAT","FIELD_RESERVED_57":"000000057697000000002500000000060197","KEL":"WANGUNREJA","DENDA":"0","LUAS_TANAH":"1457","ADDRESS":"JL WANGUN  -","LUAS_BANGUNAN":"0","TAHUN_TUNGGAK":"2026","FIELD_RESERVED_61":"3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026","BILL_AMOUNT_61":"57697"} 
+20260414 10:27:05.283|[http-nio-9006-exec-3]|c.a.m.a.i.LoggingServiceImpl|traceId=939e977b17f8269e|DEBUG|insert user activity with refNo (0444173614135744) 
+20260414 10:27:05.287|[http-nio-9006-exec-3]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=939e977b17f8269e|DEBUG|pay.getAmount(): 60197.0
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.b.h.PaymentPBBHelper|traceId=939e977b17f8269e|DEBUG|=-= PBB Parse Resp Inquiry {}
+20260414 10:27:04.802|[http-nio-9006-exec-3]|c.a.m.d.S.increment|traceId=939e977b17f8269e|DEBUG|<==    Updates: 1
+20260414 10:27:04.793|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|INFO |ft confirm2: com.adidata.mb.entities.MbAccountInformation@80e8bf75[accountNo=0142523671100,accountType=<null>,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@8d2803ce[buyRate=<null>,currencyCode=IDR,isoCurrencyId=<null>,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=<null>,product=com.adidata.mb.entities.Product@8670f8d3[currency=com.adidata.mb.entities.Currency@8d2803ce[buyRate=<null>,currencyCode=IDR,isoCurrencyId=<null>,name=<null>,sellRate=<null>],name=Tabungan Tandamata,productCode=EA,serviceCode=<null>,shortName=<null>],status=<null>,type=<null>,userId=<null>]
+20260414 10:27:04.794|[http-nio-9006-exec-3]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=939e977b17f8269e|DEBUG|before tr com.adidata.mb.entities.MbPayment@f24fbed8[RetrievalRefNo=<null>,accessToken=<null>,alamat=<null>,alias=<null>,areaCode=<null>,billAmount=<null>,billPeriod=<null>,billRefNo=<null>,customerName=<null>,customerNo=320413000804400200,datePayment=<null>,denda=<null>,description=<null>,idPengesahan=<null>,identityNumber=<null>,identityType=<null>,jumlahBulan=<null>,jumlahTagihan=<null>,kecamatan=<null>,kodeProduk=<null>,lang=<null>,maxPayment=<null>,merk=<null>,metadata=<null>,meterStandCubication=<null>,milikKe=<null>,milikTahun=<null>,model=<null>,namaPemilik=<null>,nik=<null>,nop=<null>,nopol=<null>,npop=<null>,ntb=<null>,payee=com.adidata.mb.entities.Payee@fbcfdee[maxAmount=0,maxLenght=0,menuId=4051,minAmount=0,minLenght=0,nameE=PEMKAB SUKABUMI/PL RATU,nameI=PEMKAB SUKABUMI/PL RATU,parent=23,payeeCode=BPT0052,payeeProducts=<null>,payeeType=BP,payeeValue=0052,status=1],payeeProduct=<null>,paymentType=23,saveToPaymentList=false,serviceCode=<null>,tahun=<null>,tahunPajak=<null>,tarifDaya=<null>,tbpkpBaru=<null>,tbpkpLama=<null>,toAccount=<null>,totalPayment=<null>,transactionId=<null>,user=<null>,account=com.adidata.mb.entities.MbAccountInformation@80e8bf75[accountNo=0142523671100,accountType=<null>,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@8d2803ce[buyRate=<null>,currencyCode=IDR,isoCurrencyId=<null>,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=<null>,product=com.adidata.mb.entities.Product@8670f8d3[currency=com.adidata.mb.entities.Currency@8d2803ce[buyRate=<null>,currencyCode=IDR,isoCurrencyId=<null>,name=<null>,sellRate=<null>],name=Tabungan Tandamata,productCode=EA,serviceCode=<null>,shortName=<null>],status=<null>,type=<null>,userId=<null>],adminFee=2500.0,amount=60197.0,mToken=<null>,pin=<null>,refNo=<null>,responseCode=<null>,statusConfirm=0,dateCreate=<null>,dateTrx=Tue Apr 14 10:27:03 WIB 2026,executionType=0,mainFlag=<null>,recDateExpire=<null>,recDateInitiate=<null>,recMode=<null>,recParam=<null>,relRefNo=<null>,taskId=<null>,taskStatus=<null>,transactionType=<null>,user=<null>]
+20260414 10:27:04.798|[http-nio-9006-exec-3]|c.a.m.d.M.getDetailParameter|traceId=939e977b17f8269e|DEBUG|<==      Total: 1
+20260414 10:27:05.277|[http-nio-9006-exec-3]|c.a.m.j.Iso8583AppClient|traceId=939e977b17f8269e|WARN |afterSuccessfulSubmit() invoked!
+
+
+
+<log realm="bjb-isoproxymb-channel-1/192.168.127.148:15872" at="2026-04-14T10:27:04.805891132">
+  <send>
+    <isomsg direction="outgoing">
+      <!-- com.adidata.mb.connector.iso8583.packager.BJBISO87APackager -->
+      <field id="0" value="0200"/>
+      <field id="2" value="622011220011420298"/>
+      <field id="3" value="341019"/>
+      <field id="4" value="000000000000"/>
+      <field id="7" value="0414032704"/>
+      <field id="11" value="140840"/>
+      <field id="12" value="102704"/>
+      <field id="13" value="0414"/>
+      <field id="15" value="0414"/>
+      <field id="18" value="6017"/>
+      <field id="22" value="010"/>
+      <field id="32" value="0001107777"/>
+      <field id="33" value="00110"/>
+      <field id="35" value="014252_____________0000"/>
+      <field id="37" value="736141357440"/>
+      <field id="41" value="027777  "/>
+      <field id="42" value="027777         "/>
+      <field id="43" value="BJB MOBILE                              "/>
+      <field id="49" value="360"/>
+      <field id="59" value="PAY"/>
+      <field id="60" value="PBB"/>
+      <field id="61" value="3204130008044002002026"/>
+      <field id="63" value="214"/>
+      <field id="102" value="0142523671100"/>
+      <field id="107" value="0052"/>
+    </isomsg>
+    <trace-id>7574025a</trace-id>
+  </send>
+</log>
+<log realm="bjb-isoproxymb-channel-1/192.168.127.148:15872" at="2026-04-14T10:27:05.276461013" lifespan="429ms">
+  <receive>
+    <isomsg direction="incoming">
+      <!-- com.adidata.mb.connector.iso8583.packager.BJBISO87APackager -->
+      <field id="0" value="0210"/>
+      <field id="2" value="622011220011420298"/>
+      <field id="3" value="341019"/>
+      <field id="4" value="000000057697"/>
+      <field id="7" value="0414032704"/>
+      <field id="11" value="140840"/>
+      <field id="12" value="102704"/>
+      <field id="13" value="0414"/>
+      <field id="15" value="0414"/>
+      <field id="18" value="6017"/>
+      <field id="22" value="010"/>
+      <field id="32" value="0001107777"/>
+      <field id="33" value="00110"/>
+      <field id="35" value="014252_____________0000"/>
+      <field id="37" value="736141357440"/>
+      <field id="39" value="00"/>
+      <field id="41" value="027777  "/>
+      <field id="42" value="027777         "/>
+      <field id="43" value="BJB MOBILE                              "/>
+      <field id="49" value="360"/>
+      <field id="57" value="000000057697000000002500000000060197"/>
+      <field id="59" value="PAY"/>
+      <field id="60" value="PBB"/>
+      <field id="61" value="3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026"/>
+      <field id="63" value="214"/>
+      <field id="102" value="0142523671100"/>
+      <field id="107" value="0052"/>
+    </isomsg>
+    <trace-id>7574025a</trace-id>
+  </receive>
+</log>
+
+
+
+20260414 10:27:17.200|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|DEBUG|checkAndloadUserInformation : userInformation + fix oar com.adidata.mb.entities.MbUserInformation@117a798f[accounts=[com.adidata.mb.entities.MbAccountInformation@b7ab5ea7[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@dbcdcb20[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@70c8d399[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016]],address1=<null>,address2=<null>,address3=<null>,address4=<null>,address5=<null>,cif=18JSZW,confirmNewPin=<null>,dateActivation=<null>,dateChangePin=Wed Apr 09 11:48:48 WIB 2025,dateLastLogin=Tue Apr 14 10:27:00 WIB 2026,dateOfBirth=<null>,dateRegistration=<null>,ecsVa=<null>,email=NAZDADARA8@GMAIL.COM,fcmToken=cTgOYh30QoejuB8xcPZvuf:APA91bGM1xLmXvBfSB108gxU3H08aUyhps6tgMIIRfCiI41nY5o5XwlHbg9ZEo44-U6dLtVCI-sIQYLT_8u9pvhoYKzogS2vjz3K37lYrGfFSWDbI_-NOqc,hpNo=6281563335730,isUePremium=0,lang=<null>,name=DARA NAZDA AMALI,newPin=<null>,nik=<null>,numFailedInputPin=<null>,oarStatus=0,pan=622011220011420298,pdpChat=<null>,pdpContent=<null>,pdpEmail=<null>,pdpStatus=Y,pin=801D4D2B493DCDA5D5933C4F3E817A1A9496E50FF186A63F2CF536676160333C,resetPin=0,segmentId=5,status=4,statusDataDonline=11,statusDataTrf=11,statusUe=<null>,uePassword=<null>,userAccount=<null>,userId=1253010731718016] 
+20260414 10:27:17.220|[http-nio-9006-exec-4]|c.a.m.d.M.getByRefNoAndActivityType|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: SELECT MST.REF_NO ,MST.REF_REF_NO ,MST.REF_TRANSACTION_TYPE FROM MB_MULTISOF_TRANSACTION MST JOIN MB_USER_ACTIVITY UA ON MST.REF_NO=UA.REF_NO WHERE MST.REF_NO=? AND UA.USER_ID=? AND UA.ACTIVITY_TYPE=?
+20260414 10:27:17.239|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Payment com.adidata.mb.entities.MbAccountInformation@a542736d[accountNo=0142523671100,accountType=<null>,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=<null>,dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=<null>,product=<null>,status=<null>,type=<null>,userId=<null>]
+20260414 10:27:17.186|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|DEBUG|aop ----- begin
+20260414 10:27:17.200|[http-nio-9006-exec-4]|c.a.m.d.M.getAllUserInformation|traceId=3ae98e7cc0657839|DEBUG|<==      Total: 1
+20260414 10:27:17.239|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|before pur com.adidata.mb.entities.MbPayment@edb634a2[RetrievalRefNo=<null>,accessToken=<null>,alamat=<null>,alias=<null>,areaCode=<null>,billAmount=57697,billPeriod=<null>,billRefNo=<null>,customerName=ENEN,customerNo=320413000804400200,datePayment=Tue Apr 14 10:27:05 WIB 2026,denda=<null>,description=<null>,idPengesahan=<null>,identityNumber=<null>,identityType=<null>,jumlahBulan=<null>,jumlahTagihan=<null>,kecamatan=<null>,kodeProduk=<null>,lang=<null>,maxPayment=<null>,merk=<null>,metadata={"BILL_AMOUNT_57":"57697","KEC":"NYALINDUNG","DISKON":"0","TAHUN":"2026","TGL_TEMPO":"20260831","PROV":"JAWA BARAT","FIELD_RESERVED_57":"000000057697000000002500000000060197","KEL":"WANGUNREJA","DENDA":"0","LUAS_TANAH":"1457","ADDRESS":"JL WANGUN  -","LUAS_BANGUNAN":"0","TAHUN_TUNGGAK":"2026","FIELD_RESERVED_61":"3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026","BILL_AMOUNT_61":"57697"},meterStandCubication=ENEN,milikKe=<null>,milikTahun=<null>,model=<null>,namaPemilik=<null>,nik=<null>,nop=<null>,nopol=<null>,npop=<null>,ntb=<null>,payee=com.adidata.mb.entities.Payee@7fa08391[maxAmount=0,maxLenght=0,menuId=<null>,minAmount=0,minLenght=0,nameE=<null>,nameI=<null>,parent=<null>,payeeCode=BPT0052,payeeProducts=<null>,payeeType=<null>,payeeValue=<null>,status=0],payeeProduct=<null>,paymentType=23,saveToPaymentList=false,serviceCode=1,tahun=<null>,tahunPajak=<null>,tarifDaya=<null>,tbpkpBaru=<null>,tbpkpLama=<null>,toAccount=<null>,totalPayment=60197,transactionId=<null>,user=com.adidata.mb.entities.MbUserInformation@d7fcb80f[accounts=<null>,address1=<null>,address2=<null>,address3=<null>,address4=<null>,address5=<null>,cif=<null>,confirmNewPin=<null>,dateActivation=<null>,dateChangePin=<null>,dateLastLogin=<null>,dateOfBirth=<null>,dateRegistration=<null>,ecsVa=<null>,email=<null>,fcmToken=<null>,hpNo=<null>,isUePremium=<null>,lang=<null>,name=<null>,newPin=<null>,nik=<null>,numFailedInputPin=<null>,oarStatus=<null>,pan=<null>,pdpChat=<null>,pdpContent=<null>,pdpEmail=<null>,pdpStatus=<null>,pin=<null>,resetPin=<null>,segmentId=<null>,status=<null>,statusDataDonline=<null>,statusDataTrf=<null>,statusUe=<null>,uePassword=<null>,userAccount=<null>,userId=1253010731718016],account=com.adidata.mb.entities.MbAccountInformation@a542736d[accountNo=0142523671100,accountType=<null>,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=<null>,dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=<null>,product=<null>,status=<null>,type=<null>,userId=<null>],adminFee=2500,amount=<null>,mToken=<null>,pin=<null>,refNo=0444173614135744,responseCode=00,statusConfirm=1,dateCreate=<null>,dateTrx=<null>,executionType=<null>,mainFlag=<null>,recDateExpire=<null>,recDateInitiate=<null>,recMode=<null>,recParam=<null>,relRefNo=<null>,taskId=<null>,taskStatus=<null>,transactionType=<null>,user=<null>]
+20260414 10:27:17.186|[http-nio-9006-exec-4]|c.a.m.c.PaymentMultiSofController|traceId=3ae98e7cc0657839|DEBUG|>> getPaymentNotification pt/loc/req: 2/0/com.adidata.mb.controller.model.PMSNotificationRequest@5c1d272[pinUe=<null>,adminFee=<null>,dateTrx=<null>,executionType=0,hpNo=6281563335730,recDateExpire=<null>,recDateInitiate=<null>,recMode=<null>,recParam=<null>,refNo=0444173614135744,serviceCode=1,totalPayment=<null>,metadata=com.adidata.mb.services.client.ue.RequestMetadata@d8ffa2eb,accessToken=<null>,otp=<null>,otpRefNo=<null>,pin=801D4D2B493DCDA5D5933C4F3E817A1A9496E50FF186A63F2CF536676160333C]
+20260414 10:27:17.187|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|DEBUG|# Cek Validate #
+20260414 10:27:17.200|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|INFO |checkAndValidateBefore input [Module Code: PaymentMultiSofServiceImpl.getPaymentNotification, Action Code: 029, UserID: 1253010731718016, Status: null, Status Result: null, Skip Validation: false, Skip Execution: false, Result Code: null, Reference No: 0444173614135744]@72faab9e
+20260414 10:27:17.221|[http-nio-9006-exec-4]|c.a.m.d.M.getByRefNoAndActivityType|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: 0444173614135744(String), 1253010731718016(String), 251(String)
+20260414 10:27:17.200|[http-nio-9006-exec-4]|c.a.m.u.ValidatorServiceImpl|traceId=3ae98e7cc0657839|DEBUG|Retrived validators [com.adidata.mb.validations.PMSDoubleTrxValidation@ac9c932e, com.adidata.mb.validations.PaymentPinValidator@6402136b], for: PaymentMultiSofServiceImpl.getPaymentNotification
+20260414 10:27:17.239|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Ref No Inq payment : 0444173614135744 
+20260414 10:27:17.186|[http-nio-9006-exec-4]|c.a.m.c.PaymentMultiSofController|traceId=3ae98e7cc0657839|DEBUG|Service Code : 1
+20260414 10:27:17.186|[http-nio-9006-exec-4]|c.a.m.c.PaymentMultiSofController|traceId=3ae98e7cc0657839|WARN |PIN Uang Elektronik is empty!
+20260414 10:27:17.186|[http-nio-9006-exec-4]|c.a.m.c.PaymentMultiSofController|traceId=3ae98e7cc0657839|DEBUG|>> notif pt: 2, refno: 0444173614135744, ui: com.adidata.mb.entities.MbUserInformation@2012475c[accounts=<null>,address1=<null>,address2=<null>,address3=<null>,address4=<null>,address5=<null>,cif=<null>,confirmNewPin=<null>,dateActivation=<null>,dateChangePin=<null>,dateLastLogin=<null>,dateOfBirth=<null>,dateRegistration=<null>,ecsVa=<null>,email=<null>,fcmToken=<null>,hpNo=6281563335730,isUePremium=<null>,lang=<null>,name=<null>,newPin=<null>,nik=<null>,numFailedInputPin=<null>,oarStatus=<null>,pan=<null>,pdpChat=<null>,pdpContent=<null>,pdpEmail=<null>,pdpStatus=<null>,pin=<null>,resetPin=<null>,segmentId=<null>,status=<null>,statusDataDonline=<null>,statusDataTrf=<null>,statusUe=<null>,uePassword=<null>,userAccount=<null>,userId=<null>]
+20260414 10:27:17.186|[http-nio-9006-exec-4]|c.a.m.c.PaymentMultiSofController|traceId=3ae98e7cc0657839|DEBUG|Execution Type Now : 0
+20260414 10:27:17.233|[http-nio-9006-exec-4]|c.a.m.d.P.getPayment|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: select mp.ref_no, mp.user_id, mp.from_account_no, mp.payee_code, mp.customer_no, mp.customer_name, mp.bill_amount, mp.admin_fee, mp.total_payment, mp.payment_type, mp.date_payment, mp.status_confirm, mp.response_code, mp.retrieval_ref_no, mp.access_token, mp.service_code, mp.lang, mp.metadata, mp.paylater_account, mp.paylater_fee, mp.paylater_rate, mp.paylater_installment, mp.paylater_tenor, mp.paylater_rrn, mp.paylater_amount, mp.paylater_total_amount from mb_payment mp where mp.ref_no = ?
+20260414 10:27:17.214|[http-nio-9006-exec-4]|c.a.m.d.M.updateNumFailedInputPin|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: 0(Short), 1253010731718016(String)
+20260414 10:27:17.187|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|INFO |In Confirmation Stage, already has refNo 0444173614135744. 
+20260414 10:27:17.220|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|INFO |>>>>>> payment notif: >>>>>> 0444173614135744 
+20260414 10:27:17.187|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|DEBUG|this is a secure method
+20260414 10:27:17.201|[http-nio-9006-exec-4]|c.a.m.d.M.checkExistingTransaction|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: SELECT COUNT(REF_NO) FROM MB_MULTISOF_ESCROW_PAYMENT WHERE REF_NO =? AND STATUS_CONFIRM =3
+20260414 10:27:17.239|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Payment com.adidata.mb.entities.MbAccountInformation@a542736d[accountNo=0142523671100,accountType=<null>,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=<null>,dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=<null>,product=<null>,status=<null>,type=<null>,userId=<null>]
+20260414 10:27:17.187|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|DEBUG|## code :029
+20260414 10:27:17.201|[http-nio-9006-exec-4]|c.a.m.d.M.checkExistingTransaction|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: 0444173614135744(String)
+20260414 10:27:17.224|[http-nio-9006-exec-4]|c.a.m.d.U.getInquiryTransfer|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: 1253010731718016(String), 0444173614135744(String)
+20260414 10:27:17.193|[http-nio-9006-exec-4]|c.a.m.d.M.getAllUserInformation|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: 6281563335730(String)
+20260414 10:27:17.200|[http-nio-9006-exec-4]|c.a.m.v.PMSDoubleTrxValidation|traceId=3ae98e7cc0657839|INFO |Double Transaction Validation appMessage : [Module Code: PaymentMultiSofServiceImpl.getPaymentNotification, Action Code: 029, UserID: 1253010731718016, Status: null, Status Result: null, Skip Validation: false, Skip Execution: false, Result Code: null, Reference No: 0444173614135744]@72faab9e
+20260414 10:27:17.224|[http-nio-9006-exec-4]|c.a.m.d.U.getInquiryTransfer|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: SELECT REF_NO ,USER_ID ,FROM_ACCOUNT_NO ,TO_ACCOUNT_NO ,TO_NAME_OWNER ,TO_CURRENCY_CODE ,AMOUNT ,ACC_MODE ,DATE_TRANSFER ,STATUS_CONFIRM ,RESPONSE_CODE ,ADMIN_FEE ,BANK_REF_NO AS METADATA ,UE_REQUEST_ID ,UE_JOURNAL_ID ,UE_TRANSACTION_CODE ,UE_MIDDJOURNAL_ID ,ECS_DESCRIPTION FROM MB_UE_TRANSFER_TO_BANK WHERE USER_ID = ? AND REF_NO = ?
+20260414 10:27:17.239|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>> DB Pay com.adidata.mb.entities.MbPayment@edb634a2[RetrievalRefNo=<null>,accessToken=<null>,alamat=<null>,alias=<null>,areaCode=<null>,billAmount=57697,billPeriod=<null>,billRefNo=<null>,customerName=ENEN,customerNo=320413000804400200,datePayment=Tue Apr 14 10:27:05 WIB 2026,denda=<null>,description=<null>,idPengesahan=<null>,identityNumber=<null>,identityType=<null>,jumlahBulan=<null>,jumlahTagihan=<null>,kecamatan=<null>,kodeProduk=<null>,lang=<null>,maxPayment=<null>,merk=<null>,metadata={"BILL_AMOUNT_57":"57697","KEC":"NYALINDUNG","DISKON":"0","TAHUN":"2026","TGL_TEMPO":"20260831","PROV":"JAWA BARAT","FIELD_RESERVED_57":"000000057697000000002500000000060197","KEL":"WANGUNREJA","DENDA":"0","LUAS_TANAH":"1457","ADDRESS":"JL WANGUN  -","LUAS_BANGUNAN":"0","TAHUN_TUNGGAK":"2026","FIELD_RESERVED_61":"3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026","BILL_AMOUNT_61":"57697"},meterStandCubication=ENEN,milikKe=<null>,milikTahun=<null>,model=<null>,namaPemilik=<null>,nik=<null>,nop=<null>,nopol=<null>,npop=<null>,ntb=<null>,payee=com.adidata.mb.entities.Payee@7fa08391[maxAmount=0,maxLenght=0,menuId=<null>,minAmount=0,minLenght=0,nameE=<null>,nameI=<null>,parent=<null>,payeeCode=BPT0052,payeeProducts=<null>,payeeType=<null>,payeeValue=<null>,status=0],payeeProduct=<null>,paymentType=23,saveToPaymentList=false,serviceCode=1,tahun=<null>,tahunPajak=<null>,tarifDaya=<null>,tbpkpBaru=<null>,tbpkpLama=<null>,toAccount=<null>,totalPayment=60197,transactionId=<null>,user=com.adidata.mb.entities.MbUserInformation@d7fcb80f[accounts=<null>,address1=<null>,address2=<null>,address3=<null>,address4=<null>,address5=<null>,cif=<null>,confirmNewPin=<null>,dateActivation=<null>,dateChangePin=<null>,dateLastLogin=<null>,dateOfBirth=<null>,dateRegistration=<null>,ecsVa=<null>,email=<null>,fcmToken=<null>,hpNo=<null>,isUePremium=<null>,lang=<null>,name=<null>,newPin=<null>,nik=<null>,numFailedInputPin=<null>,oarStatus=<null>,pan=<null>,pdpChat=<null>,pdpContent=<null>,pdpEmail=<null>,pdpStatus=<null>,pin=<null>,resetPin=<null>,segmentId=<null>,status=<null>,statusDataDonline=<null>,statusDataTrf=<null>,statusUe=<null>,uePassword=<null>,userAccount=<null>,userId=1253010731718016],account=com.adidata.mb.entities.MbAccountInformation@a542736d[accountNo=0142523671100,accountType=<null>,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=<null>,dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=<null>,product=<null>,status=<null>,type=<null>,userId=<null>],adminFee=2500,amount=<null>,mToken=<null>,pin=<null>,refNo=0444173614135744,responseCode=00,statusConfirm=1,dateCreate=<null>,dateTrx=<null>,executionType=<null>,mainFlag=<null>,recDateExpire=<null>,recDateInitiate=<null>,recMode=<null>,recParam=<null>,relRefNo=<null>,taskId=<null>,taskStatus=<null>,transactionType=<null>,user=<null>]
+20260414 10:27:17.187|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|DEBUG|is kkpd user ? null
+20260414 10:27:17.187|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|INFO |checkAndloadUserInformation : hpNo 6281563335730
+20260414 10:27:17.193|[http-nio-9006-exec-4]|c.a.m.d.M.getAllUserInformation|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: SELECT ui.user_id, ui.hp_no, ui.cif, ui.date_last_login, ui.oar_status, ui.name, ui.pin, ui.segment_id, ui.date_change_pin, ui.STATUS_SYNC_DATA_TRF, ui.STATUS_SYNC_DATA_DONLINE, ai.user_id account_user_id, ai.account_no, ai.primary_indicator, ai.account_type, ai.name account_name, ai.product_code, ai.is_ue_premium, c.currency_code, c.iso_currency_id, p.name product_name, p.service_code, ui.status, ui.date_inserted, ui.ue_password, ui.status_ue, ui.reset_pin, ui.email, ui.pan, ui.ecs_va, ui.fcm_token, ui.pdp_status FROM mb_user_information ui LEFT JOIN mb_account_information ai ON ai.user_id = ui.user_id AND ai.status = 1 LEFT JOIN ge_product p ON p.product_code = ai.product_code and p.currency_code = ai.currency_code LEFT JOIN ge_currency c ON c.currency_code = ai.currency_code WHERE ui.hp_no = ?
+20260414 10:27:17.200|[http-nio-9006-exec-4]|c.a.m.u.ValidatorServiceImpl|traceId=3ae98e7cc0657839|INFO |Executing validation based on validators 
+20260414 10:27:17.224|[http-nio-9006-exec-4]|c.a.m.d.M.getByRefNoAndActivityType|traceId=3ae98e7cc0657839|DEBUG|<==      Total: 0
+20260414 10:27:17.224|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|INFO |mstList: [], mstList.size(): 0
+20260414 10:27:17.239|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Exec Type null
+20260414 10:27:17.187|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|INFO |processType: 2
+20260414 10:27:17.220|[http-nio-9006-exec-4]|c.a.m.d.M.updateNumFailedInputPin|traceId=3ae98e7cc0657839|DEBUG|<==    Updates: 1
+20260414 10:27:17.239|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Exec Type null
+20260414 10:27:17.186|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|DEBUG|First argument's value: [Module Code: null, Action Code: null, UserID: null, Status: null, Status Result: null, Skip Validation: false, Skip Execution: false, Result Code: null, Reference No: 0444173614135744]@72faab9e
+20260414 10:27:17.186|[http-nio-9006-exec-4]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=3ae98e7cc0657839|DEBUG|>>> Controller Exec Type : 0
+20260414 10:27:17.209|[http-nio-9006-exec-4]|c.a.m.d.M.checkExistingTransaction|traceId=3ae98e7cc0657839|DEBUG|<==      Total: 1
+20260414 10:27:17.209|[http-nio-9006-exec-4]|c.a.m.d.M.getByUserId|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: SELECT user_id, hp_no, cif, pan, date_last_login, oar_status, email, date_last_login, ue_password, segment_id, pin, name, reset_pin, ecs_Va,num_failed_input_pin FROM mb_user_information WHERE user_id = ?
+20260414 10:27:17.209|[http-nio-9006-exec-4]|c.a.m.d.M.getByUserId|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: 1253010731718016(String)
+20260414 10:27:17.214|[http-nio-9006-exec-4]|c.a.m.d.M.getByUserId|traceId=3ae98e7cc0657839|DEBUG|<==      Total: 1
+20260414 10:27:17.214|[http-nio-9006-exec-4]|c.a.m.d.M.updateNumFailedInputPin|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: UPDATE mb_user_information SET num_failed_input_pin = ? WHERE user_id = ?
+20260414 10:27:17.233|[http-nio-9006-exec-4]|c.a.m.d.U.getInquiryTransfer|traceId=3ae98e7cc0657839|DEBUG|<==      Total: 0
+20260414 10:27:17.233|[http-nio-9006-exec-4]|c.a.m.d.P.getPayment|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: 0444173614135744(String)
+20260414 10:27:17.239|[http-nio-9006-exec-4]|c.a.m.d.P.getPayment|traceId=3ae98e7cc0657839|DEBUG|<==      Total: 1
+20260414 10:27:17.239|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>>> Notif is Via Escrow false 
+20260414 10:27:17.239|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Not via Escrow
+20260414 10:27:17.239|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|INFO |>> tr.getRefNo(): [null]
+20260414 10:27:17.281|[http-nio-9006-exec-4]|o.p.c.i.q.ISOConnector|traceId=3ae98e7cc0657839|INFO |sendMessage(): request message -      0200 254486 027777  
+20260414 10:27:17.240|[http-nio-9006-exec-4]|c.a.m.d.P.getPayment|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: select mp.ref_no, mp.user_id, mp.from_account_no, mp.payee_code, mp.customer_no, mp.customer_name, mp.bill_amount, mp.admin_fee, mp.total_payment, mp.payment_type, mp.date_payment, mp.status_confirm, mp.response_code, mp.retrieval_ref_no, mp.access_token, mp.service_code, mp.lang, mp.metadata, mp.paylater_account, mp.paylater_fee, mp.paylater_rate, mp.paylater_installment, mp.paylater_tenor, mp.paylater_rrn, mp.paylater_amount, mp.paylater_total_amount from mb_payment mp where mp.ref_no = ?
+20260414 10:27:17.248|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|>> CustNo : 320413000804400200
+20260414 10:27:17.261|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Dummy Processing Code : 9999999
+20260414 10:27:17.240|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|Payment  before BSI BPT0052
+20260414 10:27:17.263|[http-nio-9006-exec-4]|c.a.m.d.S.increment|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: 25(Integer)
+20260414 10:27:17.262|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Is client of bank 2: [ false ]
+20260414 10:27:17.281|[http-nio-9006-exec-4]|o.p.c.i.q.ISOConnector|traceId=3ae98e7cc0657839|INFO |sendMessage(): isConnected:true/running:true/switchingMode:false
+20260414 10:27:17.240|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> PayeeAccount com.adidata.mb.entities.MbAccountInformation@b7ab5ea7[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@dbcdcb20[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@70c8d399[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016] 
+20260414 10:27:17.262|[http-nio-9006-exec-4]|c.a.m.j.Iso8583AdapterFactory|traceId=3ae98e7cc0657839|DEBUG|Iso8583AdapterFactory.getAdapter() ended, returning org.patimura.connector.iso8583.configurableadapter.ConfigurableClientAdapter@74bf5338
+20260414 10:27:17.249|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|>>>> Bit 4 57697
+20260414 10:27:17.248|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|>>> PayeeCode 	= BPT0052
+20260414 10:27:17.261|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Dummy Proc Code : [9999999]
+20260414 10:27:17.271|[http-nio-9006-exec-4]|c.a.m.d.S.getById|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: SELECT ID ,LAST FROM MB_STAN WHERE ID = ?
+20260414 10:27:17.248|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|Prev RefNo Service 0444173614135744
+20260414 10:27:17.261|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Processing Code : 541019
+20260414 10:27:17.240|[http-nio-9006-exec-4]|c.a.m.d.P.getPayment|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: 0444173614135744(String)
+20260414 10:27:17.247|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> ADMIN FEE DB NOTIFICATION 2500
+20260414 10:27:17.248|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|Service Code notif = 1
+20260414 10:27:17.249|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|NOT PSTN
+20260414 10:27:17.262|[http-nio-9006-exec-4]|c.a.m.j.Iso8583AdapterFactory|traceId=3ae98e7cc0657839|DEBUG|Iso8583AdapterFactory.getAdapter() called
+20260414 10:27:17.240|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Prev RefNo 0444173614135744
+20260414 10:27:17.248|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|from db. Metadata		>>> {"BILL_AMOUNT_57":"57697","KEC":"NYALINDUNG","DISKON":"0","TAHUN":"2026","TGL_TEMPO":"20260831","PROV":"JAWA BARAT","FIELD_RESERVED_57":"000000057697000000002500000000060197","KEL":"WANGUNREJA","DENDA":"0","LUAS_TANAH":"1457","ADDRESS":"JL WANGUN  -","LUAS_BANGUNAN":"0","TAHUN_TUNGGAK":"2026","FIELD_RESERVED_61":"3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026","BILL_AMOUNT_61":"57697"}
+20260414 10:27:17.249|[http-nio-9006-exec-4]|c.a.m.d.M.getDetailParameter|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: 0(Integer), BJB_SMB(String), mb.maintenance.mode(String)
+20260414 10:27:17.262|[http-nio-9006-exec-4]|o.p.c.c.ClientAdapterImpl|traceId=3ae98e7cc0657839|INFO |ClientAdapterImpl.buildRequest() has resulted with this message      0200 027777  
+20260414 10:27:17.240|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|Payment TYpe before BSI null
+20260414 10:27:17.248|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|INFO |Normal (ISO) Payment
+20260414 10:27:17.261|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|INFO |submitToBank MaintenanceMode : 0 
+20260414 10:27:17.262|[http-nio-9006-exec-4]|c.a.m.d.S.increment|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: UPDATE MB_STAN SET LAST=LAST+1 WHERE ID = ?
+20260414 10:27:17.248|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|check Payee1 Cache com.adidata.mb.entities.Payee@1e95043c[maxAmount=0,maxLenght=0,menuId=<null>,minAmount=0,minLenght=0,nameE=<null>,nameI=<null>,parent=<null>,payeeCode=BPT0052,payeeProducts=<null>,payeeType=<null>,payeeValue=<null>,status=0] 
+20260414 10:27:17.249|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= Parent			: {"BILL_AMOUNT_57":"57697","KEC":"NYALINDUNG","DISKON":"0","TAHUN":"2026","TGL_TEMPO":"20260831","PROV":"JAWA BARAT","FIELD_RESERVED_57":"000000057697000000002500000000060197","KEL":"WANGUNREJA","DENDA":"0","LUAS_TANAH":"1457","ADDRESS":"JL WANGUN  -","LUAS_BANGUNAN":"0","TAHUN_TUNGGAK":"2026","FIELD_RESERVED_61":"3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026","BILL_AMOUNT_61":"57697"}
+20260414 10:27:17.262|[http-nio-9006-exec-4]|c.a.m.j.Iso8583AppClient|traceId=3ae98e7cc0657839|DEBUG|submit() called
+20260414 10:27:17.240|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|refNo>>0444173614135744
+20260414 10:27:17.248|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|from db. Cust Name	>>> ENEN
+20260414 10:27:17.261|[http-nio-9006-exec-4]|c.a.m.d.M.getDetailParameter|traceId=3ae98e7cc0657839|DEBUG|<==      Total: 1
+20260414 10:27:17.262|[http-nio-9006-exec-4]|o.p.c.c.ISO8583AccessorImpl|traceId=3ae98e7cc0657839|INFO |### mux is connected!
+20260414 10:27:17.249|[http-nio-9006-exec-4]|c.a.m.d.M.getDetailParameter|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: select type, module, name, value, description, app_flag from ge_parameters where app_flag = ? and module = ? and name = ? order by module, name
+20260414 10:27:17.239|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Account No MbPayment com.adidata.mb.entities.MbAccountInformation@b7ab5ea7[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@dbcdcb20[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@70c8d399[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016] 
+20260414 10:27:17.248|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|from db. Payee Code	>>> BPT0052
+20260414 10:27:17.249|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Submit To Bank1 dummy Proc Code : 9999999
+20260414 10:27:17.262|[http-nio-9006-exec-4]|c.a.m.j.Iso8583AdapterFactory|traceId=3ae98e7cc0657839|INFO |adapter retrieved is org.patimura.connector.iso8583.configurableadapter.ConfigurableClientAdapter@74bf5338
+20260414 10:27:17.270|[http-nio-9006-exec-4]|c.a.m.d.S.increment|traceId=3ae98e7cc0657839|DEBUG|<==    Updates: 1
+20260414 10:27:17.248|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|check payee com.adidata.mb.entities.Payee@39f1ba1a[maxAmount=0,maxLenght=0,menuId=4051,minAmount=0,minLenght=0,nameE=PEMKAB SUKABUMI/PL RATU,nameI=PEMKAB SUKABUMI/PL RATU,parent=23,payeeCode=BPT0052,payeeProducts=<null>,payeeType=BP,payeeValue=0052,status=1] 
+20260414 10:27:17.262|[http-nio-9006-exec-4]|o.p.c.c.ClientAdapterImpl|traceId=3ae98e7cc0657839|INFO |getAdapter : [Module Code: PaymentMultiSofServiceImpl.getPaymentNotification, Action Code: 029, UserID: 1253010731718016, Status: null, Status Result: null, Skip Validation: false, Skip Execution: false, Result Code: null, Reference No: 0444173614135744]@72faab9e
+20260414 10:27:17.248|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Payment Type 	= 23
+20260414 10:27:17.262|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|>>> paramCondition: [ 301099|541099 ]
+20260414 10:27:17.247|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|check MB Payment com.adidata.mb.entities.MbPayment@edb634a2[RetrievalRefNo=<null>,accessToken=<null>,alamat=<null>,alias=<null>,areaCode=<null>,billAmount=57697,billPeriod=<null>,billRefNo=<null>,customerName=ENEN,customerNo=320413000804400200,datePayment=Tue Apr 14 10:27:05 WIB 2026,denda=<null>,description=<null>,idPengesahan=<null>,identityNumber=<null>,identityType=<null>,jumlahBulan=<null>,jumlahTagihan=<null>,kecamatan=<null>,kodeProduk=<null>,lang=<null>,maxPayment=<null>,merk=<null>,metadata={"BILL_AMOUNT_57":"57697","KEC":"NYALINDUNG","DISKON":"0","TAHUN":"2026","TGL_TEMPO":"20260831","PROV":"JAWA BARAT","FIELD_RESERVED_57":"000000057697000000002500000000060197","KEL":"WANGUNREJA","DENDA":"0","LUAS_TANAH":"1457","ADDRESS":"JL WANGUN  -","LUAS_BANGUNAN":"0","TAHUN_TUNGGAK":"2026","FIELD_RESERVED_61":"3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026","BILL_AMOUNT_61":"57697"},meterStandCubication=ENEN,milikKe=<null>,milikTahun=<null>,model=<null>,namaPemilik=<null>,nik=<null>,nop=<null>,nopol=<null>,npop=<null>,ntb=<null>,payee=com.adidata.mb.entities.Payee@7fa08391[maxAmount=0,maxLenght=0,menuId=<null>,minAmount=0,minLenght=0,nameE=<null>,nameI=<null>,parent=<null>,payeeCode=BPT0052,payeeProducts=<null>,payeeType=<null>,payeeValue=<null>,status=0],payeeProduct=<null>,paymentType=23,saveToPaymentList=false,serviceCode=1,tahun=<null>,tahunPajak=<null>,tarifDaya=<null>,tbpkpBaru=<null>,tbpkpLama=<null>,toAccount=<null>,totalPayment=60197,transactionId=<null>,user=com.adidata.mb.entities.MbUserInformation@117a798f[accounts=[com.adidata.mb.entities.MbAccountInformation@b7ab5ea7[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@dbcdcb20[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@70c8d399[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016]],address1=<null>,address2=<null>,address3=<null>,address4=<null>,address5=<null>,cif=18JSZW,confirmNewPin=<null>,dateActivation=<null>,dateChangePin=Wed Apr 09 11:48:48 WIB 2025,dateLastLogin=Tue Apr 14 10:27:00 WIB 2026,dateOfBirth=<null>,dateRegistration=<null>,ecsVa=<null>,email=NAZDADARA8@GMAIL.COM,fcmToken=cTgOYh30QoejuB8xcPZvuf:APA91bGM1xLmXvBfSB108gxU3H08aUyhps6tgMIIRfCiI41nY5o5XwlHbg9ZEo44-U6dLtVCI-sIQYLT_8u9pvhoYKzogS2vjz3K37lYrGfFSWDbI_-NOqc,hpNo=6281563335730,isUePremium=0,lang=<null>,name=DARA NAZDA AMALI,newPin=<null>,nik=<null>,numFailedInputPin=<null>,oarStatus=0,pan=622011220011420298,pdpChat=<null>,pdpContent=<null>,pdpEmail=<null>,pdpStatus=Y,pin=801D4D2B493DCDA5D5933C4F3E817A1A9496E50FF186A63F2CF536676160333C,resetPin=0,segmentId=5,status=4,statusDataDonline=11,statusDataTrf=11,statusUe=<null>,uePassword=<null>,userAccount=<null>,userId=1253010731718016],account=com.adidata.mb.entities.MbAccountInformation@b7ab5ea7[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@dbcdcb20[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@70c8d399[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016],adminFee=2500,amount=<null>,mToken=<null>,pin=<null>,refNo=0444173614135744,responseCode=00,statusConfirm=1,dateCreate=<null>,dateTrx=Tue Apr 14 10:27:17 WIB 2026,executionType=<null>,mainFlag=<null>,recDateExpire=<null>,recDateInitiate=<null>,recMode=<null>,recParam=<null>,relRefNo=<null>,taskId=<null>,taskStatus=<null>,transactionType=<null>,user=<null>] 
+20260414 10:27:17.248|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= PBB Construct Req Commit {}
+20260414 10:27:17.247|[http-nio-9006-exec-4]|c.a.m.d.P.getPayment|traceId=3ae98e7cc0657839|DEBUG|<==      Total: 1
+20260414 10:27:17.248|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|>>> MetaData 		= {"BILL_AMOUNT_57":"57697","KEC":"NYALINDUNG","DISKON":"0","TAHUN":"2026","TGL_TEMPO":"20260831","PROV":"JAWA BARAT","FIELD_RESERVED_57":"000000057697000000002500000000060197","KEL":"WANGUNREJA","DENDA":"0","LUAS_TANAH":"1457","ADDRESS":"JL WANGUN  -","LUAS_BANGUNAN":"0","TAHUN_TUNGGAK":"2026","FIELD_RESERVED_61":"3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026","BILL_AMOUNT_61":"57697"}
+20260414 10:27:17.261|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Proc Code : [541019]
+20260414 10:27:17.271|[http-nio-9006-exec-4]|c.a.m.d.S.getById|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: 25(Integer)
+20260414 10:27:17.248|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|from db. Payee Name	>>> PEMKAB SUKABUMI/PL RATU
+20260414 10:27:17.281|[http-nio-9006-exec-4]|c.a.m.d.S.getById|traceId=3ae98e7cc0657839|DEBUG|<==      Total: 1
+20260414 10:27:17.239|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Account No List 0142523671100 
+20260414 10:27:18.694|[http-nio-9006-exec-4]|o.p.c.i.q.ISOConnector|traceId=3ae98e7cc0657839|INFO |sendMessage(): received message - Out: 0200 254486 027777  
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.j.Iso8583AdapterFactory|traceId=3ae98e7cc0657839|DEBUG|Iso8583AdapterFactory.getAdapter() ended, returning org.patimura.connector.iso8583.configurableadapter.ConfigurableClientAdapter@74bf5338
+20260414 10:27:18.694|[http-nio-9006-exec-4]|o.p.c.c.ClientAdapterImpl|traceId=3ae98e7cc0657839|INFO |getAdapter : [Module Code: PaymentMultiSofServiceImpl.getPaymentNotification, Action Code: 029, UserID: 1253010731718016, Status: null, Status Result: null, Skip Validation: false, Skip Execution: false, Result Code: null, Reference No: 0444173614135744]@72faab9e
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.j.Iso8583AdapterFactory|traceId=3ae98e7cc0657839|INFO |adapter retrieved is org.patimura.connector.iso8583.configurableadapter.ConfigurableClientAdapter@74bf5338
+20260414 10:27:18.694|[http-nio-9006-exec-4]|o.p.c.i.q.ISOConnector|traceId=3ae98e7cc0657839|INFO |sendMessage(): response code 00
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.j.Iso8583AdapterFactory|traceId=3ae98e7cc0657839|DEBUG|Iso8583AdapterFactory.getAdapter() called
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.d.U.updateUserActivity|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: UPDATE mb_user_activity set status = ? , status_result = ? , result_code = ? , time_response = SYSDATE , retrieval_ref_no = ? WHERE ref_no = ? and user_id = ?
+20260414 10:27:18.760|[http-nio-9006-exec-4]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=3ae98e7cc0657839|DEBUG|insert success 1
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|NOT PSTN
+20260414 10:27:18.721|[http-nio-9006-exec-4]|c.a.m.d.P.updatePayment|traceId=3ae98e7cc0657839|DEBUG|<==    Updates: 1
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.a.i.LoggingServiceImpl|traceId=3ae98e7cc0657839|INFO |>> timeRequest:Tue Apr 14 10:27:17 WIB 2026/Tue Apr 14 10:27:18 WIB 2026
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.a.i.LoggingServiceImpl|traceId=3ae98e7cc0657839|DEBUG|update user activity with refNo (0444173614135744) 
+20260414 10:27:18.727|[TaskMailExecutor::29]|c.a.m.s.i.EmailServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Custruct mail template DARA NAZDA AMALI/736141357441/320413000804400200/ENEN
+20260414 10:27:18.741|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|DEBUG|aop ----- applicationMessage [Module Code: PaymentMultiSofServiceImpl.getPaymentNotification, Action Code: 029, UserID: 1253010731718016, Status: 11, Status Result: 11, Skip Validation: false, Skip Execution: false, Result Code: 00, Reference No: 0444173614135744]@72faab9e
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= Diskon		 : 0 
+20260414 10:27:18.721|[http-nio-9006-exec-4]|c.a.m.d.P.updateMetadata|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: UPDATE mb_payment SET metadata = ? WHERE ref_no = ? and user_id = ?
+20260414 10:27:18.727|[TaskMailExecutor::29]|c.a.m.s.i.EmailServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> sendBillPaymentNotification Single
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.a.i.LoggingServiceImpl|traceId=3ae98e7cc0657839|DEBUG|update user activity with refNo (0444173614135744) 
+20260414 10:27:18.728|[TaskMailExecutor::29]|c.a.m.s.i.EmailServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Custruct mail template Tue Apr 14 10:27:05 WIB 2026/57697.0/2500.0/60197
+20260414 10:27:18.728|[TaskMailExecutor::29]|c.a.m.s.i.EmailServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Custruct mail template Done com.adidata.mb.services.impl.BillPaymentMailContent@c221431a
+20260414 10:27:18.760|[http-nio-9006-exec-4]|c.a.m.d.H.saveHistory|traceId=3ae98e7cc0657839|DEBUG|<==    Updates: 1
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.j.Iso8583AppClient|traceId=3ae98e7cc0657839|DEBUG|submit() ended
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= Denda		 : 0 
+20260414 10:27:18.708|[http-nio-9006-exec-4]|c.a.m.d.P.updatePayment|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: 2026-04-14 10:27:05.0(Timestamp), 3(Byte), 00(String), 736141357441(String), 0444173614135744(String), 1253010731718016(String)
+20260414 10:27:18.727|[TaskMailExecutor::29]|c.a.m.s.i.EmailServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> sendBillPaymentNotification
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|DEBUG|2 Status 11 ResultCode 00 
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= DB AdminFee  	 : 2500 
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|Payment Total Payment 60197 
+20260414 10:27:18.743|[http-nio-9006-exec-4]|c.a.m.d.H.saveHistory|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: 1776694701960320(Long), 1253010731718016(String), 105(String), 23(String), 0444173614135744(String), 2026-04-14 10:27:05.0(Timestamp), 60197(BigDecimal), {"refNo":"0444173614135744","accFromList":[{"accountNo":"0142523671100","accountType":"S    ","productCode":"EA","productName":"Tabungan Tandamata","currencyCode":"IDR","amount":60197.0}],"parent":"23","payeeCode":"BPT0052","payeeName":"PEMKAB SUKABUMI/PL RATU","accFrom":"0142523671100","custNo":"320413000804400200","custName":"ENEN","adminFee":2500.0,"totalPayment":60197.00,"maxPayment":0.00,"executionType":0,"amountPayment":57697.00,"retrievalRefNo":"357441","statusTransaction":1,"kotaKab":"PEMKAB SUKABUMI/PL RATU","denda":0.0,"datePayment":1776137225000,"tahun":"2026","diskon":0.0,"lokasi":"JL WANGUN  - WANGUNREJA NYALINDUNG JAWA BARAT","luasTanah":"1457","luasBangunan":"0","tahunTunggak":"2026","jumlahBulan":0,"serviceCode":"1","expDate":"","groupId":"","groupName":"","description":"","collectorName":"","collectorHp":"","totalNop":"","responseCode":"00"}(String)
+20260414 10:27:18.728|[SimpleAsyncTaskExecutor-3911]|c.a.m.s.c.NotificationClient|traceId=3ae98e7cc0657839|DEBUG|MbPayment from resList: com.adidata.mb.entities.MbPayment@edb634a2[RetrievalRefNo=736141357441,accessToken=<null>,alamat=<null>,alias=<null>,areaCode=<null>,billAmount=57697.0,billPeriod=<null>,billRefNo=-,customerName=ENEN,customerNo=320413000804400200,datePayment=Tue Apr 14 10:27:05 WIB 2026,denda=<null>,description=<null>,idPengesahan=<null>,identityNumber=<null>,identityType=<null>,jumlahBulan=<null>,jumlahTagihan=<null>,kecamatan=<null>,kodeProduk=<null>,lang=<null>,maxPayment=<null>,merk=<null>,metadata={"BILL_AMOUNT_57":"57697","KEC":"NYALINDUNG","DISKON":"0","TAHUN":"2026","TGL_TEMPO":"20260831","PROV":"JAWA BARAT","FIELD_RESERVED_57":"000000057697000000002500000000060197","KEL":"WANGUNREJA","DENDA":"0","LUAS_TANAH":"1457","ADDRESS":"JL WANGUN  -","LUAS_BANGUNAN":"0","TAHUN_TUNGGAK":"2026","FIELD_RESERVED_61":"3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026","BILL_AMOUNT_61":"57697"},meterStandCubication=ENEN,milikKe=<null>,milikTahun=<null>,model=<null>,namaPemilik=<null>,nik=<null>,nop=<null>,nopol=<null>,npop=<null>,ntb=<null>,payee=com.adidata.mb.entities.Payee@39f1ba1a[maxAmount=0,maxLenght=0,menuId=4051,minAmount=0,minLenght=0,nameE=PEMKAB SUKABUMI/PL RATU,nameI=PEMKAB SUKABUMI/PL RATU,parent=23,payeeCode=BPT0052,payeeProducts=<null>,payeeType=BP,payeeValue=0052,status=1],payeeProduct=<null>,paymentType=23,saveToPaymentList=false,serviceCode=1,tahun=<null>,tahunPajak=<null>,tarifDaya=<null>,tbpkpBaru=<null>,tbpkpLama=<null>,toAccount=<null>,totalPayment=60197,transactionId=<null>,user=com.adidata.mb.entities.MbUserInformation@117a798f[accounts=[com.adidata.mb.entities.MbAccountInformation@b7ab5ea7[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@dbcdcb20[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@70c8d399[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016]],address1=<null>,address2=<null>,address3=<null>,address4=<null>,address5=<null>,cif=18JSZW,confirmNewPin=<null>,dateActivation=<null>,dateChangePin=Wed Apr 09 11:48:48 WIB 2025,dateLastLogin=Tue Apr 14 10:27:00 WIB 2026,dateOfBirth=<null>,dateRegistration=<null>,ecsVa=<null>,email=NAZDADARA8@GMAIL.COM,fcmToken=cTgOYh30QoejuB8xcPZvuf:APA91bGM1xLmXvBfSB108gxU3H08aUyhps6tgMIIRfCiI41nY5o5XwlHbg9ZEo44-U6dLtVCI-sIQYLT_8u9pvhoYKzogS2vjz3K37lYrGfFSWDbI_-NOqc,hpNo=6281563335730,isUePremium=0,lang=<null>,name=DARA NAZDA AMALI,newPin=<null>,nik=<null>,numFailedInputPin=<null>,oarStatus=0,pan=622011220011420298,pdpChat=<null>,pdpContent=<null>,pdpEmail=<null>,pdpStatus=Y,pin=801D4D2B493DCDA5D5933C4F3E817A1A9496E50FF186A63F2CF536676160333C,resetPin=0,segmentId=5,status=4,statusDataDonline=11,statusDataTrf=11,statusUe=<null>,uePassword=<null>,userAccount=<null>,userId=1253010731718016],account=com.adidata.mb.entities.MbAccountInformation@b7ab5ea7[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@dbcdcb20[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@70c8d399[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016],adminFee=2500.0,amount=<null>,mToken=<null>,pin=<null>,refNo=0444173614135744,responseCode=00,statusConfirm=3,dateCreate=<null>,dateTrx=Tue Apr 14 10:27:17 WIB 2026,executionType=0,mainFlag=<null>,recDateExpire=<null>,recDateInitiate=<null>,recMode=<null>,recParam=<null>,relRefNo=<null>,taskId=<null>,taskStatus=<null>,transactionType=<null>,user=<null>]
+20260414 10:27:18.729|[RewardExecutor1::125]|c.a.m.s.c.r.RewardPointClient|traceId=3ae98e7cc0657839|DEBUG|reward transaction surl [http://192.168.135.36:8881/api/v1/transactions]
+20260414 10:27:18.729|[RewardExecutor1::125]|c.a.m.s.c.r.RewardPointClient|traceId=3ae98e7cc0657839|INFO |Reward Menu ID [4051]
+20260414 10:27:18.729|[SimpleAsyncTaskExecutor-3911]|c.a.m.s.c.NotificationClient|traceId=3ae98e7cc0657839|DEBUG|payload: {title=Pembayaran Pajak/Retribusi berhasil, body=Pembayaran Pajak/Retribusi PEMKAB SUKABUMI/PL RATU sebesar Rp60.197,00 telah berhasil, fcmToken=cTgOYh30QoejuB8xcPZvuf:APA91bGM1xLmXvBfSB108gxU3H08aUyhps6tgMIIRfCiI41nY5o5XwlHbg9ZEo44-U6dLtVCI-sIQYLT_8u9pvhoYKzogS2vjz3K37lYrGfFSWDbI_-NOqc}
+20260414 10:27:18.742|[http-nio-9006-exec-4]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=3ae98e7cc0657839|DEBUG|>>> User Id 1253010731718016
+20260414 10:27:18.694|[http-nio-9006-exec-4]|o.p.c.c.ClientAdapterImpl|traceId=3ae98e7cc0657839|INFO |ClientAdapterImpl.parseResponse() received this message  In: 0210 254486 027777  
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= Cust No		 : 320413000804400200 
+20260414 10:27:18.708|[http-nio-9006-exec-4]|c.a.m.d.P.updatePayment|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: UPDATE mb_payment SET date_payment = ?, status_confirm = ?, response_code = ?, retrieval_ref_no = ? WHERE ref_no = ? and user_id = ?
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|DEBUG|1 Status null ResultCode 00 
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.d.U.updateUserActivity|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: 11(Byte), 11(Byte), 00(String), 736141357441(String), 0444173614135744(String), 1253010731718016(String)
+20260414 10:27:18.728|[TaskMailExecutor::29]|c.a.m.s.i.EmailServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>	 Additional Mail Data (KONVEN): {}
+20260414 10:27:18.729|[RewardExecutor1::125]|c.a.m.s.c.r.RewardPointClient|traceId=3ae98e7cc0657839|DEBUG|requestBody [{
+  "paymentSource" : {
+    "msisdn" : "6281563335730",
+    "conventional" : 60197
+  },
+  "transactionTime" : 1776137238729,
+  "refNo" : "0444173614135744",
+  "menuId" : "4051"
+}]
+20260414 10:27:18.739|[SimpleAsyncTaskExecutor-3911]|c.a.m.s.c.NotificationClient|traceId=3ae98e7cc0657839|DEBUG|>> response entity is: OK
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.i.PaymentBSIImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Customer Name : ENEN
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= PBB Parse Resp Commit {}
+20260414 10:27:18.728|[TaskMailExecutor::29]|c.a.m.s.i.EmailServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Custruct mail template 23/BPT0052/1
+20260414 10:27:18.728|[TaskMailExecutor::29]|c.a.m.s.i.EmailServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Construct mail done
+20260414 10:27:18.728|[SimpleAsyncTaskExecutor-3911]|c.a.m.s.c.NotificationClient|traceId=3ae98e7cc0657839|DEBUG|totalAmount: 60197
+20260414 10:27:18.729|[SimpleAsyncTaskExecutor-3911]|c.a.m.s.c.NotificationClient|traceId=3ae98e7cc0657839|DEBUG|parent: com.adidata.mb.entities.Payee@8572dbae[maxAmount=0,maxLenght=0,menuId=4051,minAmount=0,minLenght=0,nameE=PBB,nameI=PBB,parent=<null>,payeeCode=23,payeeProducts=<null>,payeeType=<null>,payeeValue=<null>,status=1]
+20260414 10:27:18.741|[http-nio-9006-exec-4]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=3ae98e7cc0657839|DEBUG|>	 Mp: com.adidata.mb.entities.MbPayment@edb634a2[RetrievalRefNo=736141357441,accessToken=<null>,alamat=<null>,alias=<null>,areaCode=<null>,billAmount=57697.0,billPeriod=<null>,billRefNo=-,customerName=ENEN,customerNo=320413000804400200,datePayment=Tue Apr 14 10:27:05 WIB 2026,denda=<null>,description=<null>,idPengesahan=<null>,identityNumber=<null>,identityType=<null>,jumlahBulan=<null>,jumlahTagihan=<null>,kecamatan=<null>,kodeProduk=<null>,lang=<null>,maxPayment=<null>,merk=<null>,metadata={"BILL_AMOUNT_57":"57697","KEC":"NYALINDUNG","DISKON":"0","TAHUN":"2026","TGL_TEMPO":"20260831","PROV":"JAWA BARAT","FIELD_RESERVED_57":"000000057697000000002500000000060197","KEL":"WANGUNREJA","DENDA":"0","LUAS_TANAH":"1457","ADDRESS":"JL WANGUN  -","LUAS_BANGUNAN":"0","TAHUN_TUNGGAK":"2026","FIELD_RESERVED_61":"3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026","BILL_AMOUNT_61":"57697"},meterStandCubication=ENEN,milikKe=<null>,milikTahun=<null>,model=<null>,namaPemilik=<null>,nik=<null>,nop=<null>,nopol=<null>,npop=<null>,ntb=<null>,payee=com.adidata.mb.entities.Payee@39f1ba1a[maxAmount=0,maxLenght=0,menuId=4051,minAmount=0,minLenght=0,nameE=PEMKAB SUKABUMI/PL RATU,nameI=PEMKAB SUKABUMI/PL RATU,parent=23,payeeCode=BPT0052,payeeProducts=<null>,payeeType=BP,payeeValue=0052,status=1],payeeProduct=<null>,paymentType=23,saveToPaymentList=false,serviceCode=1,tahun=<null>,tahunPajak=<null>,tarifDaya=<null>,tbpkpBaru=<null>,tbpkpLama=<null>,toAccount=<null>,totalPayment=60197,transactionId=<null>,user=com.adidata.mb.entities.MbUserInformation@117a798f[accounts=[com.adidata.mb.entities.MbAccountInformation@b7ab5ea7[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@dbcdcb20[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@70c8d399[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016]],address1=<null>,address2=<null>,address3=<null>,address4=<null>,address5=<null>,cif=18JSZW,confirmNewPin=<null>,dateActivation=<null>,dateChangePin=Wed Apr 09 11:48:48 WIB 2025,dateLastLogin=Tue Apr 14 10:27:00 WIB 2026,dateOfBirth=<null>,dateRegistration=<null>,ecsVa=<null>,email=NAZDADARA8@GMAIL.COM,fcmToken=cTgOYh30QoejuB8xcPZvuf:APA91bGM1xLmXvBfSB108gxU3H08aUyhps6tgMIIRfCiI41nY5o5XwlHbg9ZEo44-U6dLtVCI-sIQYLT_8u9pvhoYKzogS2vjz3K37lYrGfFSWDbI_-NOqc,hpNo=6281563335730,isUePremium=0,lang=<null>,name=DARA NAZDA AMALI,newPin=<null>,nik=<null>,numFailedInputPin=<null>,oarStatus=0,pan=622011220011420298,pdpChat=<null>,pdpContent=<null>,pdpEmail=<null>,pdpStatus=Y,pin=801D4D2B493DCDA5D5933C4F3E817A1A9496E50FF186A63F2CF536676160333C,resetPin=0,segmentId=5,status=4,statusDataDonline=11,statusDataTrf=11,statusUe=<null>,uePassword=<null>,userAccount=<null>,userId=1253010731718016],account=com.adidata.mb.entities.MbAccountInformation@b7ab5ea7[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@dbcdcb20[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@70c8d399[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016],adminFee=2500.0,amount=<null>,mToken=<null>,pin=<null>,refNo=0444173614135744,responseCode=00,statusConfirm=3,dateCreate=<null>,dateTrx=Tue Apr 14 10:27:17 WIB 2026,executionType=0,mainFlag=<null>,recDateExpire=<null>,recDateInitiate=<null>,recMode=<null>,recParam=<null>,relRefNo=<null>,taskId=<null>,taskStatus=<null>,transactionType=<null>,user=<null>]
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= AdminFee  	 : 2500 
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|Payment AdminFee      2500.0 
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.a.i.LoggingServiceImpl|traceId=3ae98e7cc0657839|DEBUG|update user activity with status (11) 
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.a.i.LoggingServiceImpl|traceId=3ae98e7cc0657839|DEBUG|rrn: 736141357441
+20260414 10:27:18.741|[http-nio-9006-exec-4]|c.a.m.d.U.updateUserActivity|traceId=3ae98e7cc0657839|DEBUG|<==    Updates: 1
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.d.P.updateMetadata|traceId=3ae98e7cc0657839|DEBUG|<==    Updates: 1
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> last ResCode : 00
+20260414 10:27:18.727|[TaskMailExecutor::29]|c.a.m.s.i.EmailServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> to Email : NAZDADARA8@GMAIL.COM
+20260414 10:27:18.729|[SimpleAsyncTaskExecutor-3911]|c.a.m.s.c.NotificationClient|traceId=3ae98e7cc0657839|DEBUG|product : com.adidata.mb.entities.Payee@39f1ba1a[maxAmount=0,maxLenght=0,menuId=4051,minAmount=0,minLenght=0,nameE=PEMKAB SUKABUMI/PL RATU,nameI=PEMKAB SUKABUMI/PL RATU,parent=23,payeeCode=BPT0052,payeeProducts=<null>,payeeType=BP,payeeValue=0052,status=1]
+20260414 10:27:18.741|[http-nio-9006-exec-4]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=3ae98e7cc0657839|DEBUG|pay.getAmount(): null
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> last ResCode2 : 00
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.a.i.LoggingServiceImpl|traceId=3ae98e7cc0657839|DEBUG|update user activity with statuscode (11) 
+20260414 10:27:18.727|[SimpleAsyncTaskExecutor-3911]|c.a.m.s.c.NotificationClient|traceId=3ae98e7cc0657839|DEBUG|>>> sendNotification: 0444173614135744
+20260414 10:27:18.741|[http-nio-9006-exec-4]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=3ae98e7cc0657839|DEBUG|Lokasi = JL WANGUN  - WANGUNREJA NYALINDUNG JAWA BARAT
+20260414 10:27:18.741|[http-nio-9006-exec-4]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=3ae98e7cc0657839|DEBUG|>> determine status trx for RC: 00
+20260414 10:27:18.761|[http-nio-9006-exec-4]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=3ae98e7cc0657839|DEBUG|Response [{
+  "refNo" : "0444173614135744",
+  "accFromList" : [ {
+    "accountNo" : "0142523671100",
+    "accountType" : "S    ",
+    "productCode" : "EA",
+    "productName" : "Tabungan Tandamata",
+    "currencyCode" : "IDR",
+    "amount" : 60197.0
+  } ],
+  "parent" : "23",
+  "payeeCode" : "BPT0052",
+  "payeeName" : "PEMKAB SUKABUMI/PL RATU",
+  "accFrom" : "0142523671100",
+  "custNo" : "320413000804400200",
+  "custName" : "ENEN",
+  "adminFee" : 2500.0,
+  "totalPayment" : 60197.00,
+  "maxPayment" : 0.00,
+  "executionType" : 0,
+  "amountPayment" : 57697.00,
+  "retrievalRefNo" : "357441",
+  "statusTransaction" : 1,
+  "kotaKab" : "PEMKAB SUKABUMI/PL RATU",
+  "denda" : 0.0,
+  "datePayment" : 1776137225000,
+  "tahun" : "2026",
+  "diskon" : 0.0,
+  "lokasi" : "JL WANGUN  - WANGUNREJA NYALINDUNG JAWA BARAT",
+  "luasTanah" : "1457",
+  "luasBangunan" : "0",
+  "tahunTunggak" : "2026",
+  "jumlahBulan" : 0,
+  "serviceCode" : "1",
+  "expDate" : "",
+  "groupId" : "",
+  "groupName" : "",
+  "description" : "",
+  "collectorName" : "",
+  "collectorHp" : "",
+  "totalNop" : "",
+  "responseCode" : "00"
+}]
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= Customer No		: 320413000804400200 
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= Customer Name		: ENEN 
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= Bill Amount 		: 57697 
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= AdminFee  		: 2500 
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= Total Payment 	: 60197 
+20260414 10:27:18.721|[http-nio-9006-exec-4]|c.a.m.d.P.updateMetadata|traceId=3ae98e7cc0657839|DEBUG|==> Parameters: {"BILL_AMOUNT_57":"57697","KEC":"NYALINDUNG","DISKON":"0","TAHUN":"2026","TGL_TEMPO":"20260831","PROV":"JAWA BARAT","FIELD_RESERVED_57":"000000057697000000002500000000060197","KEL":"WANGUNREJA","DENDA":"0","LUAS_TANAH":"1457","ADDRESS":"JL WANGUN  -","LUAS_BANGUNAN":"0","TAHUN_TUNGGAK":"2026","FIELD_RESERVED_61":"3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026","BILL_AMOUNT_61":"57697"}(String), 0444173614135744(String), 1253010731718016(String)
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.a.i.LoggingServiceImpl|traceId=3ae98e7cc0657839|DEBUG|update user activity with userId (1253010731718016) 
+20260414 10:27:18.729|[SimpleAsyncTaskExecutor-3911]|c.a.m.s.c.NotificationClient|traceId=3ae98e7cc0657839|DEBUG|Here!
+20260414 10:27:18.742|[http-nio-9006-exec-4]|c.a.m.c.PaymentMultiSofControllerHelper|traceId=3ae98e7cc0657839|DEBUG|>	 Exec. Type: 0
+20260414 10:27:18.741|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|DEBUG|aop ----- finish
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|Payment BillAmount    57697.0 
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|Payment getCustomerNo 320413000804400200 
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= PBB Parse Resp {}
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|Payment getRefNo      0444173614135744 
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.a.i.PaymentPLNServiceAspect|traceId=3ae98e7cc0657839|DEBUG|is kkpd user ? null
+20260414 10:27:18.728|[TaskMailExecutor::29]|c.a.m.s.i.EmailServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>	 determineTemplate ( py / serviceCode ): ( com.adidata.mb.entities.Payee@39f1ba1a[maxAmount=0,maxLenght=0,menuId=4051,minAmount=0,minLenght=0,nameE=PEMKAB SUKABUMI/PL RATU,nameI=PEMKAB SUKABUMI/PL RATU,parent=23,payeeCode=BPT0052,payeeProducts=<null>,payeeType=BP,payeeValue=0052,status=1] / 1 )
+20260414 10:27:18.729|[SimpleAsyncTaskExecutor-3911]|c.a.m.s.c.NotificationClient|traceId=3ae98e7cc0657839|DEBUG|Request [{
+  "title" : "Pembayaran Pajak/Retribusi berhasil",
+  "body" : "Pembayaran Pajak/Retribusi PEMKAB SUKABUMI/PL RATU sebesar Rp60.197,00 telah berhasil",
+  "fcmToken" : "cTgOYh30QoejuB8xcPZvuf:APA91bGM1xLmXvBfSB108gxU3H08aUyhps6tgMIIRfCiI41nY5o5XwlHbg9ZEo44-U6dLtVCI-sIQYLT_8u9pvhoYKzogS2vjz3K37lYrGfFSWDbI_-NOqc"
+}]
+20260414 10:27:18.727|[TaskMailExecutor::29]|c.a.m.s.i.EmailServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>>	 TWB RRN: 736141357441
+20260414 10:27:18.727|[SimpleAsyncTaskExecutor-3911]|c.a.m.s.c.NotificationClient|traceId=3ae98e7cc0657839|DEBUG|>> generatePayloadForPaymentNotification
+20260414 10:27:18.743|[http-nio-9006-exec-4]|c.a.m.d.H.saveHistory|traceId=3ae98e7cc0657839|DEBUG|==>  Preparing: INSERT INTO mb_history (history_id, user_id, transaction_type, parent, ref_no, transaction_date, amount, jsonData, created, modified) Values (?, ?, ?, ?, ?, ?, ?, ?, SYSDATE, SYSDATE)
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.b.h.PaymentPBBHelper|traceId=3ae98e7cc0657839|DEBUG|=-= Bill Amount  	 : 57697 
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|Payment Metadata		{"BILL_AMOUNT_57":"57697","KEC":"NYALINDUNG","DISKON":"0","TAHUN":"2026","TGL_TEMPO":"20260831","PROV":"JAWA BARAT","FIELD_RESERVED_57":"000000057697000000002500000000060197","KEL":"WANGUNREJA","DENDA":"0","LUAS_TANAH":"1457","ADDRESS":"JL WANGUN  -","LUAS_BANGUNAN":"0","TAHUN_TUNGGAK":"2026","FIELD_RESERVED_61":"3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026","BILL_AMOUNT_61":"57697"} 
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.s.i.PaymentMultiSofServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Try To Send Mail Single
+20260414 10:27:18.727|[http-nio-9006-exec-4]|c.a.m.a.i.LoggingServiceImpl|traceId=3ae98e7cc0657839|DEBUG|update user activity with resCode (00) 
+20260414 10:27:18.694|[http-nio-9006-exec-4]|c.a.m.j.Iso8583AppClient|traceId=3ae98e7cc0657839|WARN |afterSuccessfulSubmit() invoked!
+20260414 10:27:18.727|[TaskMailExecutor::29]|c.a.m.s.i.EmailServiceImpl|traceId=3ae98e7cc0657839|DEBUG|>>> Custruct mail template com.adidata.mb.entities.MbPayment@edb634a2[RetrievalRefNo=736141357441,accessToken=<null>,alamat=<null>,alias=<null>,areaCode=<null>,billAmount=57697.0,billPeriod=<null>,billRefNo=-,customerName=ENEN,customerNo=320413000804400200,datePayment=Tue Apr 14 10:27:05 WIB 2026,denda=<null>,description=<null>,idPengesahan=<null>,identityNumber=<null>,identityType=<null>,jumlahBulan=<null>,jumlahTagihan=<null>,kecamatan=<null>,kodeProduk=<null>,lang=<null>,maxPayment=<null>,merk=<null>,metadata={"BILL_AMOUNT_57":"57697","KEC":"NYALINDUNG","DISKON":"0","TAHUN":"2026","TGL_TEMPO":"20260831","PROV":"JAWA BARAT","FIELD_RESERVED_57":"000000057697000000002500000000060197","KEL":"WANGUNREJA","DENDA":"0","LUAS_TANAH":"1457","ADDRESS":"JL WANGUN  -","LUAS_BANGUNAN":"0","TAHUN_TUNGGAK":"2026","FIELD_RESERVED_61":"3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026","BILL_AMOUNT_61":"57697"},meterStandCubication=ENEN,milikKe=<null>,milikTahun=<null>,model=<null>,namaPemilik=<null>,nik=<null>,nop=<null>,nopol=<null>,npop=<null>,ntb=<null>,payee=com.adidata.mb.entities.Payee@39f1ba1a[maxAmount=0,maxLenght=0,menuId=4051,minAmount=0,minLenght=0,nameE=PEMKAB SUKABUMI/PL RATU,nameI=PEMKAB SUKABUMI/PL RATU,parent=23,payeeCode=BPT0052,payeeProducts=<null>,payeeType=BP,payeeValue=0052,status=1],payeeProduct=<null>,paymentType=23,saveToPaymentList=false,serviceCode=1,tahun=<null>,tahunPajak=<null>,tarifDaya=<null>,tbpkpBaru=<null>,tbpkpLama=<null>,toAccount=<null>,totalPayment=60197,transactionId=<null>,user=com.adidata.mb.entities.MbUserInformation@117a798f[accounts=[com.adidata.mb.entities.MbAccountInformation@b7ab5ea7[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@dbcdcb20[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@70c8d399[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016]],address1=<null>,address2=<null>,address3=<null>,address4=<null>,address5=<null>,cif=18JSZW,confirmNewPin=<null>,dateActivation=<null>,dateChangePin=Wed Apr 09 11:48:48 WIB 2025,dateLastLogin=Tue Apr 14 10:27:00 WIB 2026,dateOfBirth=<null>,dateRegistration=<null>,ecsVa=<null>,email=NAZDADARA8@GMAIL.COM,fcmToken=cTgOYh30QoejuB8xcPZvuf:APA91bGM1xLmXvBfSB108gxU3H08aUyhps6tgMIIRfCiI41nY5o5XwlHbg9ZEo44-U6dLtVCI-sIQYLT_8u9pvhoYKzogS2vjz3K37lYrGfFSWDbI_-NOqc,hpNo=6281563335730,isUePremium=0,lang=<null>,name=DARA NAZDA AMALI,newPin=<null>,nik=<null>,numFailedInputPin=<null>,oarStatus=0,pan=622011220011420298,pdpChat=<null>,pdpContent=<null>,pdpEmail=<null>,pdpStatus=Y,pin=801D4D2B493DCDA5D5933C4F3E817A1A9496E50FF186A63F2CF536676160333C,resetPin=0,segmentId=5,status=4,statusDataDonline=11,statusDataTrf=11,statusUe=<null>,uePassword=<null>,userAccount=<null>,userId=1253010731718016],account=com.adidata.mb.entities.MbAccountInformation@b7ab5ea7[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@dbcdcb20[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@70c8d399[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016],adminFee=2500.0,amount=<null>,mToken=<null>,pin=<null>,refNo=0444173614135744,responseCode=00,statusConfirm=3,dateCreate=<null>,dateTrx=Tue Apr 14 10:27:17 WIB 2026,executionType=0,mainFlag=<null>,recDateExpire=<null>,recDateInitiate=<null>,recMode=<null>,recParam=<null>,relRefNo=<null>,taskId=<null>,taskStatus=<null>,transactionType=<null>,user=<null>]
+20260414 10:27:18.727|[SimpleAsyncTaskExecutor-3911]|c.a.m.s.c.NotificationClient|traceId=3ae98e7cc0657839|DEBUG|ui: com.adidata.mb.entities.MbUserInformation@117a798f[accounts=[com.adidata.mb.entities.MbAccountInformation@b7ab5ea7[accountNo=0142523671100,accountType=S    ,accountVa=<null>,branchCode=<null>,ccy=<null>,cpan=<null>,currency=com.adidata.mb.entities.Currency@dbcdcb20[buyRate=<null>,currencyCode=IDR,isoCurrencyId=360,name=<null>,sellRate=<null>],dateInserted=<null>,flag=<null>,isUePremium=<null>,lastBalance=<null>,name=<null>,primaryAccount=<null>,primaryIndicator=0,product=com.adidata.mb.entities.Product@70c8d399[currency=<null>,name=Tabungan Tandamata,productCode=EA,serviceCode=001,shortName=<null>],status=<null>,type=<null>,userId=1253010731718016]],address1=<null>,address2=<null>,address3=<null>,address4=<null>,address5=<null>,cif=18JSZW,confirmNewPin=<null>,dateActivation=<null>,dateChangePin=Wed Apr 09 11:48:48 WIB 2025,dateLastLogin=Tue Apr 14 10:27:00 WIB 2026,dateOfBirth=<null>,dateRegistration=<null>,ecsVa=<null>,email=NAZDADARA8@GMAIL.COM,fcmToken=cTgOYh30QoejuB8xcPZvuf:APA91bGM1xLmXvBfSB108gxU3H08aUyhps6tgMIIRfCiI41nY5o5XwlHbg9ZEo44-U6dLtVCI-sIQYLT_8u9pvhoYKzogS2vjz3K37lYrGfFSWDbI_-NOqc,hpNo=6281563335730,isUePremium=0,lang=<null>,name=DARA NAZDA AMALI,newPin=<null>,nik=<null>,numFailedInputPin=<null>,oarStatus=0,pan=622011220011420298,pdpChat=<null>,pdpContent=<null>,pdpEmail=<null>,pdpStatus=Y,pin=801D4D2B493DCDA5D5933C4F3E817A1A9496E50FF186A63F2CF536676160333C,resetPin=0,segmentId=5,status=4,statusDataDonline=11,statusDataTrf=11,statusUe=<null>,uePassword=<null>,userAccount=<null>,userId=1253010731718016]
+20260414 10:27:18.770|[RewardExecutor1::125]|c.a.m.s.c.r.RewardPointClient|traceId=3ae98e7cc0657839|INFO |reward transaction PHONE [6281563335730] RefNo [0444173614135744] menuId [4051] Success ? [false]
+20260414 10:27:18.770|[RewardExecutor1::125]|c.a.m.s.c.r.RewardPointClient|traceId=3ae98e7cc0657839|ERROR|>> TIMEOUT!
+org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://192.168.135.36:8881/api/v1/transactions": Connect to 192.168.135.36:8881 [/192.168.135.36] failed: Connection refused (Connection refused); nested exception is org.apache.http.conn.HttpHostConnectException: Connect to 192.168.135.36:8881 [/192.168.135.36] failed: Connection refused (Connection refused)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:746)
+	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:672)
+	at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:581)
+	at com.adidata.mb.services.client.reward.RewardPointClient.sendTransactionReward(RewardPointClient.java:110)
+	at com.adidata.mb.services.client.reward.RewardPointClient$$FastClassBySpringCGLIB$$3a0f858e.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.invokeJoinpoint(CglibAopProxy.java:779)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:750)
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:88)
+	at org.springframework.cloud.sleuth.instrument.async.TraceAsyncAspect.traceBackgroundThread(TraceAsyncAspect.java:70)
+	at jdk.internal.reflect.GeneratedMethodAccessor577.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:572)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:644)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:633)
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:70)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:750)
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:95)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:750)
+	at org.springframework.aop.interceptor.AsyncExecutionInterceptor.lambda$invoke$0(AsyncExecutionInterceptor.java:115)
+	at org.springframework.cloud.sleuth.instrument.async.TraceCallable.call(TraceCallable.java:71)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:836)
+Caused by: org.apache.http.conn.HttpHostConnectException: Connect to 192.168.135.36:8881 [/192.168.135.36] failed: Connection refused (Connection refused)
+	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:156)
+	at org.apache.http.impl.conn.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:376)
+	at org.apache.http.impl.execchain.MainClientExec.establishRoute(MainClientExec.java:393)
+	at org.apache.http.impl.execchain.MainClientExec.execute(MainClientExec.java:236)
+	at org.apache.http.impl.execchain.ProtocolExec.execute(ProtocolExec.java:186)
+	at org.apache.http.impl.execchain.RetryExec.execute(RetryExec.java:89)
+	at org.apache.http.impl.execchain.RedirectExec.execute(RedirectExec.java:110)
+	at org.apache.http.impl.client.InternalHttpClient.doExecute(InternalHttpClient.java:185)
+	at org.apache.http.impl.client.CloseableHttpClient.execute(CloseableHttpClient.java:83)
+	at org.apache.http.impl.client.CloseableHttpClient.execute(CloseableHttpClient.java:56)
+	at org.springframework.http.client.HttpComponentsClientHttpRequest.executeInternal(HttpComponentsClientHttpRequest.java:87)
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:53)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:109)
+	at brave.spring.web.TracingClientHttpRequestInterceptor.intercept(TracingClientHttpRequestInterceptor.java:56)
+	at org.springframework.cloud.sleuth.instrument.web.client.LazyTracingClientHttpRequestInterceptor.intercept(TraceWebClientAutoConfiguration.java:316)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:93)
+	at org.springframework.http.client.InterceptingClientHttpRequest.executeInternal(InterceptingClientHttpRequest.java:77)
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:53)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:737)
+	... 27 common frames omitted
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at java.base/java.net.Socket.connect(Socket.java:609)
+	at org.apache.http.conn.socket.PlainConnectionSocketFactory.connectSocket(PlainConnectionSocketFactory.java:75)
+	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:142)
+	... 47 common frames omitted
+	
+	
+	
+	
+	
+<log realm="bjb-isoproxymb-channel-1/192.168.127.148:15872" at="2026-04-14T10:27:17.283083241">
+  <send>
+    <isomsg direction="outgoing">
+      <!-- com.adidata.mb.connector.iso8583.packager.BJBISO87APackager -->
+      <field id="0" value="0200"/>
+      <field id="2" value="622011220011420298"/>
+      <field id="3" value="541019"/>
+      <field id="4" value="000000057697"/>
+      <field id="7" value="0414032717"/>
+      <field id="11" value="254486"/>
+      <field id="12" value="102717"/>
+      <field id="13" value="0414"/>
+      <field id="15" value="0414"/>
+      <field id="18" value="6017"/>
+      <field id="22" value="010"/>
+      <field id="32" value="0001107777"/>
+      <field id="33" value="00110"/>
+      <field id="35" value="014252_____________0000"/>
+      <field id="37" value="736141357441"/>
+      <field id="41" value="027777  "/>
+      <field id="42" value="027777         "/>
+      <field id="43" value="BJB MOBILE                              "/>
+      <field id="49" value="360"/>
+      <field id="57" value="000000057697000000002500000000060197"/>
+      <field id="59" value="PAY"/>
+      <field id="60" value="PBB"/>
+      <field id="61" value="3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026"/>
+      <field id="63" value="214"/>
+      <field id="102" value="0142523671100"/>
+      <field id="107" value="0052"/>
+    </isomsg>
+    <trace-id>7dcc9416</trace-id>
+  </send>
+</log>
+<log realm="bjb-isoproxymb-channel-1/192.168.127.148:15872" at="2026-04-14T10:27:18.692942669" lifespan="960ms">
+  <receive>
+    <isomsg direction="incoming">
+      <!-- com.adidata.mb.connector.iso8583.packager.BJBISO87APackager -->
+      <field id="0" value="0210"/>
+      <field id="2" value="622011220011420298"/>
+      <field id="3" value="541019"/>
+      <field id="4" value="000000057697"/>
+      <field id="7" value="0414032717"/>
+      <field id="11" value="254486"/>
+      <field id="12" value="102717"/>
+      <field id="15" value="0414"/>
+      <field id="18" value="6017"/>
+      <field id="22" value="010"/>
+      <field id="32" value="0001107777"/>
+      <field id="33" value="0011041112"/>
+      <field id="35" value="014252_____________0000"/>
+      <field id="37" value="736141357441"/>
+      <field id="39" value="00"/>
+      <field id="41" value="027777  "/>
+      <field id="42" value="027777         "/>
+      <field id="43" value="BJB MOBILE                              "/>
+      <field id="47" value="1776137238519"/>
+      <field id="48" value="MBL-77773593357441"/>
+      <field id="49" value="360"/>
+      <field id="57" value="000000057697000000002500000000060197"/>
+      <field id="59" value="PAYPBB"/>
+      <field id="60" value="PBB"/>
+      <field id="61" value="3204130008044002002026ENEN                               JL WANGUN  -                       WANGUNREJA                         NYALINDUNG                         JAWA BARAT                         000000001457000000000000202608310000000576970000000000000000000576970000000000002026"/>
+      <field id="63" value="214"/>
+      <field id="102" value="0142523671100"/>
+      <field id="105" value="PBB"/>
+      <field id="107" value="0052"/>
+    </isomsg>
+    <trace-id>7dcc9416</trace-id>
+  </receive>
+</log>
