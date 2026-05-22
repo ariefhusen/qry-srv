@@ -1,0 +1,79 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.MbParameterDao">
+	<resultMap id="parameterResult" type="org.patimura.util.datatype.Parameter">
+        <id property="type" column="type"/>     
+        <id property="module" column="module"/>
+        <id property="name" column="name"/>
+        <result property="value" column="value" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result property="description" column="description" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result property="appFlag" column="APP_FLAG" />
+    </resultMap>
+    
+    <select id="getTemplates" resultMap="parameterResult">
+    	select type,
+			module,
+			name,
+			value,
+			description,
+			app_flag
+    	from ge_parameters
+    	where type = 'template' and app_flag = #{appFlag}
+    	order by module, name
+    </select>
+    
+    <select id="getProperties" resultMap="parameterResult">
+    	select type,
+			module,
+			name,
+			value,
+			description,
+			app_flag
+    	from ge_parameters
+    	where type = 'property' and app_flag = #{appFlag}
+    	order by module, name
+    </select>
+    
+    <select id="getDetailParameter" resultMap="parameterResult">
+    	select type,
+			module,
+			name,
+			value,
+			description,
+			app_flag
+    	from ge_parameters
+    	where 
+    	app_flag = #{parameter.appFlag,jdbcType=INTEGER}
+    	<if test="parameter.type != null" >
+    		and type = #{parameter.type,jdbcType=VARCHAR}
+    	</if>
+    	<if test="parameter.module != null" >
+    		and module = #{parameter.module,jdbcType=VARCHAR}
+    	</if>
+    	<if test="parameter.name != null" >
+    		and name = #{parameter.name,jdbcType=VARCHAR}
+    	</if>
+    	order by module, name
+    </select>
+    
+	<select id="getProperty" resultMap="parameterResult">
+		select
+			type,
+			module,
+			name,
+			value,
+			description
+		from ge_parameters		
+		where type = 'PROPERTY' and CONCAT(CONCAT(module, '.'), name) = #{propertyKey}
+		and app_flag = #{appFlag}
+	</select>
+	
+    <update id="updateProperty" >
+    	update ge_parameters
+    	set value = #{value}
+    	where type = 'property'
+    	and module = #{appFlag}
+    	and name = #{name}
+    </update>
+    
+</mapper>
+

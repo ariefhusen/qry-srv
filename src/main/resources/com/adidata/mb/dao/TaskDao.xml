@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.TaskDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.MbTask">
+        <id property="taskId" column="task_id" />
+        <result property="user.userId" column="user_id" />
+        <result property="user.hpNo" column="hp_no" />
+        <result property="dateCreate" column="date_create" />
+        <result property="executionType" column="execution_type" />
+        <result property="transactionType" column="transaction_type" />
+        <result property="taskStatus" column="status" />
+        <result property="dateTrx" column="date_trx" />
+        <result property="recMode" column="rec_mode" />
+        <result property="recParam" column="rec_param" />
+        <result property="recDateInitiate" column="rec_date_initiate" />
+        <result property="recDateExpire" column="rec_date_expire" />
+    </resultMap>
+    
+	<select id="getTask" parameterType="string" resultMap="result">
+		select task_id, user_id, date_create, execution_type,
+			transaction_type, status, date_trx, rec_mode,
+			rec_param, rec_date_initiate, rec_date_expire
+		from mb_task 
+		where user_id = #{user.userId}
+			and status in (0,1)	
+		order by date_create desc
+	</select>
+		
+	<insert id="insert" parameterType="com.adidata.mb.entities.MbTask">
+		insert into mb_task 
+		(
+			task_id,
+			user_id,
+			<if test="relRefNo != null">
+				rel_ref_no,
+			</if>
+			<if test="mainFlag != null">
+				main_flag,
+			</if>
+			date_create,
+			execution_type,
+			transaction_type,
+			status,
+			date_trx,
+			rec_mode,
+			rec_param,
+			rec_date_initiate,
+			rec_date_expire
+			) 
+		values (
+			#{taskId},
+			#{user.userId},
+			<if test="relRefNo != null">
+				#{relRefNo},
+			</if>
+			<if test="mainFlag != null">
+				#{mainFlag},
+			</if>
+			SYSDATE,
+			#{executionType},
+			#{transactionType},
+			#{taskStatus},
+			#{dateTrx,jdbcType=TIMESTAMP},
+			#{recMode,jdbcType=NUMERIC},
+			#{recParam,jdbcType=NUMERIC},			
+			#{recDateInitiate, jdbcType=DATE},
+			#{recDateExpire, jdbcType=DATE}
+			)		
+	</insert>
+	
+	<update id="deleteTask" parameterType="map">
+		update mb_task set status = 3 where task_id = #{taskId} and user_id = #{userId}
+	</update>
+	
+	<select id="getDetailForExec" resultMap="result">
+		select t.task_id, t.user_id, t.date_create, t.execution_type,
+			t.transaction_type, t.status, t.date_trx, t.rec_mode,
+			t.rec_param, t.rec_date_initiate, t.rec_date_expire, ui.hp_no
+		from mb_task t
+		left join mb_user_information ui on t.user_id = ui.user_id
+		where t.task_id = #{taskId}
+	</select>
+	
+	<update id="updateStatus" parameterType="map">
+		UPDATE mb_task SET status = #{status} WHERE task_id = #{taskId}
+	</update>
+	
+</mapper>

@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.KkpdUserInformationDao">
+	
+	
+	<resultMap id="result" type="com.adidata.mb.entities.KkpdUserInformation">
+        <id property="userId" column="user_id" />
+        <result property="hpNo" column="hp_no" />
+        <result property="cif" column="cif" />
+        <result property="pan" column="pan" />
+        <result property="status" column="status" />
+        <result property="dateRegistration" column="date_registration" /> 
+        <result property="dateLastLogin" column="date_last_login" />   
+        <result property="dateActivation" column="date_activation" />
+        <result property="tanggalLahir" column="DATE_OF_BIRTH" />   
+        <result property="registrationDate" column="KKPD_REGISTRATION_DATE" />   
+        <result property="numFailedInputPin" column="num_failed_input_pin" />  
+        <result property="pin" column="pin" /> 
+        <result property="email" column="email" />
+        <result property="alamat" column="address" />
+        <result property="nama" column="name" />
+        <result property="resetPin" column="reset_pin" />
+        <result property="accountNo" column="account_no" />
+        <result property="branchName" column="BRANCH_NAME" />
+        <result property="branchAddress" column="BRANCH_ADDRESS" />
+        <result property="namaProduct" column="PRODUCT_NAME" />
+        <result property="kodeCabang" column="BRANCH_CODE" />
+        <result property="kodeAkses" column="ACCESS_CODE" />
+        <result property="fcmToken" column="FCM_TOKEN" />
+        <result property="namaDinas" column="INSTITUTE_NAME" />
+        
+       <collection property="accounts" ofType="com.adidata.mb.entities.KkpdAccountInformation" resultMap="aiResult" />
+    </resultMap>
+    
+    <resultMap id="aiResult" type="com.adidata.mb.entities.KkpdAccountInformation">
+    	<id property="accountNo" column="account_no"/>
+    	<id property="userId" column="account_user_id"/>
+    	<result property="accountType" column="account_type"/>
+    	<result property="name" column="account_name"/>
+		<association property="product" column="product_code" 
+				javaType="com.adidata.mb.entities.Product">
+        	<id property="productCode" column="product_code" />
+        	<id property="name" column="product_name" />
+        </association>
+        <association property="currency" column="currency_code" 
+				javaType="com.adidata.mb.entities.Currency">
+        	<id property="currencyCode" column="currency_code" />
+        	<result property="isoCurrencyId" column="iso_currency_id"/>
+        </association>
+    </resultMap>
+    
+    
+    
+    
+    
+     <select id="insertKkpdUserInformation" parameterType="com.adidata.mb.entities.KkpdUserInformation" resultMap="result">
+    	INSERT INTO KKPD_USER_INFORMATION (
+    		USER_ID,
+			HP_NO,
+			STATUS,
+			CIF,
+			EMAIL,
+			ADDRESS,
+			NAME,
+			DATE_INSERTED,
+			STATUS_ACTIVE,
+			ACCOUNT_NO,
+			LANG,
+			BRANCH_CODE,
+			PRODUCT_NAME,
+			INSTITUTE_NAME
+			
+		)VALUES(
+			#{userId,jdbcType=VARCHAR},
+			#{hpNo,jdbcType=VARCHAR},
+			#{status,jdbcType=VARCHAR},
+			#{cif,jdbcType=VARCHAR},
+			#{email,jdbcType=VARCHAR},
+			#{alamat,jdbcType=VARCHAR},
+			#{nama,jdbcType=VARCHAR},
+			SYSDATE,
+			#{statusActive,jdbcType=VARCHAR},
+			#{accountNo,jdbcType=VARCHAR},
+			#{lang,jdbcType=VARCHAR},
+			#{kodeCabang,jdbcType=VARCHAR},
+			#{namaProduct,jdbcType=VARCHAR},
+			#{namaDinas,jdbcType=VARCHAR}
+		)
+    	
+    	
+    </select>
+    
+    
+    <select id="getCheckKkpdUser" parameterType="string" resultType="integer">
+		SELECT 
+			count(*)
+		FROM KKPD_USER_INFORMATION 
+		where
+			HP_NO= #{hpNo,jdbcType=VARCHAR} AND
+			ACCOUNT_NO=#{accountNo,jdbcType=VARCHAR}
+	</select>
+    
+	
+	<select id="getValidatedUserInformation" parameterType="string" resultMap="result">
+		SELECT ui.user_id, ui.hp_no, ui.cif, ui.pan, ui.date_last_login, ui.oar_status, 
+			ai.user_id account_user_id, ai.account_no, ai.account_type, ai.name account_name, 
+			ai.product_code, c.currency_code, c.iso_currency_id, p.name product_name
+		FROM mb_user_information ui
+		LEFT JOIN mb_account_information ai ON ai.user_id = ui.user_id AND ai.status = 1
+		LEFT JOIN ge_product p ON p.product_code = ai.product_code and p.currency_code = ai.currency_code
+		LEFT JOIN ge_currency c ON c.currency_code = ai.currency_code
+		WHERE 
+		ui.hp_no = #{hpNo}
+		AND ui.status = 4
+	</select>
+	
+	<select id="getRegisteredUserInformation" parameterType="string" resultMap="result">
+		SELECT ui.user_id, ui.hp_no, ui.cif, ui.pan, ui.date_last_login, ui.oar_status, ui.email, ui.name,
+			ai.user_id account_user_id, ai.account_no, ai.account_type, ai.name account_name, 
+			ai.product_code, c.currency_code, c.iso_currency_id, p.name product_name, ui.reset_pin
+		FROM mb_user_information ui
+		LEFT JOIN mb_account_information ai ON ai.user_id = ui.user_id AND ai.status = 1
+		LEFT JOIN ge_product p ON p.product_code = ai.product_code and p.currency_code = ai.currency_code
+		LEFT JOIN ge_currency c ON c.currency_code = ai.currency_code
+		WHERE 
+		ui.hp_no = #{hpNo}
+		AND ui.status != 5
+	</select>
+	
+	<select id="getAllUserInformation" parameterType="string" resultMap="result">
+		select
+			ui.user_id,
+			ui.hp_no,
+			ui.cif,
+			ui.date_last_login,
+			ui.name,
+			ui.ACCOUNT_NO,
+			ui.ADDRESS,
+			ui.STATUS_ACTIVE,
+			ui.num_failed_input_pin, 
+			ai.user_id account_user_id,
+			ai.account_no,
+			ai.account_type,
+			ai.name account_name,
+			ai.product_code,
+			c.currency_code,
+			c.iso_currency_id,
+			p.name product_name,
+			ui.status,
+			ui.date_inserted,
+			ui.reset_pin,
+			ui.email,
+			ui.pan,
+			ui.INSTITUTE_NAME
+	
+		FROM kkpd_user_information ui
+	 	LEFT JOIN mb_account_information ai ON ai.user_id = ui.user_id AND ai.status = 1
+		LEFT JOIN ge_product p ON p.product_code = ai.product_code and p.currency_code = ai.currency_code
+		LEFT JOIN ge_currency c ON c.currency_code = ai.currency_code
+		WHERE 
+			ui.HP_NO= #{hpNo,jdbcType=VARCHAR} AND
+			ui.ACCOUNT_NO=#{accountNo,jdbcType=VARCHAR}
+	</select>
+	
+	
+	<select id="getAllKkpdUserInformation" parameterType="string" resultMap="result">
+		select
+			ui.user_id,
+			ui.hp_no,
+			ui.cif,
+			ui.date_last_login,
+			ui.name,
+			ui.ACCOUNT_NO,
+			ui.ADDRESS,
+			ui.STATUS_ACTIVE, 
+			ui.status,
+			ui.date_inserted,
+			ui.num_failed_input_pin,
+			ui.reset_pin,
+			ui.email,
+			ui.pan,
+			ui.BRANCH_CODE,
+			ui.PRODUCT_NAME ,
+			gb.ADDRESS AS BRANCH_ADDRESS,
+			gb.BRANCH_NAME,
+			ai.user_id account_user_id,
+			ai.account_no,
+			ai.account_type,
+			ai.name account_name,
+			ai.product_code,
+			c.currency_code,
+			c.iso_currency_id,
+			p.name product_name,
+			ui.DATE_OF_BIRTH,
+			ui.INSTITUTE_NAME
+			
+	
+		FROM kkpd_user_information ui
+		LEFT JOIN kkpd_account_information ai ON ai.user_id = ui.user_id AND ai.status = 1
+		LEFT JOIN ge_product p ON p.product_code = ai.product_code and p.currency_code = ai.currency_code
+		LEFT JOIN ge_currency c ON c.currency_code = ai.currency_code
+		LEFT JOIN GE_BRANCHES gb ON gb.BRANCH_CODE =ui.BRANCH_CODE 
+		WHERE 
+			ui.HP_NO= #{hpNo,jdbcType=VARCHAR}
+			<!--  AND
+			ui.ACCOUNT_NO=#{accountNo,jdbcType=VARCHAR} -->
+	</select>
+	
+	<select id="getRegisteredUserInformations" parameterType="string" resultMap="result">
+		SELECT ui.user_id, ui.cif
+		FROM mb_user_information ui
+		WHERE ui.status != 5 
+		AND ui.cif !='#'
+	</select>
+
+	<select id="getRegisteredUserInformationsNotInMBBigDataNasabah" parameterType="string" resultMap="result">
+		SELECT ui.user_id, ui.cif
+		FROM mb_user_information ui
+		WHERE ui.status != 5 
+		AND ui.cif !='#'
+		AND ui.user_id NOT IN (SELECT user_id FROM mb_bigdata_nasabah)
+	</select>
+	
+	<select id="getRegisteredUserInformationsSelected" parameterType="string" resultMap="result">
+		SELECT ui.user_id, ui.cif
+		FROM mb_user_information ui
+		WHERE ui.status != 5 
+		AND ui.cif !='#'
+		AND ui.user_id = #{userId}
+	</select>
+	
+	<select id="getActiveUserBasedOnCIF" parameterType="string" resultMap="result">
+		SELECT ui.user_id, ui.hp_no, ui.cif, ui.pan, ui.date_last_login, ui.oar_status,
+			ai.user_id account_user_id, ai.account_no, ai.account_type, ai.name account_name, 
+			ai.product_code, c.currency_code, c.iso_currency_id, p.name product_name, 
+			ui.status, ui.date_registration,ui.ue_password
+		FROM mb_user_information ui
+		LEFT JOIN mb_account_information ai ON ai.user_id = ui.user_id AND ai.status = 1
+		LEFT JOIN ge_product p ON p.product_code = ai.product_code and p.currency_code = ai.currency_code
+		LEFT JOIN ge_currency c ON c.currency_code = ai.currency_code
+		WHERE 
+		ui.cif = #{cif} AND ui.hp_no NOT LIKE ('%#%');
+	</select>
+	
+	<select id="getTotalSignUser" parameterType="string" resultType="int">
+		SELECT count(1) FROM kkpd_user_information WHERE hp_no like #{signHpNo}
+	</select>
+	
+	<select id="generateUserId" resultType="string">		
+		SELECT MB_USER_SEQ.NEXTVAL FROM DUAL
+	</select>
+	
+	<select id="getByUserId" parameterType="map" resultMap="result">
+		SELECT * from kkpd_user_information 
+		WHERE user_id = #{userId}
+	</select>
+	
+	
+	<update id="updateActivateKkpdUserInformation" parameterType="com.adidata.mb.entities.KkpdUserInformation">
+		UPDATE kkpd_user_information 
+			SET 
+				DATE_ACTIVATION=SYSDATE,
+				pan=#{accountNo,jdbcType=VARCHAR}, 
+				pin=#{pin,jdbcType=VARCHAR},
+				cif=#{cif,jdbcType=VARCHAR}, 
+				address=#{alamat,jdbcType=VARCHAR},
+				KKPD_REGISTRATION_DATE=#{registrationDate,jdbcType=VARCHAR},
+				DATE_LAST_LOGIN=#{dateLastLogin,jdbcType=VARCHAR},
+				status=#{status,jdbcType=VARCHAR},
+				status_active=#{statusActive,jdbcType=VARCHAR},  
+				name=#{nama,jdbcType=VARCHAR}, 
+				email=#{email,jdbcType=VARCHAR},
+				DATE_OF_BIRTH= #{tanggalLahir,jdbcType=VARCHAR},
+				PRODUCT_NAME=#{namaProduct,jdbcType=VARCHAR},
+				ACCESS_CODE=#{kodeAkses,jdbcType=VARCHAR},
+				INSTITUTE_NAME=#{namaDinas,jdbcType=VARCHAR}
+				
+			
+		WHERE 
+			HP_NO= #{hpNo,jdbcType=VARCHAR} AND
+			ACCOUNT_NO=#{accountNo,jdbcType=VARCHAR}
+	</update>
+	
+	
+	<update id="updateUserRegistrasi" parameterType="com.adidata.mb.entities.KkpdUserInformation">
+		UPDATE kkpd_user_information 
+			SET 
+			DATE_REGISTRATION=SYSDATE
+			<if test="accountNo">,pan=#{accountNo,jdbcType=VARCHAR} </if>
+			<if test="cif">,cif=#{cif,jdbcType=VARCHAR} </if> 
+			<if test="nama">,name=#{nama,jdbcType=VARCHAR} </if> 
+			<if test="email">,email=#{email,jdbcType=VARCHAR} </if> 
+			<if test="registrationDate">,KKPD_REGISTRATION_DATE=#{registrationDate,jdbcType=VARCHAR} </if> 
+			<if test="status">,status=#{status,jdbcType=VARCHAR} </if>
+			<if test="namaDinas">,INSTITUTE_NAME=#{namaDinas,jdbcType=VARCHAR} </if>
+			
+			
+		WHERE 
+			HP_NO = #{hpNo} and
+		 	account_no=#{accountNo,jdbcType=VARCHAR}
+	</update>
+	
+	<update id="activateUser" parameterType="com.adidata.mb.entities.MbUserInformation">
+		UPDATE kkpd_user_information SET 
+			status = #{status} ,
+			date_activation = SYSDATE
+		WHERE user_id = #{userId}
+	</update>
+	
+	
+	<update id="updateStatus" parameterType="String">
+		UPDATE kkpd_user_information SET status = #{status,jdbcType=VARCHAR}  WHERE 
+		<!-- user_id = #{userId} and -->
+		  hp_no=#{hpNo}
+	</update>
+	
+	<update id="disableUser" parameterType="map">
+		UPDATE kkpd_user_information SET hp_no = #{hpNo}, status=5 WHERE user_id = #{userId}
+	</update>
+	
+	<update id="updateDateLastLogin" parameterType="string">
+		UPDATE kkpd_user_information SET date_last_login = SYSDATE WHERE user_id = #{userId}
+	</update>
+	
+	<update id="updatePin" parameterType="com.adidata.mb.entities.MbUserInformation">
+		UPDATE kkpd_user_information SET 
+			pin = #{newPin} ,
+			date_change_pin = #{dateChangePin},
+			num_failed_input_pin = 0,
+			reset_pin = '0'
+		WHERE user_id = #{userId}
+	</update>
+	
+	<update id="updateNumFailedInputPin" parameterType="com.adidata.mb.entities.MbUserInformation">
+		UPDATE kkpd_user_information SET 
+			num_failed_input_pin = #{numFailedInputPin}
+		WHERE user_id = #{userId}
+	</update>
+	
+	<select id="getProfile" parameterType="string" resultMap="result">
+		SELECT user_id, hp_no, cif, pan, date_last_login, email, date_last_login, pin, name, reset_pin  ,INSTITUTE_NAME
+		FROM kkpd_user_information
+		WHERE 
+		hp_no = #{hpNo}
+	</select>
+	
+	<select id="getPreactiveKkpdUserInformation" parameterType="string" resultMap="result">
+		select
+			ui.user_id,
+			ui.hp_no,
+			ui.cif,
+			ui.date_last_login,
+			ui.name,
+			ui.ACCOUNT_NO,
+			ui.ADDRESS,
+			ui.STATUS_ACTIVE, 
+			ui.status,
+			ui.email,
+			ui.pan,
+			ui.INSTITUTE_NAME
+	
+		FROM kkpd_user_information ui
+		WHERE 
+			ui.HP_NO= #{hpNo,jdbcType=VARCHAR}
+			<!--  AND
+			ui.ACCOUNT_NO=#{accountNo,jdbcType=VARCHAR} -->
+	</select>
+	
+</mapper>

@@ -1,0 +1,20 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.CardLimitDao">
+	<resultMap id="result" type="com.adidata.mb.entities.CardLimit">
+		<id property="code" column="code" />
+		<result property="name" column="name" />
+		<result property="minAmount" column="min_amount" />
+		<result property="maxAmount" column="max_amount" />
+		<result property="cardType" column="card_type" />
+	</resultMap>
+	
+	<select id="getAll" resultMap="result">
+		select code, name, min_amount, max_amount, card_type
+		from GE_CARD_LIMIT
+	</select>
+	
+	<select id="getByCode" parameterType="string" resultMap="result">
+		select code, name, min_amount, max_amount, card_type
+		from GE_CARD_LIMIT WHERE code = #{code}
+	</select>
+</mapper>

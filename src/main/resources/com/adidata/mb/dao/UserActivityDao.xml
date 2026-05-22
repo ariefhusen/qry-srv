@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.UserActivityDao">
+	
+	<insert id="insertUserActivity" parameterType="com.adidata.mb.entities.UserActivity">
+		INSERT INTO mb_user_activity (
+			ref_no,
+			user_id,
+			activity_type,
+			account_no,
+			status,
+			status_result,
+			result_code,
+			time_request,
+			time_response,
+			device_type,
+			retrieval_ref_no,
+			os,
+			LATITUDE,
+			LONGITUDE,
+			device,
+			device_name,
+			app_id,
+			version
+			
+			  
+			 )
+		VALUES (
+			#{refNo},
+			#{userId,jdbcType=VARCHAR},
+			#{activityType.activityType},
+			#{accountNo,jdbcType=VARCHAR},
+			#{status},
+			#{statusResult},
+			#{resultCode,jdbcType=VARCHAR},
+			sysdate,
+			sysdate,
+			#{deviceType,jdbcType=VARCHAR},
+			#{retrievalRefNo,jdbcType=VARCHAR},
+			#{os,jdbcType=VARCHAR},
+			#{latitude,jdbcType=VARCHAR},
+			#{longitude,jdbcType=VARCHAR},
+			#{device,jdbcType=VARCHAR},
+			#{deviceName,jdbcType=VARCHAR},
+			#{appId,jdbcType=VARCHAR},
+			#{version,jdbcType=VARCHAR})		
+	</insert>
+	
+	<update id="updateUserActivity" parameterType="com.adidata.mb.entities.UserActivity">
+		UPDATE mb_user_activity set 
+			status = #{status}
+			, status_result = #{statusResult}
+			, result_code = #{resultCode}
+			, time_response = SYSDATE
+			, retrieval_ref_no = #{retrievalRefNo,jdbcType=VARCHAR}
+		WHERE
+			ref_no = #{refNo} and user_id = #{userId,jdbcType=VARCHAR}
+	</update>
+	
+	<insert id="insertUserActivityKkpd" parameterType="com.adidata.mb.entities.UserActivity">
+		INSERT INTO kkpd_user_activity (
+			ref_no,
+			user_id,
+			activity_type,
+			account_no,
+			status,
+			status_result,
+			result_code,
+			time_request,
+			time_response,
+			device_type,
+			retrieval_ref_no,
+			os,
+			LATITUDE,
+			LONGITUDE,
+			device,
+			device_name,
+			app_id,
+			version
+			
+			  
+			 )
+		VALUES (
+			#{refNo},
+			#{userId,jdbcType=VARCHAR},
+			#{activityType.activityType},
+			#{accountNo,jdbcType=VARCHAR},
+			#{status},
+			#{statusResult},
+			#{resultCode,jdbcType=VARCHAR},
+			sysdate,
+			sysdate,
+			#{deviceType,jdbcType=VARCHAR},
+			#{retrievalRefNo,jdbcType=VARCHAR},
+			#{os,jdbcType=VARCHAR},
+			#{latitude,jdbcType=VARCHAR},
+			#{longitude,jdbcType=VARCHAR},
+			#{device,jdbcType=VARCHAR},
+			#{deviceName,jdbcType=VARCHAR},
+			#{appId,jdbcType=VARCHAR},
+			#{version,jdbcType=VARCHAR})		
+	</insert>
+	
+	<update id="updateUserActivityKkpd" parameterType="com.adidata.mb.entities.UserActivity">
+		UPDATE kkpd_user_activity set 
+			status = #{status}
+			, status_result = #{statusResult}
+			, result_code = #{resultCode}
+			, time_response = SYSDATE
+			, retrieval_ref_no = #{retrievalRefNo,jdbcType=VARCHAR}
+		WHERE
+			ref_no = #{refNo} and user_id = #{userId,jdbcType=VARCHAR}
+	</update>
+	
+</mapper>

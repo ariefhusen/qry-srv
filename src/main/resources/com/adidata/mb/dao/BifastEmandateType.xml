@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.BifastEmandateTypeDao">
+
+	<resultMap id="bifastEmandateTypeResult" type="com.adidata.mb.entities.BifastEmandateType">
+		<id property="id" column="CODE" />
+		<result property="name" column="NAME" />
+		<result property="status" column="STATUS" />
+    </resultMap>
+
+	<select id="getAll" resultMap="bifastEmandateTypeResult">
+		SELECT CODE, NAME, STATUS
+		FROM GE_BIFAST_EMANDATE_TYPE
+	</select>
+
+</mapper>

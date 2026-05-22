@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.payment.PaymentMultiSofTransactionDao">
+
+	<resultMap id="mstResult" type="com.adidata.mb.entities.MbMultiSofTransaction">
+		<result property="refNo" column="REF_NO" />
+		<result property="refRefNo" column="REF_REF_NO" />
+		<result property="refTransactionType" column="REF_TRANSACTION_TYPE" />
+    </resultMap>
+    
+    <resultMap id="mstResultWithList" type="com.adidata.mb.entities.MbMultiSofTransaction">
+		<id property="refNo" column="REF_NO" />
+		<collection property="transferList" ofType="com.adidata.mb.entities.MbTransfer" resultMap="trfResult" />
+    </resultMap>
+
+    <resultMap id="trfResult" type="com.adidata.mb.entities.MbTransfer">
+		<id property="refNo" column="TRF_REF_NO" />
+		<result property="transactionType" column="REF_TRANSACTION_TYPE" />
+		<result property="user.userId" column="USER_ID" />
+		<result property="account.userId" column="USER_ID" />
+		<result property="account.accountNo" column="FROM_ACCOUNT_NO" />
+		<result property="toAccountNo" column="TO_ACCOUNT_NO" />
+		<result property="amount" column="AMOUNT" />
+		<result property="toCurrency.currencyCode" column="TO_CURRENCY_CODE" />
+		<result property="dateTransfer" column="DATE_TRANSFER" />
+    </resultMap>
+
+	<resultMap id="msfTrxResult" type="com.adidata.mb.entities.MbMultiSofEscrowPayment">
+		<id property="refNo" column="REF_NO" />
+        <result property="user.userId" column="USER_ID" />
+		<result property="account.accountNo" column="FROM_ACCOUNT_NO" />
+		<result property="payee.payeeCode" column="PAYEE_CODE" />
+		<result property="customerNo" column="CUSTOMER_NO" />
+		<result property="customerName" column="CUSTOMER_NAME" />
+		<result property="billAmount" column="BILL_AMOUNT" />
+		<result property="totalPayment" column="TOTAL_PAYMENT" />
+		<result property="adminFee" column="ADMIN_FEE" />
+		<result property="datePayment" column="DATE_PAYMENT" />
+		<result property="metadata" column="METADATA" />
+		<result property="statusConfirm" column="STATUS_CONFIRM" />
+		<result property="responseCode" column="RESPONSE_CODE" />
+		<result property="retrievalRefNo" column="RETRIEVAL_REF_NO" />
+		<result property="nop" column="NOP" />
+		<result property="tahun" column="TAHUN" />
+		<result property="jumlahBulan" column="JUMLAH_BULAN" />
+		<result property="ntb" column="REPRINT_KEY" />
+		<result property="serviceCode" column="SERVICE_CODE" />
+		<result property="accessToken" column="ACCESS_TOKEN" />
+		<result property="lang" column="LANG" />
+	</resultMap>
+	
+	<resultMap id="taskResult" type="com.adidata.mb.entities.MbMultiSofEscrowPayment">
+		<id property="taskId" column="TASK_ID" />
+		<result property="dateCreate" column="DATE_CREATE" />
+		<result property="executionType" column="EXECUTION_TYPE" />
+		<result property="transactionType" column="TRANSACTION_TYPE" />
+		<result property="taskStatus" column="STATUS" />
+		<result property="dateTrx" column="DATE_TRX" />
+		<result property="recMode" column="REC_MODE" />
+		<result property="recParam" column="REC_PARAM" />
+		<result property="recDateInitiate" column="REC_DATE_INITIATE" />
+		<result property="recDateExpire" column="REC_DATE_EXPIRE" />
+        <result property="user.userId" column="USER_ID" />
+        <result property="user.hpNo" column="HP_NO" />
+        <result property="user.name" column="NAME" />
+        <result property="user.email" column="EMAIL" />
+        <result property="user.lang" column="LANG" />
+        <result property="account.accountNo" column="FROM_ACCOUNT_NO" />
+        <result property="fromAccountNo" column="FROM_ACCOUNT_NO" />
+        <result property="customerNo" column="CUSTOMER_NO" />
+        <result property="payee.payeeCode" column="PAYEE_CODE" />
+        <result property="customerName" column="CUSTOMER_NAME" />
+        <result property="billAmount" column="BILL_AMOUNT" />
+        <result property="adminFee" column="ADMIN_FEE" />
+        <result property="totalPayment" column="TOTAL_PAYMENT" />
+        <result property="retrievalRefNo" column="RETRIEVAL_REF_NO" />
+        <result property="metadata" column="METADATA" />
+        <result property="tahun" column="TAHUN" />
+		<result property="nop" column="NOP" />
+		<result property="jumlahBulan" column="JUMLAH_BULAN" />
+		<result property="ntb" column="REPRINT_KEY" />
+		<result property="serviceCode" column="SERVICE_CODE" />
+		<result property="accessToken" column="ACCESS_TOKEN" />
+		<result property="lang" column="LANG" />
+    </resultMap>
+
+	<insert id="create">
+		INSERT INTO MB_MULTISOF_TRANSACTION (
+			REF_NO
+			,REF_REF_NO
+			,REF_TRANSACTION_TYPE
+		) VALUES (
+			#{refNo, jdbcType=VARCHAR}
+			,#{refRefNo, jdbcType=VARCHAR}
+			,#{refTransactionType, jdbcType=VARCHAR}
+		) 
+	</insert>
+
+	<select id="getByRefNoAndActivityType" resultMap="mstResult">
+		SELECT
+			MST.REF_NO
+			,MST.REF_REF_NO
+			,MST.REF_TRANSACTION_TYPE
+		FROM MB_MULTISOF_TRANSACTION MST
+		<if test="activityType != null">
+			JOIN MB_USER_ACTIVITY UA ON MST.REF_NO=UA.REF_NO
+		</if>
+		<if test="activityType == null">
+			JOIN MB_MULTISOF_ESCROW_PAYMENT MMEP
+			ON MST.REF_NO = MMEP.REF_NO
+		</if>
+		WHERE MST.REF_NO = #{refNo, jdbcType=VARCHAR} 
+		<if test="activityType != null">
+			AND UA.USER_ID=#{userId}
+			AND UA.ACTIVITY_TYPE=#{activityType}
+		</if>
+		<if test="activityType == null">
+			AND MMEP.USER_ID = #{userId, jdbcType=VARCHAR}
+			AND MMEP.STATUS_CONFIRM = '1'
+			AND MMEP.RESPONSE_CODE IN ( '00', '0000')
+		</if>
+		
+	</select>
+
+	<select id="getWithinBankByRefNoAndActivityType" resultMap="mstResultWithList">
+		SELECT
+			REF_NO
+			,REF_TRANSACTION_TYPE
+			,TRF_REF_NO
+			,USER_ID
+			,FROM_ACCOUNT_NO
+			,TO_ACCOUNT_NO
+			,AMOUNT
+			,TO_CURRENCY_CODE
+			,DATE_TRANSFER
+		FROM MB_V_MULTISOF_TRANSFER_WITHIN_BANK
+		WHERE REF_NO=#{refNo}
+		AND USER_ID=#{userId}
+	</select>
+
+	<!-- ESCROW TRANSACTION -->
+
+	<insert id="createTransaction">
+		INSERT INTO MB_MULTISOF_ESCROW_PAYMENT (
+			ref_no,
+			user_id,
+			from_account_no,
+			payee_code,
+			customer_no,
+			bill_amount,
+			total_payment,
+			admin_fee,
+			customer_name,			
+			date_payment,		
+			status_confirm,
+			response_code,
+			service_code,
+			<if test="accessToken != null">
+				access_token,
+			</if>
+			<if test="lang != null">
+				lang,
+			</if>
+			metadata
+			) 
+		values (
+			#{refNo, jdbcType=VARCHAR},
+			#{user.userId, jdbcType=VARCHAR},
+			#{account.accountNo, jdbcType=VARCHAR},
+			#{payee.payeeCode, jdbcType=VARCHAR},
+			#{customerNo, jdbcType=VARCHAR},
+			#{billAmount, jdbcType=NUMERIC},
+			#{totalPayment, jdbcType=NUMERIC},
+			#{adminFee, jdbcType=NUMERIC},
+			#{customerName, jdbcType=VARCHAR},
+			SYSDATE,			
+			#{statusConfirm, jdbcType=VARCHAR},
+			#{responseCode, jdbcType=VARCHAR},
+			#{serviceCode, jdbcType=VARCHAR},
+			<if test="accessToken != null">
+				#{accessToken, jdbcType=VARCHAR},
+			</if>
+			<if test="lang != null">
+				#{lang, jdbcType=VARCHAR},
+			</if>
+			#{metadata, jdbcType=VARCHAR}
+			
+		)	
+	</insert>
+	
+	<select id="getTransaction" resultMap="msfTrxResult">
+		SELECT ref_no,
+			user_id,
+			from_account_no,
+			'' as from_name_owner,
+			payee_code,
+			customer_no,
+			customer_name,
+			bill_amount,
+			total_payment,
+			admin_fee,			
+			date_payment,		
+			status_confirm,
+			response_code,
+			service_code,
+			access_token,
+			lang,
+			metadata 
+			FROM MB_MULTISOF_ESCROW_PAYMENT 
+				WHERE ref_no = #{refNo}
+	</select>
+
+	<!-- <update id="updateTransaction">
+		UPDATE MB_MULTISOF_ESCROW_PURCHASE
+		SET
+			DATE_TRANSFER = #{dateTransfer}
+			,STATUS_CONFIRM = #{statusConfirm}
+			,RESPONSE_CODE = #{responseCode}
+		WHERE REF_NO=#{refNo}
+	</update> -->
+	
+	
+	<update id="updateTransaction" parameterType="com.adidata.mb.entities.MbMultiSofEscrowPayment">
+		UPDATE MB_MULTISOF_ESCROW_PAYMENT SET
+			retrieval_ref_no = #{retrievalRefNo, jdbcType=VARCHAR},
+			date_payment = SYSDATE,
+			status_confirm = #{statusConfirm, jdbcType=VARCHAR},
+			response_code = #{responseCode, jdbcType=VARCHAR}
+			WHERE ref_no = #{refNo, jdbcType=VARCHAR} 
+			  and user_id = #{user.userId, jdbcType=VARCHAR}
+	</update>
+	
+	
+	<insert id="createTransactionTemp" parameterType="com.adidata.mb.entities.MbMultiSofEscrowPayment">
+		INSERT INTO MB_MULTISOF_ESCROW_PAYMENT_TEMP (
+			ref_no,
+			user_id,
+			from_account_no,
+			payee_code,
+			customer_no,
+			bill_amount,
+			total_payment,
+			admin_fee,
+			customer_name,			
+			date_payment,		
+			status_confirm,
+			response_code,
+			service_code,
+			metadata,
+			nop,
+			tahun,
+			jumlah_bulan
+			<if test="lang != null">
+				,lang
+			</if>
+			) 
+		values (
+			#{refNo, jdbcType=VARCHAR},
+			#{user.userId, jdbcType=VARCHAR},
+			#{account.accountNo, jdbcType=VARCHAR},
+			#{payee.payeeCode, jdbcType=VARCHAR},
+			#{customerNo, jdbcType=VARCHAR},
+			#{billAmount, jdbcType=NUMERIC},
+			#{totalPayment, jdbcType=NUMERIC},
+			#{adminFee, jdbcType=NUMERIC},
+			#{customerName, jdbcType=VARCHAR},
+			SYSDATE,			
+			#{statusConfirm, jdbcType=VARCHAR},
+			#{responseCode, jdbcType=VARCHAR},
+			#{serviceCode, jdbcType=VARCHAR},
+			#{metadata, jdbcType=VARCHAR},
+			#{nop, jdbcType=VARCHAR},
+			#{tahun, jdbcType=VARCHAR},
+			#{jumlahBulan, jdbcType=VARCHAR}
+			<if test="lang != null">
+				,#{lang, jdbcType=VARCHAR}
+			</if>
+		)	
+	</insert>
+	
+	<insert id="createTransactionTask">
+		INSERT INTO MB_TASK_MULTISOF_ESCROW_PAYMENT (
+			task_id,
+			user_id,
+			from_account_no,
+			payee_code,
+			customer_no,
+			bill_amount,
+			total_payment,
+			admin_fee,
+			customer_name,	
+			service_code,		
+			metadata,
+			nop,
+			tahun,
+			jumlah_bulan
+			<if test="lang != null">
+				,lang
+			</if>
+			) 
+		values (
+			#{taskId, jdbcType=VARCHAR},
+			#{user.userId, jdbcType=VARCHAR},
+			#{account.accountNo, jdbcType=VARCHAR},
+			#{payee.payeeCode, jdbcType=VARCHAR},
+			#{customerNo, jdbcType=VARCHAR},
+			#{billAmount, jdbcType=NUMERIC},
+			#{totalPayment, jdbcType=NUMERIC},
+			#{adminFee, jdbcType=NUMERIC},
+			#{customerName, jdbcType=VARCHAR},
+			#{serviceCode, jdbcType=NUMERIC},
+			#{metadata, jdbcType=VARCHAR},
+			#{nop, jdbcType=VARCHAR},
+			#{tahun, jdbcType=VARCHAR},
+			#{jumlahBulan, jdbcType=VARCHAR}
+			<if test="lang != null">
+				,#{lang, jdbcType=VARCHAR}
+			</if>
+			
+		)	
+	</insert>
+	
+	<select id="getTransactionTemp" parameterType="string" resultMap="msfTrxResult">
+		SELECT
+			REF_NO
+			,USER_ID
+			,FROM_ACCOUNT_NO
+			,CUSTOMER_NO
+			,CUSTOMER_NAME
+			,PAYEE_CODE
+			,BILL_AMOUNT
+			,TOTAL_PAYMENT
+			,ADMIN_FEE
+			,RETRIEVAL_REF_NO
+			,METADATA
+			,DATE_PAYMENT
+			,STATUS_CONFIRM
+			,SERVICE_CODE
+			,RESPONSE_CODE
+			,NOP
+			,TAHUN
+			,JUMLAH_BULAN
+			,LANG
+		FROM MB_MULTISOF_ESCROW_PAYMENT_TEMP
+		WHERE REF_NO=#{refNo}
+	</select>
+	
+	<select id="checkExistingTransaction" parameterType="string" resultType="int">
+		SELECT COUNT(REF_NO)
+			FROM MB_MULTISOF_ESCROW_PAYMENT
+		WHERE REF_NO =#{refNo} 
+		AND STATUS_CONFIRM =3
+	</select>
+
+	
+	<update id="updateReprintKey" parameterType="com.adidata.mb.entities.MbMultiSofEscrowPayment">
+		UPDATE MB_MULTISOF_ESCROW_PAYMENT SET
+			reprint_key = #{ntb}
+		WHERE ref_no = #{refNo} and user_id = #{user.userId}
+	</update>
+
+	<select id="getPaymentRePrint" parameterType="string" resultMap="msfTrxResult">
+		SELECT
+			ref_no,
+			user_id,
+			from_account_no,
+			payee_code,
+			customer_no,
+			customer_name,
+			bill_amount,
+			admin_fee,
+			total_payment,
+			date_payment,
+			status_confirm,
+			response_code,
+			service_code,
+			retrieval_ref_no,
+			metadata
+		FROM 
+			MB_MULTISOF_ESCROW_PAYMENT
+		WHERE  
+			user_id = #{userId, jdbcType=VARCHAR}
+			AND customer_no = #{customerNo, jdbcType=VARCHAR}
+			<if test="ntb != null">
+				AND reprint_key = #{ntb, jdbcType=VARCHAR}
+			</if>
+	</select>
+
+	
+	<select id="getByRefNo" resultMap="msfTrxResult">
+		SELECT
+			 MST.REF_NO
+			,MST.REF_REF_NO
+			,MST.REF_TRANSACTION_TYPE
+		FROM MB_MULTISOF_TRANSACTION MST
+		WHERE MST.REF_NO=#{refNo} 
+	</select>
+
+	<select id="checkIsMultiSof" parameterType="string" resultType="int">
+		SELECT COUNT(REF_NO)
+			FROM MB_MULTISOF_ESCROW_PAYMENT
+		WHERE REF_NO =#{refNo} 
+			AND USER_ID = #{userId, jdbcType=VARCHAR}
+	</select>
+	
+	<select id="checkIsMultiSofSch" parameterType="string" resultType="int">
+		SELECT COUNT(REF_NO)
+			FROM MB_MULTISOF_ESCROW_PAYMENT_TEMP
+		WHERE REF_NO =#{refNo} and USER_ID=#{userId}
+	</select>
+
+	<select id="getBatchUserMultiSofTrxByRefNo" resultMap="mstResult">
+		SELECT
+			 MMEP.REF_NO
+			,MST.REF_REF_NO
+			,MST.REF_TRANSACTION_TYPE
+		FROM MB_MULTISOF_TRANSACTION MST
+		JOIN MB_MULTISOF_ESCROW_PAYMENT MMEP
+			ON MST.REF_NO = MMEP.REF_NO
+		WHERE MST.REF_NO = #{refNo, jdbcType=VARCHAR} 
+			AND MMEP.USER_ID = #{userId, jdbcType=VARCHAR}
+			AND MMEP.STATUS_CONFIRM = '1'
+			AND MMEP.RESPONSE_CODE IN ( '00', '0000')
+	</select>
+
+	
+	<select id="getDetailTaskForExec" resultMap="taskResult">
+		SELECT T.TASK_ID, T.USER_ID, UI.HP_NO, UI.EMAIL, UI.NAME, UI.LANG, T.DATE_CREATE, T.EXECUTION_TYPE,
+			T.TRANSACTION_TYPE, T.STATUS, T.DATE_TRX, T.REC_MODE,
+			T.REC_PARAM, T.REC_DATE_INITIATE, T.REC_DATE_EXPIRE, 
+			TW.FROM_ACCOUNT_NO, TW.CUSTOMER_NO, TW.CUSTOMER_NAME, TW.PAYEE_CODE,
+			TW.BILL_AMOUNT, TW.TOTAL_PAYMENT, TW.METADATA, TW.ADMIN_FEE, TW.RETRIEVAL_REF_NO, TW.TAHUN, TW.NOP, TW.JUMLAH_BULAN
+			,TW.SERVICE_CODE, TW.LANG
+		FROM MB_TASK T
+		JOIN MB_TASK_MULTISOF_ESCROW_PAYMENT TW ON T.TASK_ID = TW.TASK_ID
+		JOIN MB_USER_INFORMATION UI ON T.USER_ID = UI.USER_ID
+		WHERE T.TASK_ID = #{taskId}
+	</select>
+	
+	<select id="getPayeeCodeByTaskId" resultType="string">
+		SELECT
+			PAYEE_CODE
+		FROM MB_TASK_MULTISOF_ESCROW_PAYMENT
+		WHERE TASK_ID=#{taskId}
+	</select>
+	
+	
+	<update id="updateTaskPaymentAmount" parameterType="com.adidata.mb.entities.MbMultiSofEscrowPayment">
+		UPDATE MB_TASK_MULTISOF_ESCROW_PAYMENT
+		SET
+			BILL_AMOUNT = #{billAmount, jdbcType=NUMERIC}
+			,ADMIN_FEE = #{adminFee, jdbcType=NUMERIC}
+			,TOTAL_PAYMENT = #{totalPayment, jdbcType=NUMERIC}
+		WHERE TASK_ID=#{taskId} AND USER_ID = #{user.userId}
+	</update>
+
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.PhonePrefixDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.PhonePrefix">
+        <id property="prefix" column="prefix" />
+        <result property="payeeCode" column="payee_code" />
+        <result property="status" column="status" />
+    </resultMap>  
+	
+	<select id="getPhonePrefix" resultMap="result">
+		SELECT prefix, payee_code, status FROM ge_phone_prefix
+    	WHERE status = 1
+	</select>
+	
+	<select id="getPhonePrefixByPayeeCode" resultMap="result">
+		SELECT prefix, payee_code, status FROM ge_phone_prefix
+    	WHERE status = 1 and payee_code = #{payeeCode}
+	</select>
+	
+</mapper>

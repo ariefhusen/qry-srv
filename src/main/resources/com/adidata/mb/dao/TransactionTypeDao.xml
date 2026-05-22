@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.TransactionTypeDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.MbTransactionType">
+		<id property="transactionType" column="transaction_type" />
+        <result property="nameI" column="name_i" />
+        <result property="nameE" column="name_e" />
+        <result property="menuId" column="menu_id" />
+	</resultMap>
+	
+	
+	<select id="getTransactionDetailByType" parameterType="string" resultMap="result">
+		select
+            transaction_type,
+            name_e,
+            name_i,
+            menu_id
+        from mb_transaction_type
+        where transaction_type = #{trxType}
+	</select>
+	
+	<insert id="insertPurchase" parameterType="com.adidata.mb.entities.MbPurchase">
+		insert into mb_purchase
+		(
+		ref_no,
+		user_id,
+		from_account_no,
+		payee_code,
+		payee_product_code,
+		customer_no,
+		nominal,
+		serial_no,
+		customer_name,
+		tarif_daya,
+		total_payment,
+		meter_no,
+		kwh,
+		token,
+		transaction_id,
+		bill_ref_no,		
+		purchase_type,
+		date_purchase,
+		status_confirm,
+		response_code,
+		admin_fee,
+		metadata,
+		cashback,
+		description
+		)
+		values (
+		#{refNo},
+		#{user.userId},
+		#{account.accountNo},
+		#{payee.payeeCode},
+		#{payeeProduct.payeeProductCode,jdbcType=VARCHAR},
+		#{customerNo, jdbcType=VARCHAR},
+		#{nominal, jdbcType=NUMERIC},
+		#{serialNo, jdbcType=VARCHAR},
+		#{customerName, jdbcType=VARCHAR},
+		#{tarifDaya, jdbcType=VARCHAR},
+		#{totalPayment, jdbcType=NUMERIC},
+		#{noMeter, jdbcType=NUMERIC},
+		#{kwh, jdbcType=NUMERIC},
+		#{token, jdbcType=NUMERIC},
+		#{transactionId, jdbcType=VARCHAR},
+		#{billRefNo, jdbcType=VARCHAR},
+		#{purchaseType, jdbcType=NUMERIC},
+		SYSDATE,
+		#{statusConfirm, jdbcType=VARCHAR},
+		#{responseCode, jdbcType=VARCHAR},
+		<choose>
+			<when test="adminFee != null">
+				#{adminFee},
+			</when>
+			<otherwise>
+				0,
+			</otherwise>
+		</choose>
+		#{metadata, jdbcType=VARCHAR},
+		#{cashback, jdbcType=VARCHAR},
+		#{description, jdbcType=VARCHAR}
+		)
+	</insert>
+
+	<update id="updatePurchase" parameterType="com.adidata.mb.entities.MbPurchase">
+		UPDATE mb_purchase SET
+			admin_fee = #{adminFee}, date_purchase = #{datePurchase}, 
+			status_confirm = #{statusConfirm}, response_code = #{responseCode},
+			retrieval_ref_No = #{retrievalRefNo, jdbcType=NUMERIC}
+		WHERE ref_no = #{refNo} and user_id = #{user.userId}
+	</update>
+	
+	
+</mapper>

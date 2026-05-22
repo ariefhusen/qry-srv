@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.NominalDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.Nominal">
+        <id property="payee.serviceProviderCode" column="service_provider_code" />
+        <id property="payee.serviceProvider" column="service_provider" />
+        <result property="nominal" column="nominal" />
+        <result property="productSub" column="product_sub" />           
+    </resultMap>
+	
+	<select id="getNominal" resultMap="result">
+		SELECT
+			  pp.service_provider_code,
+		      pp.nominal,
+		      p.service_provider payee_name,
+		      pp.product_sub     
+		FROM
+			ge_payee_product pp
+			LEFT JOIN ge_payee p ON pp.service_provider_code = p.service_provider_code
+		WHERE
+			pp.service_provider_code = #{serviceCode}
+	</select>
+	
+</mapper>

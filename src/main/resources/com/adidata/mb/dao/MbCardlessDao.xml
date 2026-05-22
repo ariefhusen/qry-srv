@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.MbCardlessDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.MbCardless">
+		<id property="refNo" column="ref_no" />
+        <result property="user.userId" column="user_id" />
+        <result property="hpNo" column="hp_no" />
+        <result property="otp" column="otp" />
+        <result property="status" column="status" />
+        <result property="dateRequest" column="date_request" />
+        <result property="bankRefNo" column="bank_ref_no" />
+        <result property="destinationAccount" column="destination_account" />
+        <result property="account.accountNo" column="account" />
+		<result property="account.accountType" column="account_type" />
+		<result property="account.currency.currencyCode" column="currency" />
+		<result property="account.product.productCode" column="product_code" />
+		<result property="account.product.name" column="product_name" />
+		<result property="payeeCode" column="payee_code" />
+		<result property="payeeName" column="payee_name" />
+		<result property="parent" column="parent" />
+		<result property="dueDate" column="due_date" />
+		<result property="amount" column="amount" />
+		
+		<result property="amount" column="amount" />
+		<result property="totalAmount" column="TOTAL_amount" />
+		<result property="adminFee" column="adminFee" />
+		<result property="fromAccountNo" column="from_Account_No" />
+		<result property="terminalId" column="terminal_Id" />
+		<result property="trxId" column="TRX_ID" />
+		<result property="responseCode" column="response_Code" />
+		<result property="token" column="token" />
+    </resultMap>
+	
+	<insert id="insertCardless" parameterType="com.adidata.mb.entities.MbCardless">
+		INSERT INTO mb_cardless (
+			ref_no, 
+			user_id, 
+			hp_no, 
+			account,
+			account_type,
+			currency,
+			product_code,
+			product_name,
+			payee_code,
+			payee_name,
+			parent,			
+			amount,
+			date_request, 
+			status
+			) VALUES (
+			#{refNo},
+			#{user.userId},
+			#{user.hpNo},
+			#{account.accountNo,jdbcType=VARCHAR},
+			#{account.accountType,jdbcType=VARCHAR},
+			#{account.currency.currencyCode,jdbcType=VARCHAR},
+			#{account.product.productCode,jdbcType=VARCHAR},
+			#{account.product.name,jdbcType=VARCHAR},
+			#{payeeCode,jdbcType=VARCHAR},
+			#{payeeName,jdbcType=VARCHAR},
+			#{parent,jdbcType=VARCHAR},
+			#{amount, jdbcType=NUMERIC},
+			SYSDATE,	
+			1)
+	</insert>
+	
+	<select id="getCardless" parameterType="com.adidata.mb.entities.MbCardless"  resultMap="result">
+	SELECT ref_no,
+			user_id,
+			hp_no,
+			otp,
+			date_request,		
+			status,
+			account,
+			account_type,
+			currency,
+			product_code,
+			product_name,
+			payee_code,
+			payee_name,
+			parent,
+			due_date,
+			amount			
+			FROM mb_cardless WHERE hp_no = #{hpNo} and ref_no = #{refNo}
+	</select>
+	
+	<select id="getCardlessToken" parameterType="com.adidata.mb.entities.MbCardless"  resultMap="result">
+	SELECT ref_no,
+			user_id,
+			hp_no,
+			otp,
+			date_request,		
+			status, 
+			due_date,
+			amount,
+			payee_code,
+			account,
+			account_type,
+			currency,
+			destination_account
+			FROM mb_cardless WHERE hp_no = #{hpNo} AND otp = #{otp} and status = 1
+	</select>
+	
+	<update id="updateCommitCardless" parameterType="com.adidata.mb.entities.MbCardless">
+		UPDATE mb_cardless set 
+			status = #{status, jdbcType=VARCHAR},			
+			destination_account = #{destinationAccount, jdbcType=VARCHAR}		
+		WHERE
+			hp_no = #{hpNo} and otp = #{otp}
+	</update>
+	
+	<update id="updateOtp" parameterType="com.adidata.mb.entities.MbCardless">
+		UPDATE mb_cardless set 
+			otp = #{otp},
+			due_date = #{dueDate}				
+		WHERE
+			hp_no = #{hpNo} and ref_no = #{refNo}
+	</update>
+	
+	<update id="updateLastToken" parameterType="String">
+		UPDATE mb_cardless set 
+			status = 2
+		WHERE
+			hp_no = #{hpNo} and status = 1
+	</update>
+	
+	
+	
+	<insert id="insertCashWithdraw" parameterType="com.adidata.mb.entities.MbCardless">
+		INSERT INTO mb_cardless (
+			ref_no, 
+			user_id, 
+			hp_no, 
+			from_account_no,
+			amount,
+			admin_fee,
+			total_Amount
+			date_request, 
+			status
+			) VALUES (
+			#{refNo},
+			#{user.userId},
+			#{user.hpNo},
+			#{fromAccountNo,jdbcType=VARCHAR},
+			#{amount, jdbcType=NUMERIC},
+			#{adminFee, jdbcType=NUMERIC},
+			#{totalAmount, jdbcType=NUMERIC},
+			SYSDATE,	
+			1,
+			#{payeeCode, jdbcType=VARCHAR})
+	</insert>
+	
+	<select id="getTaskCashWithdraw" parameterType="String"  resultMap="result">
+		SELECT ref_no,
+			user_id,
+			hp_no,
+			date_request,		
+			status,
+			amount,
+			admin_Fee,
+			total_Amount,
+			trx_id,
+			from_account_no
+						
+			FROM mb_cardless WHERE user_id = #{userId} and ref_no = #{refNo}
+	</select>
+	
+	
+	<update id="updateCommitCashWithdraw" parameterType="com.adidata.mb.entities.MbCardless">
+		UPDATE mb_cardless set
+			status = #{status, jdbcType=VARCHAR},
+			response_code = #{responseCode, jdbcType=VARCHAR}
+			expired_date = #{expiredDate, jdbcType=VARCHAR}
+			token = #{token, jdbcType=VARCHAR}
+		WHERE
+			user_id = #{user.userId}
+</update>
+</mapper>

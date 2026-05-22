@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.purchase.MbLRTStationDao">
+	<resultMap id="lrtStation" type="com.adidata.mb.entities.MbLRTStation">
+        <id property="stationCode" column="station_code" /> 		
+		<result property="stationName" column="station_name" />  
+		<result property="stationAddress" column="station_address" /> 
+		<result property="status" column="status" />  	 		
+		<result property="region.regionCode" column="region_code" />  
+		<result property="region.regionName" column="region_name" />  							
+	</resultMap>
+
+	<resultMap id="kaiRegion" type="com.adidata.mb.entities.MbKAIRegion">
+        <id property="regionCode" column="region_code" /> 		
+		<result property="regionName" column="region_name" />     		                     		
+	</resultMap>
+
+	
+	<resultMap id="mbUserMap" type="com.adidata.mb.entities.MbUserInformation">
+        <id property="userId" column="user_id" /> 		
+		<result property="hpNo" column="hp_no" />     	
+		<result property="name" column="name" />     	                     		
+	</resultMap>
+
+
+	<insert  id="insertNewRegion" parameterType="com.adidata.mb.entities.MbKAIRegion" >
+		INSERT INTO GE_KAI_REGION (
+			REGION_CODE,
+			REGION_NAME,
+			CREATED_AT, 
+			MODIFIED_AT )
+		VALUES(
+			#{regionCode},
+			#{regionName},
+			SYSDATE,
+			SYSDATE )
+	</insert>
+
+	<insert  id="insertNewLRTStation" parameterType="com.adidata.mb.entities.MbLRTStation" >
+		INSERT INTO GE_LRT_STATION (
+			STATION_CODE,
+			STATION_NAME,
+			STATION_ADDRESS,
+			STATUS,
+			REGION_CODE,
+			CREATED_AT, 
+			MODIFIED_AT )
+		VALUES(
+			#{stationCode},
+			#{stationName},
+			#{stationAddress},
+			#{status},
+			#{region.regionCode},
+			SYSDATE,
+			SYSDATE )
+	</insert>
+	
+	<select id="getStationByStationCodeAndRegionCode" parameterType="com.adidata.mb.entities.MbLRTStation" resultMap="lrtStation">
+		SELECT	
+			S.STATION_CODE,
+			S.STATION_NAME,
+			S.STATION_ADDRESS,
+			S.STATUS,
+			R.REGION_CODE,
+			R.REGION_NAME
+		FROM
+			GE_LRT_STATION S
+		JOIN
+			GE_KAI_REGION R
+		ON S.REGION_CODE = R.REGION_CODE
+		WHERE S.STATION_CODE = #{stationCode} AND S.REGION_CODE = #{region.regionCode} AND S.STATUS = 1
+	</select>	
+
+	
+	<select id="getStationsByRegionCode" parameterType="com.adidata.mb.entities.MbKAIRegion" resultMap="lrtStation">
+		SELECT	
+			S.STATION_CODE,
+			S.STATION_NAME,
+			S.STATION_ADDRESS,
+			S.STATUS,
+			R.REGION_CODE,
+			R.REGION_NAME
+		FROM
+			GE_LRT_STATION S
+		JOIN
+			GE_KAI_REGION R
+		ON S.REGION_CODE = R.REGION_CODE
+		WHERE S.REGION_CODE = #{regionCode} AND S.STATUS = 1
+	</select>	
+
+	<select id="getAllActiveStations" resultMap="lrtStation">
+		SELECT	
+			S.STATION_CODE,
+			S.STATION_NAME,
+			S.STATION_ADDRESS,
+			S.STATUS,
+			R.REGION_CODE,
+			R.REGION_NAME
+		FROM
+			GE_LRT_STATION S
+		JOIN
+			GE_KAI_REGION R
+		ON S.REGION_CODE = R.REGION_CODE
+		WHERE S.STATUS = 1
+	</select>	
+	
+	<select id="getAllStations" resultMap="lrtStation">
+		SELECT	
+			S.STATION_CODE,
+			S.STATION_NAME,
+			S.STATION_ADDRESS,
+			S.STATUS,
+			R.REGION_CODE,
+			R.REGION_NAME
+		FROM
+			GE_LRT_STATION S
+		JOIN
+			GE_KAI_REGION R
+		ON S.REGION_CODE = R.REGION_CODE
+	</select>	
+
+	
+	<select id="countStationByStationCodeAndRegionCode" parameterType="com.adidata.mb.entities.MbLRTStation" resultType="int">
+		SELECT	
+			COUNT(S.STATION_CODE)
+		FROM
+			GE_LRT_STATION S
+		JOIN
+			GE_KAI_REGION R
+		ON S.REGION_CODE = R.REGION_CODE
+		WHERE S.STATION_CODE = #{stationCode} AND S.REGION_CODE = #{region.regionCode}
+	</select>	
+
+	
+	<select id="getRegionByCode" parameterType="com.adidata.mb.entities.MbKAIRegion"  resultMap="kaiRegion">
+		SELECT
+			REGION_CODE,
+			REGION_NAME
+		FROM
+			GE_KAI_REGION
+		WHERE REGION_CODE = #{regionCode}
+	</select>	
+
+	
+	<select id="getAllRegion" resultMap="kaiRegion">
+		SELECT
+			REGION_CODE,
+			REGION_NAME
+		FROM
+			GE_KAI_REGION
+	</select>	
+
+	
+	<select id="countRegionByCode" parameterType="com.adidata.mb.entities.MbKAIRegion" resultType="int">
+		SELECT
+			COUNT(REGION_CODE)
+		FROM
+			GE_KAI_REGION
+		WHERE REGION_CODE = #{regionCode}
+	</select>	
+
+	<update id="markStationInactive" parameterType="com.adidata.mb.entities.MbLRTStation">
+		UPDATE GE_LRT_STATION
+		SET
+			STATUS = 0,
+			MODIFIED_AT = SYSDATE
+		WHERE
+			STATION_CODE = #{stationCode} AND REGION_CODE = #{region.regionCode}
+	</update>
+
+	
+	<update id="updateRegionData" parameterType="com.adidata.mb.entities.MbKAIRegion">
+		UPDATE GE_LRT_STATION
+		SET
+			REGION_NAME = #{regionName},
+			MODIFIED_AT = SYSDATE
+		WHERE
+			REGION_CODE = #{regionCode}
+	</update>
+
+
+	<update id="updateLRTStationData" parameterType="com.adidata.mb.entities.MbLRTStation">
+		UPDATE GE_LRT_STATION
+		SET
+			STATION_NAME = #{stationName},
+			STATION_ADDRESS = #{stationAddress},
+			STATUS = #{status},
+			REGION_CODE = #{region.regionCode},
+			MODIFIED_AT = SYSDATE
+		WHERE
+			STATION_CODE = #{stationCode}
+	</update>
+
+	<delete  id="deleteLRTStationData" parameterType="com.adidata.mb.entities.MbLRTStation">
+		DELETE FROM GE_LRT_STATION
+		WHERE
+			STATION_CODE = #{stationCode} AND REGION_CODE = #{region.regionCode}
+	</delete>
+
+	<select id="getRandomUser" resultMap="mbUserMap" parameterType="map">
+		SELECT
+			USER_ID,
+			HP_NO,
+			NAME
+		FROM	
+			MB_USER_INFORMATION
+		WHERE	
+			DATE_LAST_LOGIN &gt; #{startInterval, javaType=java.util.Date} 
+			AND DATE_LAST_LOGIN &lt; #{endInterval, javaType=java.util.Date} 
+			AND STATUS = 4
+		ORDER BY DATE_LAST_LOGIN
+		FETCH FIRST 1 ROWS ONLY
+	</select>
+
+
+
+</mapper>

@@ -1,0 +1,55 @@
+-- SELECT
+{
+    "operation": "read", 
+    "table": "ge_payee",
+    "where": {
+        "payee_type": "PU"
+    }
+}
+
+
+
+-- INSERT
+{
+    "operation": "create",
+    "table": "mb_purchase",
+    "data": {
+        "ref_No": "123456",
+        "customer_No": "9999",
+        "user_Id": "100",
+        "from_account_No": "0114787752100",
+        "payee_Code": "JAKONEPAY",
+        "payee_product_code": "-"
+    },
+    "where": {}
+}
+
+
+
+-- UPDATE
+{
+    "operation": "update",
+    "table": "mb_purchase",
+    "data": {
+        "ref_No": "123456",
+        "customer_No": "9999",
+        "user_Id": "100",
+        "from_account_No": "0114787752100",
+        "payee_Code": "JAKONEPAY",
+        "payee_product_code": "-"
+    },
+    "where": {
+        "ref_no": "123456"
+    }
+}
+
+
+-- DELETE
+
+{
+    "operation": "delete",
+    "table": "mb_purchase",
+    "where": {
+        "ref_no": "123456"
+    }
+}

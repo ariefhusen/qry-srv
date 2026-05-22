@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.purchase.PurchaseSaveListDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.PurchaseSave">
+        <id property="user.userId" column="user_id" />
+        <id property="payee.payeeCode" column="payee_code" />
+        <id property="custNo" column="customer_no" />
+	    <result property="alias" column="alias" />
+	    <result property="dateLastModified" column="date_last_modified" />
+		<result property="payee.nameE" column="name_e" />
+		<result property="payee.nameI" column="name_i" />
+		<result property="payee.parent" column="parent" />
+    </resultMap>
+	
+	<select id="getPurchaseSaveList" parameterType="string" resultMap="result">
+		SELECT ps.user_id,
+  			ps.payee_code,
+  			ps.customer_no,
+  			ps.alias,
+  			ps.date_last_modified,
+  			gp.name_e,
+  			gp.name_i,
+  			gp.parent
+		FROM mb_purchase_save ps
+		LEFT JOIN ge_payee gp ON gp.payee_code = ps.payee_code
+		WHERE  ps.user_id = #{userId}
+	</select>
+	
+	<select id="getPurchaseSaveListByType" parameterType="map" resultMap="result">
+		SELECT ps.user_id,
+  			ps.payee_code,
+  			ps.customer_no,
+  			ps.alias,
+  			ps.date_last_modified,
+  			gp.name_e,
+  			gp.name_i,
+  			gp.parent
+		FROM mb_purchase_save ps
+		LEFT JOIN ge_payee gp ON gp.payee_code = ps.payee_code
+		WHERE  ps.user_id = #{userId} AND gp.parent= #{type}
+	</select>
+	
+	
+	<select id="getByUserIdAndCustNo" parameterType="map" resultType="int">
+		SELECT count(1)		
+		FROM mb_purchase_save
+		WHERE 
+			user_id = #{userId}
+			and customer_no = #{custNo} 			
+	</select>
+	
+	<update id="updatePurchaseSaveList" parameterType="com.adidata.mb.entities.PurchaseSave">
+		UPDATE mb_purchase_save SET alias = #{alias}, 
+			payee_code = #{payee.payeeCode}, date_last_modified = SYSDATE
+		WHERE user_id = #{user.userId} AND customer_no = #{custNo}
+	</update>
+	
+	
+	<update id="editPurchaseSaveList" parameterType="com.adidata.mb.entities.PurchaseSave">
+		UPDATE mb_purchase_save SET alias = #{alias}, date_last_modified = SYSDATE
+		WHERE user_id = #{user.userId} AND customer_no = #{custNo}
+	</update>
+	
+	<insert id="insertPurchaseSaveList" parameterType="com.adidata.mb.entities.PurchaseSave">
+		insert into mb_purchase_save (
+			user_id,
+			payee_code,
+			customer_no,
+			alias,
+			date_last_modified
+			)
+		values (
+			#{user.userId},
+			#{payee.payeeCode},
+			#{custNo},
+			#{alias},
+			SYSDATE
+		)
+	</insert>
+	
+	<delete id="deletePurchaseSaveList" parameterType="map">
+		DELETE FROM mb_purchase_save WHERE user_id = #{userId} AND customer_no = #{custNo}
+	</delete>
+	
+	<delete id="deleteAllPurchaseSaveList" parameterType="map">
+		DELETE FROM mb_purchase_save WHERE user_id = #{userId}
+	</delete>
+	
+</mapper>

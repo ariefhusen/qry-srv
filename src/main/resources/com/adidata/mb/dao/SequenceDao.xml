@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.SequenceDao">
+	
+	<select id="getTrxSeq" resultType="long">		
+		SELECT MB_TRX_SEQ.NEXTVAL FROM DUAL
+	</select>	
+	
+	<select id="getRefNo" parameterType="map" resultType="string">
+		SELECT CONCAT(CONCAT(SUBSTR( TO_CHAR(Sysdate, 'ddmm'),2),#{taskType}),LPAD(#{trxSeq},6,'0')) AS REF_NO 
+		FROM DUAL		
+	</select>
+	
+</mapper>

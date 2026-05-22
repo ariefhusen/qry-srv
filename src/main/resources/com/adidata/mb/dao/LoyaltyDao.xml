@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.LoyaltyDao">
+
+
+	<resultMap id="result" type="com.adidata.mb.entities.Loyalty">
+		<id property="refId" column="REF_ID" />
+        <result property="type" column="TYPE" />
+        <result property="name" column="NAME" />
+        <result property="startDate" column="START_DATE" />
+        <result property="endDate" column="END_DATE" />
+        <result property="transaction" column="TRANSACTION" />
+        <result property="minAmount" column="MIN_AMOUNT" />
+        <result property="maxAmount" column="MAX_AMOUNT" />
+        <result property="accumulationAmount" column="ACCUMULATION_AMOUNT" />
+        <result property="point" column="POINT" />
+        <result property="cashback" column="CASHBACK" />
+        <result property="status" column="STATUS" />
+    </resultMap>
+	
+	
+	<select id="getLoyaltyCashback" parameterType="String"  resultMap="result">
+		SELECT REF_ID, 
+		TYPE, NAME, 
+		START_DATE, 
+		END_DATE, 
+		TRANSACTION, 
+		MIN_AMOUNT, 
+		MAX_AMOUNT, 
+		ACCUMULATION_AMOUNT, 
+		POINT, 
+		CASHBACK, 
+		STATUS 
+		FROM mb_loyality WHERE STATUS =1 AND TYPE = 2 AND SYSDATE >= START_DATE <![CDATA[AND SYSDATE <= END_DATE]]> AND TRANSACTION = #{transaction}
+	</select>
+	
+	<select id="getLoyaltyPoint" parameterType="String"  resultMap="result">
+		SELECT REF_ID, 
+		TYPE, NAME, 
+		START_DATE, 
+		END_DATE, 
+		TRANSACTION, 
+		MIN_AMOUNT, 
+		MAX_AMOUNT, 
+		ACCUMULATION_AMOUNT, 
+		POINT, 
+		CASHBACK, 
+		STATUS 
+		FROM mb_loyality WHERE STATUS =1 AND TYPE = 1 AND SYSDATE >= START_DATE <![CDATA[AND SYSDATE <= END_DATE]]> AND TRANSACTION = #{transaction}
+	</select>
+	
+	
+</mapper>

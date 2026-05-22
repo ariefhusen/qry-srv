@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.TaskQueueDao">
+
+	<resultMap id="taskQueueResult" type="com.adidata.mb.entities.MbTaskQueue">
+		<id property="task.taskId" column="task_id" />
+		<id property="dateTrx" column="date_trx" />
+		<result property="task.user.userId" column="user_id" />
+		<result property="priority" column="priority" />
+		<result property="status" column="status" />
+	</resultMap>
+	
+	<insert id="insert" parameterType="com.adidata.mb.entities.MbTaskQueue">
+		insert into mb_task_queue 
+		(
+			task_id,
+			user_id,
+			date_trx,
+			priority,
+			status
+			) 
+		values (
+			#{task.taskId},
+			#{task.user.userId},
+			#{dateTrx},
+			#{priority},
+			#{status}
+			)		
+	</insert>
+	
+	<delete id="remove" parameterType="map">
+		delete from mb_task_queue where task_id = #{taskId} and user_id = #{userId}
+	</delete>
+	
+	<delete id="removeToday" parameterType="long">
+		<![CDATA[
+    	delete from mb_task_queue 
+    	where
+    		task_id = #{taskId}
+    		and date_trx <= SYSDATE
+    	]]>	    	
+	</delete>
+	
+	<update id="markAsProcessing">
+		<![CDATA[
+			UPDATE mb_task_queue a 
+			LEFT JOIN mb_user_information b ON a.user_id = b.user_id
+			SET a.status = 1
+			WHERE 
+			a.date_trx <= SYSDATE
+			AND ( a.status = 0 or a.status = 13 )
+			AND b.status = 4;
+		]]>
+    </update>
+    
+    <select id="retrieve" resultMap="taskQueueResult">
+		SELECT a.task_id,
+			a.date_trx,
+			a.user_id,
+			a.priority,
+			a.status
+		FROM mb_task_queue a
+		LEFT JOIN mb_user_information b ON a.user_id = b.user_id
+		WHERE 
+		a.status = 1
+		AND b.status = 4
+		ORDER BY priority ASC, date_trx ASC
+    </select>
+    
+    <update id="markAsDone" parameterType="com.adidata.mb.entities.MbTaskQueue">
+    	<![CDATA[
+	    	update mb_task_queue
+	    	set status = #{status,jdbcType=NUMERIC}
+	    	where task_id = #{task.taskId} 
+	    	and date_trx <= SYSDATE
+    	]]>
+    </update>  
+    
+    <select id="countActive" resultType="int">
+    	<![CDATA[
+		select count(task_id)
+		from mb_task_queue
+		where task_id = #{taskId}
+			and status = 0
+		]]>
+    </select> 
+    
+</mapper>

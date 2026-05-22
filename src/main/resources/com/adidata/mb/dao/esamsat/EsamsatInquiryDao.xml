@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.esamsat.EsamsatInquiryDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.MbEsamsatInquiry">
+		<id property="id" column="id" />
+		<result property="userId" column="user_id" />
+		<result property="wilayahSamsat" column="wilayah_samsat" />
+		<result property="noPolisi" column="no_polisi" />
+		<result property="noRangka" column="no_rangka" />
+		<result property="noMesin" column="no_mesin" />
+		<result property="noKtp" column="no_ktp" />
+		<result property="milikKe" column="milik_ke" />
+		<result property="nmMerekKb" column="nm_merek_kb" />
+		<result property="nmModelKb" column="nm_model_kb" />
+		<result property="warnaKb" column="warna_kb" />
+		<result property="thnBuat" column="thn_buat" />
+		<result property="tglAkhirPajak" column="tgl_akhir_pajak" />
+		<result property="tglAkhirStnkb" column="tgl_akhir_stnkb" />
+		<result property="bbnPokok" column="bbn_pokok" />
+		<result property="bbnDenda" column="bbn_denda" />
+		<result property="opsenPokok" column="opsen_pokok" />
+		<result property="opsenDenda" column="opsen_denda" />
+		<result property="pkbPokok" column="pkb_pokok" />
+		<result property="pkbDenda" column="pkb_denda" />
+		<result property="swdPokok" column="swd_pokok" />
+		<result property="swdDenda" column="swd_denda" />
+		<result property="admStnk" column="adm_stnk" />
+		<result property="admTnkb" column="adm_tnkb" />
+		<result property="jumlahBayar" column="jumlah_bayar" />
+		<result property="canBePaid" column="can_be_paid" />
+		<result property="enablePostPayment" column="enable_post_payment" />
+		<result property="createdAt" column="created_at" />
+		<result property="expiresAt" column="expires_at" />
+	</resultMap>
+
+	<insert id="insertInquiry" parameterType="com.adidata.mb.entities.MbEsamsatInquiry">
+		INSERT INTO mb_esamsat_inquiry
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="userId != null">user_id,</if>
+			<if test="wilayahSamsat != null">wilayah_samsat,</if>
+			<if test="noPolisi != null">no_polisi,</if>
+			<if test="noRangka != null">no_rangka,</if>
+			<if test="noMesin != null">no_mesin,</if>
+			<if test="noKtp != null">no_ktp,</if>
+			<if test="milikKe != null">milik_ke,</if>
+			<if test="nmMerekKb != null">nm_merek_kb,</if>
+			<if test="nmModelKb != null">nm_model_kb,</if>
+			<if test="warnaKb != null">warna_kb,</if>
+			<if test="thnBuat != null">thn_buat,</if>
+			<if test="tglAkhirPajak != null">tgl_akhir_pajak,</if>
+			<if test="tglAkhirStnkb != null">tgl_akhir_stnkb,</if>
+			<if test="bbnPokok != null">bbn_pokok,</if>
+			<if test="bbnDenda != null">bbn_denda,</if>
+			<if test="opsenPokok != null">opsen_pokok,</if>
+			<if test="opsenDenda != null">opsen_denda,</if>
+			<if test="pkbPokok != null">pkb_pokok,</if>
+			<if test="pkbDenda != null">pkb_denda,</if>
+			<if test="swdPokok != null">swd_pokok,</if>
+			<if test="swdDenda != null">swd_denda,</if>
+			<if test="admStnk != null">adm_stnk,</if>
+			<if test="admTnkb != null">adm_tnkb,</if>
+			<if test="jumlahBayar != null">jumlah_bayar,</if>
+			<if test="canBePaid != null">can_be_paid,</if>
+			<if test="enablePostPayment != null">enable_post_payment,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="expiresAt != null">expires_at,</if>
+		</trim>
+		<trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+			<if test="id != null">#{id},</if>
+			<if test="userId != null">#{userId},</if>
+			<if test="wilayahSamsat != null">#{wilayahSamsat},</if>
+			<if test="noPolisi != null">#{noPolisi},</if>
+			<if test="noRangka != null">#{noRangka},</if>
+			<if test="noMesin != null">#{noMesin},</if>
+			<if test="noKtp != null">#{noKtp},</if>
+			<if test="milikKe != null">#{milikKe},</if>
+			<if test="nmMerekKb != null">#{nmMerekKb},</if>
+			<if test="nmModelKb != null">#{nmModelKb},</if>
+			<if test="warnaKb != null">#{warnaKb},</if>
+			<if test="thnBuat != null">#{thnBuat},</if>
+			<if test="tglAkhirPajak != null">#{tglAkhirPajak},</if>
+			<if test="tglAkhirStnkb != null">#{tglAkhirStnkb},</if>
+			<if test="bbnPokok != null">#{bbnPokok},</if>
+			<if test="bbnDenda != null">#{bbnDenda},</if>
+			<if test="opsenPokok != null">#{opsenPokok},</if>
+			<if test="opsenDenda != null">#{opsenDenda},</if>
+			<if test="pkbPokok != null">#{pkbPokok},</if>
+			<if test="pkbDenda != null">#{pkbDenda},</if>
+			<if test="swdPokok != null">#{swdPokok},</if>
+			<if test="swdDenda != null">#{swdDenda},</if>
+			<if test="admStnk != null">#{admStnk},</if>
+			<if test="admTnkb != null">#{admTnkb},</if>
+			<if test="jumlahBayar != null">#{jumlahBayar},</if>
+			<if test="canBePaid != null">
+				<choose>
+					<when test="canBePaid">1</when>
+					<otherwise>0</otherwise>
+				</choose>,
+			</if>
+			<if test="enablePostPayment != null">
+				<choose>
+					<when test="enablePostPayment">1</when>
+					<otherwise>0</otherwise>
+				</choose>,
+			</if>
+			<if test="createdAt != null">#{createdAt},</if>
+			<if test="expiresAt != null">#{expiresAt},</if>
+		</trim>
+	</insert>
+
+	<update id="updateInquiry" parameterType="com.adidata.mb.entities.MbEsamsatInquiry">
+		UPDATE mb_esamsat_inquiry
+		<set>
+			<if test="userId != null">user_id = #{userId},</if>
+			<if test="wilayahSamsat != null">wilayah_samsat = #{wilayahSamsat},</if>
+			<if test="noPolisi != null">no_polisi = #{noPolisi},</if>
+			<if test="noRangka != null">no_rangka = #{noRangka},</if>
+			<if test="noMesin != null">no_mesin = #{noMesin},</if>
+			<if test="noKtp != null">no_ktp = #{noKtp},</if>
+			<if test="milikKe != null">milik_ke = #{milikKe},</if>
+			<if test="nmMerekKb != null">nm_merek_kb = #{nmMerekKb},</if>
+			<if test="nmModelKb != null">nm_model_kb = #{nmModelKb},</if>
+			<if test="warnaKb != null">warna_kb = #{warnaKb},</if>
+			<if test="thnBuat != null">thn_buat = #{thnBuat},</if>
+			<if test="tglAkhirPajak != null">tgl_akhir_pajak = #{tglAkhirPajak},</if>
+			<if test="tglAkhirStnkb != null">tgl_akhir_stnkb = #{tglAkhirStnkb},</if>
+			<if test="bbnPokok != null">bbn_pokok = #{bbnPokok},</if>
+			<if test="bbnDenda != null">bbn_denda = #{bbnDenda},</if>
+			<if test="opsenPokok != null">opsen_pokok = #{opsenPokok},</if>
+			<if test="opsenDenda != null">opsen_denda = #{opsenDenda},</if>
+			<if test="pkbPokok != null">pkb_pokok = #{pkbPokok},</if>
+			<if test="pkbDenda != null">pkb_denda = #{pkbDenda},</if>
+			<if test="swdPokok != null">swd_pokok = #{swdPokok},</if>
+			<if test="swdDenda != null">swd_denda = #{swdDenda},</if>
+			<if test="admStnk != null">adm_stnk = #{admStnk},</if>
+			<if test="admTnkb != null">adm_tnkb = #{admTnkb},</if>
+			<if test="jumlahBayar != null">jumlah_bayar = #{jumlahBayar},</if>
+			<if test="canBePaid != null">
+				can_be_paid =
+				<choose>
+					<when test="canBePaid">1</when>
+					<otherwise>0</otherwise>
+				</choose>,
+			</if>
+			<if test="enablePostPayment != null">
+				enable_post_payment =
+				<choose>
+					<when test="enablePostPayment">1</when>
+					<otherwise>0</otherwise>
+				</choose>,
+			</if>
+			<if test="createdAt != null">created_at = #{createdAt},</if>
+			<if test="expiresAt != null">expires_at = #{expiresAt},</if>
+		</set>
+		WHERE id = #{id}
+		<if test="userId != null">
+			AND user_id = #{userId}
+		</if>
+	</update>
+
+	<select id="getInquiryById" parameterType="string" resultMap="result">
+		SELECT * FROM mb_esamsat_inquiry WHERE id = #{id}
+	</select>
+
+	<select id="getInquiryByIdAndUserId" parameterType="map" resultMap="result">
+		SELECT * FROM mb_esamsat_inquiry WHERE id = #{id} AND user_id = #{userId}
+	</select>
+
+	<select id="getInquiryByUserId" parameterType="string" resultMap="result">
+		SELECT * FROM mb_esamsat_inquiry WHERE user_id = #{userId}
+	</select>
+
+</mapper>

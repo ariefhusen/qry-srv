@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.PointRewardDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.MbPointReward">
+		<id property="ref_id" column="ref_id" />
+        <result property="user.userId" column="user_id" />
+        <result property="reward_point" column="reward_point" />
+        <result property="operation_type" column="operation_type" />
+        <result property="dateCreated" column="date_created" />
+        <result property="expireOn" column="expire_on" />
+        
+        <result property="phone" column="expire_on" />
+        <result property="dateTransaction" column="DATE_TRANSACTION" />
+        <result property="responseCode" column="RESPONSE_CODE" />
+        <result property="menuId" column="menud_id" />
+        <result property="amountConven" column="amount_Conven" />
+        <result property="amountEmoney" column="amount_Emoney" />
+        <result property="name" column="name" />
+        <result property="resend" column="RESEND" />
+        <result property="type" column="TYPE" />
+        <result property="dateOfBirth" column="date_of_birth" />
+    </resultMap>
+	
+	<insert id="insertPointReward" parameterType="com.adidata.mb.entities.MbPointReward">
+		INSERT INTO mb_point_reward (
+			ref_id, 
+			user_id, 
+			reward_point, 
+			operation_type, 
+			date_created, 
+			expire_on
+			) VALUES (
+			#{refId},
+			#{user.userId},
+			#{rewardPoint},	
+			#{operationType},
+			SYSDATE,	
+			 ADDDATE(SYSDATE, 365))
+	</insert>
+	
+	<insert id="insertHistoryRewardTransaction" parameterType="com.adidata.mb.entities.MbPointReward">
+		INSERT INTO MB_POINT_REWARD_TRANSACTION (
+		REF_NO,
+		PHONE,
+		AMOUNT_EMONEY,
+		AMOUNT_CONVEN,
+		DATE_TRANSACTION,
+		MENU_ID
+
+	) VALUES (
+		#{refId,jdbcType=VARCHAR},
+		#{phone,jdbcType=VARCHAR},
+		#{amountEmoney,jdbcType=NUMERIC},
+		#{amountConven,jdbcType=NUMERIC},
+		SYSDATE,
+		#{menuId,jdbcType=VARCHAR}
+	)
+	</insert>
+	
+	<update id="updateHistoryRewardTransaction" parameterType="com.adidata.mb.entities.MbPointReward">
+	
+		UPDATE MB_POINT_REWARD_TRANSACTION SET
+		
+		RESPONSE_CODE=#{responseCode,jdbcType=VARCHAR},
+		DATE_TRANSACTION=SYSDATE
+		WHERE
+		REF_NO =#{refId} and PHONE= #{phone}
+	
+	
+	</update>
+
+
+
+<!-- REWARD POINT Regist SCHEDULER -->
+	<select id="getListTaskRewardPointRegist" resultMap="result">
+	SELECT
+		USER_ID,
+		PHONE,
+		STATUS,
+		RESEND,
+		DATE_EXEC,
+		DATE_OF_BIRTH,
+		NAME,
+		TYPE
+	FROM
+	MB_POINT_REWARD_REGISTRATION
+	WHERE
+		STATUS IN(0,10) AND
+		TYPE=#{type}
+		
+	</select>
+	
+	
+	<update id="updateTaskRewardPointRegist" parameterType="com.adidata.mb.entities.MbPointReward">
+	
+		UPDATE MB_POINT_REWARD_REGISTRATION
+		 SET
+		
+		STATUS =#{status},
+		TYPE =#{type},
+		DATE_EXEC=SYSDATE
+		WHERE 
+			PHONE =#{phone}
+	
+	</update>
+	
+	<insert id="insertTaskRewardPointRegist" parameterType="com.adidata.mb.entities.MbPointReward">
+
+	INSERT INTO MB_POINT_REWARD_REGISTRATION (
+		DATE_OF_BIRTH,
+		PHONE,
+		STATUS,
+		TYPE,
+		NAME
+		)VALUES(
+		#{dateOfBirth,jdbcType=VARCHAR},
+		#{phone,jdbcType=VARCHAR},
+		#{status,jdbcType=VARCHAR},
+		#{type,jdbcType=VARCHAR},
+		#{name,jdbcType=VARCHAR}
+		)
+
+	
+	
+	</insert>
+	
+	<select id="getResendCount" resultType="Integer" parameterType="com.adidata.mb.entities.MbPointReward">
+		select SUM(RESEND) from MB_POINT_REWARD_REGISTRATION where PHONE=#{phone} AND TYPE = #{type} 
+	</select>
+	<select id="getCheckTaskRegist" resultType="Integer">
+		select count(*) from MB_POINT_REWARD_REGISTRATION where PHONE=#{phone}
+	</select>
+	
+</mapper>

@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.transfer.TransferWithinBankDao">
+	
+	<resultMap id="result" type="com.adidata.mb.entities.MbTransferWithinBank">
+		<id property="refNo" column="ref_no" />
+        <result property="user.userId" column="user_id" />
+        <result property="account.accountNo" column="from_account_no" />
+        <result property="toAccount.accountNo" column="to_account_no" />
+        <result property="toAccountNo" column="to_account_no" />
+        <result property="toNameOwner" column="to_name_owner" />
+        <result property="toCurrency.currencyCode" column="to_currency_code" />
+        <result property="amount" column="amount" />
+        <result property="description" column="description" />
+        <result property="accMode" column="acc_mode" />
+        <result property="dateTransfer" column="date_transfer" />
+        <result property="statusConfirm" column="status_confirm" />
+        <result property="responseCode" column="response_code" />      
+        <result property="adminFee" column="admin_fee" />
+        <result property="metadata" column="metadata" />
+        <result property="toEmail" column="to_email" />
+    </resultMap>
+	
+	<resultMap id="taskResult" type="com.adidata.mb.entities.MbTransferWithinBank">
+		<id property="taskId" column="task_id" />
+		<result property="dateCreate" column="date_create" />
+		<result property="executionType" column="execution_type" />
+		<result property="transactionType" column="transaction_type" />
+		<result property="taskStatus" column="status" />
+		<result property="dateTrx" column="date_trx" />
+		<result property="recMode" column="rec_mode" />
+		<result property="recParam" column="rec_param" />
+		<result property="recDateInitiate" column="rec_date_initiate" />
+		<result property="recDateExpire" column="rec_date_expire" />
+        <result property="user.userId" column="user_id" />
+        <result property="user.hpNo" column="hp_no" />
+        <result property="user.name" column="name" />
+        <result property="user.email" column="email" />
+        <result property="user.lang" column="lang" />
+        <result property="account.accountNo" column="from_account_no" />
+        <result property="account.accountType" column="from_account_type" />
+        <result property="account.product.productCode" column="product_code" />
+        <result property="account.product.name" column="product_name" />
+        <result property="account.currency.currencyCode" column="currency_code" />
+        <result property="toAccount.accountNo" column="to_account_no" />
+        <result property="toAccountNo" column="to_account_no" />
+        <result property="toNameOwner" column="to_name_owner" />
+        <result property="toCurrency.currencyCode" column="to_currency_code" />
+        <result property="amount" column="amount" />
+        <result property="description" column="description" />
+        <result property="accMode" column="acc_mode" />
+        <result property="toEmail" column="to_email" />
+    </resultMap>
+    
+	<insert id="insertTransfer" parameterType="com.adidata.mb.entities.MbTransferWithinBank">
+		insert into mb_transfer_within_bank 
+		(
+			ref_no,
+			user_id,
+			from_account_no,
+			to_account_no,
+			to_name_owner,
+			to_currency_code,
+			amount,
+			description,
+			acc_mode,
+			date_transfer,			
+			status_confirm,
+			response_code,
+			admin_fee,
+			metadata,
+			to_email
+			) 
+		values (
+			#{refNo},
+			#{user.userId},
+			#{account.accountNo},
+			#{toAccount.accountNo},
+			#{toNameOwner, jdbcType=VARCHAR},
+			#{toCurrency.currencyCode, jdbcType=VARCHAR},
+			#{amount},
+			#{description, jdbcType=VARCHAR},
+			#{accMode},
+			SYSDATE,			
+			#{statusConfirm},
+			#{responseCode, jdbcType=VARCHAR},
+			#{adminFee},
+			#{metadata, jdbcType=VARCHAR},
+			#{toEmail, jdbcType=VARCHAR}		
+			)	
+	</insert>
+	
+	<!-- Added by Ibnu on 20191104 -->
+	<insert id="insertTransferTemp" parameterType="com.adidata.mb.entities.MbTransferWithinBank">
+		insert into mb_transfer_within_bank_temp 
+		(
+			ref_no,
+			user_id,
+			from_account_no,
+			to_account_no,
+			to_name_owner,
+			to_currency_code,
+			amount,
+			description,
+			acc_mode,
+			date_transfer,			
+			status_confirm,
+			response_code,
+			admin_fee,
+			metadata,
+			to_email
+			) 
+		values (
+			#{refNo},
+			#{user.userId},
+			#{account.accountNo},
+			#{toAccount.accountNo},
+			#{toNameOwner, jdbcType=VARCHAR},
+			#{toCurrency.currencyCode, jdbcType=VARCHAR},
+			#{amount},
+			#{description, jdbcType=VARCHAR},
+			#{accMode},
+			SYSDATE,			
+			#{statusConfirm},
+			#{responseCode, jdbcType=VARCHAR},
+			#{adminFee},
+			#{metadata, jdbcType=VARCHAR},
+			#{toEmail, jdbcType=VARCHAR}
+			)	
+	</insert>
+	
+	<select id="getInquiryTransfer" parameterType="map" resultMap="result">
+		select ref_no, user_id, from_account_no, to_account_no, 
+		to_name_owner, to_currency_code, amount, description, 
+		acc_mode, date_transfer, status_confirm, response_code, to_email,
+		admin_fee, metadata from mb_transfer_within_bank where user_id = #{userId} and ref_no = #{refNo}
+	</select>
+	
+	<!-- Added by Ibnu on 20191104 -->
+	<select id="getInquiryTransferTemp" parameterType="map" resultMap="result">
+		select ref_no, user_id, from_account_no, to_account_no, 
+		to_name_owner, to_currency_code, amount, description, 
+		acc_mode, date_transfer, status_confirm, response_code, to_email,
+		admin_fee, metadata from mb_transfer_within_bank_temp where user_id = #{userId} and ref_no = #{refNo}
+	</select>
+	
+	<update id="updateTransfer" parameterType="com.adidata.mb.entities.MbTransferWithinBank">
+		UPDATE MB_TRANSFER_WITHIN_BANK SET
+			DATE_TRANSFER = #{dateTransfer} 
+			,STATUS_CONFIRM = #{statusConfirm} 
+			,RESPONSE_CODE = #{responseCode}
+			,ADMIN_FEE = #{adminFee}
+			,RETRIEVAL_REF_NO = #{retrievalRefNo, jdbcType=VARCHAR}
+		WHERE REF_NO = #{refNo} 
+		AND USER_ID = #{user.userId}
+	</update>
+	
+	<insert id="insertTask" parameterType="com.adidata.mb.entities.MbTransferWithinBank">
+		insert into mb_task_transfer_within_bank 
+		(
+			task_id,
+			user_id,
+			from_account_no,
+			to_account_no,
+			to_name_owner,
+			to_currency_code,
+			amount,
+			description,
+			acc_mode,
+			to_email
+			) 
+		values (
+			#{taskId},
+			#{user.userId},
+			#{account.accountNo},
+			#{toAccount.accountNo},
+			#{toNameOwner, jdbcType=VARCHAR},
+			#{toCurrency.currencyCode, jdbcType=VARCHAR},
+			#{amount},
+			#{description, jdbcType=VARCHAR},
+			#{accMode},
+			#{toEmail, jdbcType=VARCHAR}
+			)	
+	</insert>
+	
+	<select id="getTask" parameterType="long" resultMap="taskResult">
+		SELECT 
+			TWB.TASK_ID
+			,TWB.USER_ID
+			,TWB.FROM_ACCOUNT_NO
+			,TWB.TO_ACCOUNT_NO
+			,TWB.TO_NAME_OWNER
+			,TWB.TO_CURRENCY_CODE
+			,TWB.AMOUNT
+			,TWB.DESCRIPTION
+			,TWB.ACC_MODE 
+			,TWB.TO_EMAIL 
+			,AI.ACCOUNT_TYPE AS FROM_ACCOUNT_TYPE
+			,P.PRODUCT_CODE
+			,P.NAME AS PRODUCT_NAME
+			,P.CURRENCY_CODE
+		FROM MB_TASK_TRANSFER_WITHIN_BANK TWB
+		LEFT JOIN MB_ACCOUNT_INFORMATION AI ON TWB.FROM_ACCOUNT_NO = AI.ACCOUNT_NO
+			AND TWB.USER_ID = AI.USER_ID
+		LEFT JOIN GE_PRODUCT P ON P.PRODUCT_CODE = AI.PRODUCT_CODE AND P.CURRENCY_CODE = AI.CURRENCY_CODE
+		WHERE TASK_ID = #{taskId}
+	</select>
+	
+	<select id="getDetailTaskForExec" parameterType="long" resultMap="taskResult">
+		select t.task_id, t.user_id, ui.hp_no, ui.name, ui.email, ui.lang, t.date_create, t.execution_type,
+			t.transaction_type, t.status, t.date_trx, t.rec_mode,
+			t.rec_param, t.rec_date_initiate, t.rec_date_expire, 
+			tw.from_account_no, tw.to_account_no, tw.to_name_owner, tw.to_currency_code, 
+			tw.amount, tw.description, tw.acc_mode, tw.to_email
+		from mb_task t
+		join mb_task_transfer_within_bank tw on t.task_id = tw.task_id
+		join mb_user_information ui on t.user_id = ui.user_id
+		where t.task_id = #{taskId}
+	</select>
+	
+	<select id="getSumAmountTodayTransfer" parameterType="String" resultType="string">
+		Select NVL(ROUND(SUM(amount),0),'0') as amount from mb_transfer_within_bank 
+		where user_id =#{userId} and status_confirm =3 and response_code ='00' and 
+		TRUNC(date_transfer) = TRUNC(SYSDATE) and acc_mode=1	
+	</select>
+	
+	<select id="getSuccessTransaction" parameterType="String" resultType="string">
+		Select user_id from mb_transfer_within_bank 
+		where ref_no =#{refNo} and status_confirm =3
+	</select>
+
+	
+	<update id="updateTaskTransferAmount" parameterType="com.adidata.mb.entities.MbTransferWithinBank">
+		UPDATE mb_transfer_within_bank
+		<set>
+			<if test="amount != null">AMOUNT = #{amount}</if>
+		</set>
+		WHERE TASK_ID = #{taskId} AND USER_ID = #{user.userId}
+	</update>
+</mapper>

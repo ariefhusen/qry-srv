@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.MbLimitSegmentDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.MbLimitSegment">
+		<id property="limitId" column="LIMIT_ID" />
+		<result property="limitType" column="LIMIT_TYPE" />
+		<result property="transactionType" column="TRANSACTION_TYPE" />
+		<result property="subTransactionType" column="SUB_TRANSACTION_TYPE" />
+		<result property="name" column="NAME" />
+		<result property="maxLimit" column="MAX_LIMIT" />
+		<result property="minLimit" column="MIN_LIMIT" />
+		<result property="dailyLimit" column="DAILY_LIMIT" />
+		<result property="freqLimit" column="FREQ_LIMIT" />
+		<result property="status" column="STATUS" />
+		<result property="segmentId" column="SEGMENT_ID" />
+	</resultMap>
+
+
+	<select id="getLimitSegment" parameterType="string" resultMap="result">
+		SELECT
+			MLS.LIMIT_ID,
+			MLS.LIMIT_TYPE,
+			MLS.TRANSACTION_TYPE,
+			MLS.SUB_TRANSACTION_TYPE,
+			MLS.NAME,
+			MLS.MAX_LIMIT,
+			MLS.MIN_LIMIT,
+			MLS.DAILY_LIMIT,
+			MLS.FREQ_LIMIT,
+			MLS.STATUS,
+			MLS.SEGMENT_ID
+			
+		FROM MB_LIMIT_SEGMENT MLS
+	<!-- 	MB_MENU_SEGMENT MS ON MLS.SEGMENT_ID = MS.SEGMENT_ID -->
+		
+		WHERE 
+			MLS.STATUS='1' AND
+			MLS.TRANSACTION_TYPE=#{transactionType}
+			
+			<if test="subTransactionType !=null" >
+				AND	MLS.SUB_TRANSACTION_TYPE=#{subTransactionType}
+			</if>
+			AND MLS.SEGMENT_ID =#{segmentId}
+			
+	</select>
+
+
+</mapper>

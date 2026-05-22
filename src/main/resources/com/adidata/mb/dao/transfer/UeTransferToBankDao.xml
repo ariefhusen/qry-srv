@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.transfer.UeTransferToBankDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.MbUeTransferToBank">
+		<id property="refNo" column="ref_no" />
+        <result property="transferWithinBank.user.userId" column="USER_ID" />
+        <result property="transferWithinBank.account.accountNo" column="FROM_ACCOUNT_NO" />
+        <result property="transferWithinBank.toAccount.accountNo" column="TO_ACCOUNT_NO" />
+        <result property="transferWithinBank.toAccountNo" column="TO_ACCOUNT_NO" />
+        <result property="toAccountNo" column="TO_ACCOUNT_NO" />
+        <result property="transferWithinBank.toNameOwner" column="TO_NAME_OWNER" />
+        <result property="transferWithinBank.toCurrency.currencyCode" column="TO_CURRENCY_CODE" />
+        <result property="transferWithinBank.amount" column="AMOUNT" />
+        <result property="transferWithinBank.description" column="DESCRIPTION" />
+        <result property="transferWithinBank.accMode" column="ACC_MODE" />
+        <result property="transferWithinBank.dateTransfer" column="DATE_TRANSFER" />
+        <result property="transferWithinBank.statusConfirm" column="STATUS_CONFIRM" />
+        <result property="transferWithinBank.responseCode" column="RESPONSE_CODE" />      
+        <result property="transferWithinBank.adminFee" column="ADMIN_FEE" />
+        <result property="transferWithinBank.metadata" column="METADATA" />
+        <result property="toBank.bankId" column="TO_BANK_ID" />
+        <result property="toEmail" column="TO_EMAIL" />
+		<result property="ueRequestId" column="UE_REQUEST_ID" />
+		<result property="ueJournalId" column="UE_JOURNAL_ID" />
+		<result property="transactionCodeId" column="UE_TRANSACTION_CODE" />
+		<result property="ueMiddjournalId" column="UE_MIDDJOURNAL_ID" />
+		<result property="ecsDescription" column="ECS_DESCRIPTION" />
+	</resultMap>
+
+	<resultMap id="taskResult" type="com.adidata.mb.entities.MbUeTransferToBank">
+		<id property="taskId" column="TASK_ID" />
+		<result property="dateCreate" column="DATE_CREATE" />
+		<result property="executionType" column="EXECUTION_TYPE" />
+		<result property="transactionType" column="TRANSACTION_TYPE" />
+		<result property="taskStatus" column="STATUS" />
+		<result property="dateTrx" column="DATE_TRX" />
+		<result property="recMode" column="REC_MODE" />
+		<result property="recParam" column="REC_PARAM" />
+		<result property="recDateInitiate" column="REC_DATE_INITIATE" />
+		<result property="recDateExpire" column="REC_DATE_EXPIRE" />
+        <result property="user.userId" column="USER_ID" />
+        <result property="user.hpNo" column="HP_NO" />
+        <result property="user.pin" column="PIN" />
+        <result property="user.uePassword" column="UE_PASSWORD" />
+        <result property="user.lang" column="LANG" />
+        <result property="user.name" column="NAME" />
+        <result property="user.email" column="EMAIL" />
+        <result property="user.ecsVa" column="ECS_VA" />
+        <result property="account.accountNo" column="FROM_ACCOUNT_NO" />
+        <result property="account.accountType" column="FROM_ACCOUNT_TYPE" />
+        <result property="account.product.productCode" column="PRODUCT_CODE" />
+        <result property="account.product.name" column="PRODUCT_NAME" />
+        <result property="account.currency.currencyCode" column="CURRENCY_CODE" />
+        <result property="toAccountNo" column="TO_ACCOUNT_NO" />
+        <result property="toNameOwner" column="TO_NAME_OWNER" />
+        <result property="toCurrency.currencyCode" column="TO_CURRENCY_CODE" />
+        <result property="amount" column="AMOUNT" />
+        <result property="toBank.bankId" column="TO_BANK_ID" />
+        <result property="transferWithinBank.metadata" column="REFERENCE_NO" />
+		<result property="reqMetadata" column="REQ_METADATA" />
+		<result property="auth" column="AUTH" />
+		<result property="description" column="DESCRIPTION" />
+		<result property="toEmail" column="TO_EMAIL" />
+		<result property="ueRequestId" column="UE_REQUEST_ID" />
+		<result property="ueJournalId" column="UE_JOURNAL_ID" />
+		<result property="transactionCodeId" column="UE_TRANSACTION_CODE" />
+		<result property="ueMiddjournalId" column="UE_MIDDJOURNAL_ID" />
+		<result property="ecsDescription" column="ECS_DESCRIPTION" />
+    </resultMap>
+	
+	<insert id="insertTransfer" parameterType="com.adidata.mb.entities.MbUeTransferToBank">
+		INSERT INTO MB_UE_TRANSFER_TO_BANK (
+			REF_NO
+			,USER_ID
+			,FROM_ACCOUNT_NO
+			,TO_ACCOUNT_NO
+			,TO_NAME_OWNER
+			,TO_CURRENCY_CODE
+			,AMOUNT
+			,DATE_TRANSFER
+			,STATUS_CONFIRM
+			,RESPONSE_CODE
+			,TO_BANK_ID
+			,ADMIN_FEE
+			,BANK_REF_NO
+			,DESCRIPTION
+			,TO_EMAIL
+		) VALUES (
+			#{refNo, jdbcType=VARCHAR}
+			,#{user.userId, jdbcType=VARCHAR}
+			,#{account.accountNo, jdbcType=VARCHAR}
+			,#{toAccountNo, jdbcType=VARCHAR}
+			,#{toNameOwner, jdbcType=VARCHAR}
+			,#{toCurrency.currencyCode, jdbcType=VARCHAR}
+			,#{amount, jdbcType=NUMERIC}
+			,#{dateTransfer, jdbcType=TIMESTAMP}
+			,#{statusConfirm, jdbcType=NUMERIC}
+			,#{responseCode, jdbcType=VARCHAR}
+			,#{toBank.bankId, jdbcType=NUMERIC}
+			,#{adminFee, jdbcType=NUMERIC}
+			,#{transferWithinBank.metadata, jdbcType=VARCHAR}
+			,#{description, jdbcType=VARCHAR}
+			,#{toEmail, jdbcType=VARCHAR}
+		)
+	</insert>
+
+	<update id="updateTransfer" parameterType="com.adidata.mb.entities.MbUeTransferToBank">
+		UPDATE MB_UE_TRANSFER_TO_BANK
+		SET
+			DATE_TRANSFER = #{dateTransfer} 
+			,STATUS_CONFIRM = #{statusConfirm}
+			,RESPONSE_CODE = #{responseCode}
+			,ADMIN_FEE =  #{adminFee}
+			,RETRIEVAL_REF_NO =  #{retrievalRefNo, jdbcType=VARCHAR}
+		WHERE REF_NO = #{refNo} AND USER_ID = #{user.userId}
+	</update>
+
+	<select id="getInquiryTransfer" parameterType="map" resultMap="result">
+		SELECT 
+			REF_NO
+			,USER_ID
+			,FROM_ACCOUNT_NO
+			,TO_ACCOUNT_NO
+			,TO_NAME_OWNER
+			,TO_CURRENCY_CODE
+			,AMOUNT
+			,ACC_MODE
+			,DATE_TRANSFER
+			,STATUS_CONFIRM
+			,TO_BANK_ID
+			,RESPONSE_CODE
+			,ADMIN_FEE
+			,BANK_REF_NO AS METADATA 
+			,DESCRIPTION
+			,TO_EMAIL
+			,UE_REQUEST_ID
+			,UE_JOURNAL_ID
+			,UE_TRANSACTION_CODE
+			,UE_MIDDJOURNAL_ID
+			,ECS_DESCRIPTION
+		FROM MB_UE_TRANSFER_TO_BANK 
+        WHERE USER_ID = #{userId} AND REF_NO = #{refNo}
+	</select>
+
+	<!-- from Engine Purchase  -->
+	<insert id="insertTask" parameterType="com.adidata.mb.entities.MbUeTransferToBank">
+		INSERT INTO MB_TASK_UE_TRANSFER_TO_BANK (
+			TASK_ID
+			,USER_ID
+			,FROM_ACCOUNT_NO
+			,TO_ACCOUNT_NO
+			,TO_NAME_OWNER
+			,TO_CURRENCY_CODE
+			,AMOUNT
+			,TO_BANK_ID
+			,REFERENCE_NO
+			,AUTH
+			,REQ_METADATA
+			,UE_TRANSACTION_CODE
+			,ECS_DESCRIPTION
+		) VALUES (
+			#{transferWithinBank.taskId}
+			,#{transferWithinBank.user.userId}
+			,#{transferWithinBank.account.accountNo}
+			,#{transferWithinBank.toAccount.accountNo}
+			,#{transferWithinBank.toNameOwner, jdbcType=VARCHAR}
+			,#{transferWithinBank.toCurrency.currencyCode, jdbcType=VARCHAR}
+			,#{transferWithinBank.amount, jdbcType=NUMERIC}
+			,#{toBank.bankId, jdbcType=NUMERIC}
+			,#{transferWithinBank.metadata, jdbcType=VARCHAR}
+			,#{auth, jdbcType=VARCHAR}
+			,#{reqMetadata, jdbcType=VARCHAR}
+			,#{transactionCodeId}
+			,#{ecsDescription}
+		)
+	</insert>
+	
+	<select id="getTask" parameterType="long" resultMap="taskResult">
+		SELECT 
+			TUE.TASK_ID
+			,TUE.USER_ID
+			,TUE.FROM_ACCOUNT_NO
+			,TUE.TO_ACCOUNT_NO
+			,TUE.TO_NAME_OWNER
+			,TUE.TO_CURRENCY_CODE
+			,TUE.AMOUNT
+			,TUE.TO_BANK_ID
+			,TUE.REFERENCE_NO
+			,TUE.DESCRIPTION
+			,TUE.TO_EMAIL
+			,AI.ACCOUNT_TYPE AS FROM_ACCOUNT_TYPE
+			,P.PRODUCT_CODE
+			,P.NAME AS PRODUCT_NAME
+			,P.CURRENCY_CODE
+			,TUE.UE_REQUEST_ID
+			,TUE.UE_JOURNAL_ID
+			,TUE.UE_TRANSACTION_CODE
+		FROM MB_TASK_UE_TRANSFER_TO_BANK TUE
+		LEFT JOIN MB_ACCOUNT_INFORMATION AI ON TUE.FROM_ACCOUNT_NO = AI.ACCOUNT_NO
+			AND TUE.USER_ID = AI.USER_ID
+		LEFT JOIN GE_PRODUCT P ON P.PRODUCT_CODE = AI.PRODUCT_CODE AND P.CURRENCY_CODE = AI.CURRENCY_CODE
+		WHERE TASK_ID = #{taskId}
+	</select>
+	
+	<select id="getDetailTaskForExec" parameterType="long" resultMap="taskResult">
+		SELECT 
+			T.TASK_ID
+			,T.USER_ID
+			,UI.HP_NO
+			,UI.PIN
+			,UI.UE_PASSWORD
+			,UI.LANG
+			,UI.NAME
+			,UI.EMAIL
+			,UI.ECS_VA
+			,T.DATE_CREATE
+			,T.EXECUTION_TYPE
+			,T.TRANSACTION_TYPE
+			,T.STATUS
+			,T.DATE_TRX
+			,T.REC_MODE
+			,T.REC_PARAM
+			,T.REC_DATE_INITIATE
+			,T.REC_DATE_EXPIRE
+			,TU.FROM_ACCOUNT_NO
+			,TU.TO_ACCOUNT_NO
+			,TU.TO_NAME_OWNER
+			,TU.TO_CURRENCY_CODE
+			,TU.AMOUNT
+			,TU.TO_BANK_ID
+			,TU.REFERENCE_NO 
+			,TU.REQ_METADATA
+			,TU.AUTH 
+			,TU.DESCRIPTION 
+			,TU.TO_EMAIL
+			,TU.UE_REQUEST_ID
+			,TU.UE_JOURNAL_ID
+			,TU.UE_TRANSACTION_CODE
+			,TU.UE_MIDDJOURNAL_ID
+			,TU.ECS_DESCRIPTION
+		FROM MB_TASK T
+			JOIN MB_TASK_UE_TRANSFER_TO_BANK TU ON T.TASK_ID = TU.TASK_ID
+			JOIN MB_USER_INFORMATION UI ON T.USER_ID = UI.USER_ID
+		WHERE T.TASK_ID = #{taskId}
+	</select>
+	
+	<insert id="insertTransferTemp" parameterType="com.adidata.mb.entities.MbUeTransferToBank">
+		INSERT INTO MB_UE_TRANSFER_TO_BANK_TEMP (
+			REF_NO
+			,USER_ID
+			,FROM_ACCOUNT_NO
+			,TO_ACCOUNT_NO
+			,TO_NAME_OWNER
+			,TO_CURRENCY_CODE
+			,AMOUNT
+			,ACC_MODE
+			,DATE_TRANSFER
+			,STATUS_CONFIRM
+			,RESPONSE_CODE
+			,TO_BANK_ID
+			,ADMIN_FEE
+			,BANK_REF_NO
+		) VALUES (
+			#{transferWithinBank.refNo, jdbcType=VARCHAR}
+			,#{transferWithinBank.user.userId, jdbcType=VARCHAR}
+			,#{transferWithinBank.account.accountNo, jdbcType=VARCHAR}
+			,#{transferWithinBank.toAccount.accountNo, jdbcType=VARCHAR}
+			,#{transferWithinBank.toNameOwner, jdbcType=VARCHAR}
+			,#{transferWithinBank.toCurrency.currencyCode, jdbcType=VARCHAR}
+			,#{transferWithinBank.amount, jdbcType=NUMERIC}
+			,#{transferWithinBank.accMode, jdbcType=NUMERIC}
+			,#{transferWithinBank.dateTransfer, jdbcType=TIMESTAMP}
+			,#{transferWithinBank.statusConfirm, jdbcType=NUMERIC}
+			,#{transferWithinBank.responseCode, jdbcType=VARCHAR}
+			,#{toBank.bankId, jdbcType=NUMERIC}
+			,#{transferWithinBank.adminFee, jdbcType=NUMERIC}
+			,#{transferWithinBank.metadata, jdbcType=VARCHAR}
+		)
+	</insert>
+
+	<select id="getInquiryTransferTemp" parameterType="map" resultMap="result">
+		SELECT 
+			REF_NO
+			,USER_ID
+			,FROM_ACCOUNT_NO
+			,TO_ACCOUNT_NO
+			,TO_NAME_OWNER
+			,TO_CURRENCY_CODE
+			,AMOUNT
+			,DESCRIPTION
+			,ACC_MODE
+			,DATE_TRANSFER
+			,STATUS_CONFIRM
+			,TO_BANK_ID
+			,RESPONSE_CODE
+			,ADMIN_FEE
+			,BANK_REF_NO AS METADATA
+			,UE_REQUEST_ID
+			,UE_JOURNAL_ID
+			,UE_TRANSACTION_CODE
+			,UE_MIDDJOURNAL_ID
+			,ECS_DESCRIPTION
+		FROM MB_UE_TRANSFER_TO_BANK_TEMP 
+		WHERE USER_ID = #{userId} 
+			AND REF_NO = #{refNo}
+	</select>
+	
+	<update id="updateECSDataForUETransfer" parameterType="com.adidata.mb.entities.MbUeTransferToBank">
+		UPDATE MB_UE_TRANSFER_TO_BANK
+		<set>
+			<if test="transactionCodeId != null">UE_TRANSACTION_CODE = #{transactionCodeId},</if>
+			<if test="ueRequestId != null">UE_REQUEST_ID = #{ueRequestId},</if>	
+			<if test="ueJournalId != null">UE_JOURNAL_ID = #{ueJournalId},</if>
+			<if test="ueMiddjournalId != null">UE_MIDDJOURNAL_ID = #{ueMiddjournalId},</if>  
+			<if test="ecsDescription != null">ECS_DESCRIPTION = #{ecsDescription}</if>  
+		</set>
+		WHERE REF_NO = #{refNo} AND USER_ID = #{transferWithinBank.user.userId}
+	</update>
+
+	<update id="updateECSDataForUETransferTemp" parameterType="com.adidata.mb.entities.MbUeTransferToBank">
+		UPDATE MB_UE_TRANSFER_TO_BANK_TEMP
+		<set>
+			<if test="transactionCodeId != null">UE_TRANSACTION_CODE = #{transactionCodeId},</if>
+			<if test="ueRequestId != null">UE_REQUEST_ID = #{ueRequestId},</if>	
+			<if test="ueJournalId != null">UE_JOURNAL_ID = #{ueJournalId},</if>
+			<if test="ueMiddjournalId != null">UE_MIDDJOURNAL_ID = #{ueMiddjournalId},</if>  
+			<if test="ecsDescription != null">ECS_DESCRIPTION = #{ecsDescription}</if>  
+		</set>
+		WHERE REF_NO = #{refNo} AND USER_ID = #{transferWithinBank.user.userId}
+	</update>
+
+	<update id="updateECSDataForTask" parameterType="com.adidata.mb.entities.MbUeTransferToBank">
+		UPDATE MB_TASK_UE_TRANSFER_TO_BANK
+		<set>
+			<if test="transactionCodeId != null">UE_TRANSACTION_CODE = #{transactionCodeId},</if>
+			<if test="ueRequestId != null">UE_REQUEST_ID = #{ueRequestId},</if>	
+			<if test="ueJournalId != null">UE_JOURNAL_ID = #{ueJournalId},</if>
+			<if test="ueMiddjournalId != null">UE_MIDDJOURNAL_ID = #{ueMiddjournalId},</if>  
+			<if test="ecsDescription != null">ECS_DESCRIPTION = #{ecsDescription}</if>  
+		</set>
+		WHERE TASK_ID = #{transferWithinBank.taskId} AND USER_ID = #{transferWithinBank.user.userId}
+	</update>
+
+	
+	<update id="updateTaskTransferAmount" parameterType="com.adidata.mb.entities.MbUeTransferToBank">
+		UPDATE MB_TASK_UE_TRANSFER_TO_BANK
+		<set>
+			<if test="amount != null">AMOUNT = #{amount}</if>
+		</set>
+		WHERE TASK_ID = #{taskId} AND USER_ID = #{user.userId}
+	</update>
+</mapper>

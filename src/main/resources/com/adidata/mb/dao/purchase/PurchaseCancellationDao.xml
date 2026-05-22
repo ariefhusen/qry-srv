@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.purchase.PurchaseCancellationDao">
+	
+	<resultMap id="result" type="com.adidata.mb.entities.MbPurchaseCancellation">
+		<id property="refNo" column="ref_no" />
+        <result property="user.userId" column="user_id" />
+        <result property="transactionId" column="transaction_id" />
+        <result property="refRefNo" column="ref_ref_no" />
+        <result property="dateCancellation" column="date_cancellation" />
+        <result property="statusConfirm" column="status_confirm" />
+        <result property="responseCode" column="response_code" />
+        <result property="metadata" column="metadata" />
+    </resultMap>
+	
+	<insert id="insertTransactionEscrow" parameterType="com.adidata.mb.entities.MbPurchase">
+		INSERT INTO MB_MULTISOF_ESCROW_PURCHASE_CANCELLATION (
+            REF_NO,
+            USER_ID,
+            TRANSACTION_ID,
+            REF_REF_NO,
+            STATUS_CONFIRM,
+            DATE_CANCELLATION
+        )
+        VALUES(
+            #{refNo},
+            #{user.userId},
+            #{transactionId},
+            #{relRefNo},
+            #{statusConfirm},
+            SYSDATE
+        )
+	</insert>	
+
+    <insert id="updateTransactionEscrow" parameterType="com.adidata.mb.entities.MbPurchase">
+		UPDATE MB_MULTISOF_ESCROW_PURCHASE_CANCELLATION 
+            SET
+            DATE_CANCELLATION = SYSDATE,
+            RETRIEVAL_REF_NO = #{retrievalRefNo},
+            STATUS_CONFIRM = #{statusConfirm},
+            RESPONSE_CODE = #{responseCode},
+            METADATA = #{metadata}
+        WHERE REF_NO = #{refNo} AND USER_ID = #{user.userId}
+	</insert>
+	
+	
+	<insert id="insertTransaction" parameterType="com.adidata.mb.entities.MbPurchase">
+		INSERT INTO MB_PURCHASE_CANCELLATION (
+            REF_NO,
+            USER_ID,
+            TRANSACTION_ID,
+            REF_REF_NO,
+            STATUS_CONFIRM,
+            DATE_CANCELLATION
+        )
+        VALUES(
+            #{refNo},
+            #{user.userId},
+            #{transactionId},
+            #{relRefNo},
+            #{statusConfirm},
+            SYSDATE
+        )
+	</insert>	
+
+    <insert id="updateTransaction" parameterType="com.adidata.mb.entities.MbPurchase">
+		UPDATE MB_PURCHASE_CANCELLATION 
+            SET
+            DATE_CANCELLATION = SYSDATE,
+            RETRIEVAL_REF_NO = #{retrievalRefNo},
+            STATUS_CONFIRM = #{statusConfirm},
+            RESPONSE_CODE = #{responseCode},
+            METADATA = #{metadata}
+        WHERE REF_NO = #{refNo} AND USER_ID = #{user.userId}
+	</insert>
+
+	<select id="getEscrowTransactionByRefRefNo" parameterType="map" resultMap="result">
+    SELECT 
+        REF_NO,
+        USER_ID,
+        TRANSACTION_ID,
+        REF_REF_NO,
+        DATE_CANCELLATION,
+        STATUS_CONFIRM,
+        RESPONSE_CODE,
+        METADATA
+    FROM
+        MB_MULTISOF_ESCROW_PURCHASE_CANCELLATION
+    WHERE REF_REF_NO = #{refRefNo} AND USER_ID = #{user.userId}
+	</select>	
+    
+	<select id="getTransactionByRefRefNo" parameterType="map" resultMap="result">
+    SELECT 
+        REF_NO,
+        USER_ID,
+        TRANSACTION_ID,
+        REF_REF_NO,
+        DATE_CANCELLATION,
+        STATUS_CONFIRM,
+        RESPONSE_CODE,
+        METADATA
+    FROM
+        MB_PURCHASE_CANCELLATION
+    WHERE REF_REF_NO = #{refRefNo} AND USER_ID = #{user.userId}
+	</select>	
+
+	<select id="getEscrowTransaction" parameterType="map" resultMap="result">
+    SELECT 
+        REF_NO,
+        USER_ID,
+        TRANSACTION_ID,
+        REF_REF_NO,
+        DATE_CANCELLATION,
+        STATUS_CONFIRM,
+        RESPONSE_CODE,
+        METADATA
+    FROM
+        MB_MULTISOF_ESCROW_PURCHASE_CANCELLATION
+    WHERE REF_REF_NO = #{refNo} AND USER_ID = #{user.userId}
+	</select>	
+    
+	<select id="getTransaction" parameterType="map" resultMap="result">
+    SELECT 
+        REF_NO,
+        USER_ID,
+        TRANSACTION_ID,
+        REF_REF_NO,
+        DATE_CANCELLATION,
+        STATUS_CONFIRM,
+        RESPONSE_CODE,
+        METADATA
+    FROM
+        MB_PURCHASE_CANCELLATION
+    WHERE REF_REF_NO = #{refNo} AND USER_ID = #{user.userId}
+	</select>	
+	
+	
+	<select id="countEscrowTransactionByRefRefNo" parameterType="map" resultType="int">
+    SELECT COUNT(1)
+    FROM
+        MB_MULTISOF_ESCROW_PURCHASE_CANCELLATION
+    WHERE REF_REF_NO = #{refRefNo} AND USER_ID = #{userId} AND STATUS_CONFIRM = 3
+	</select>	
+    
+	<select id="countTransactionByRefRefNo" parameterType="map" resultType="int">
+    SELECT COUNT(1)
+    FROM
+        MB_PURCHASE_CANCELLATION
+    WHERE REF_REF_NO = #{refRefNo} AND USER_ID = #{userId} AND STATUS_CONFIRM = 3
+	</select>	
+</mapper>

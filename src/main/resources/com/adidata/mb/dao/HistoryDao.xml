@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.HistoryDao">
+
+	<resultMap id="historyResult" type="com.adidata.mb.entities.MBHistory">
+        <id property="historyId" column="history_id"/>
+        <result property="userId" column="user_id" />
+        <result property="transactionType" column="transaction_type" />
+        <result property="refNo" column="ref_no" />
+        <result property="transactionDate" column="transaction_date" />
+        <result property="amount" column="amount" />
+        <result property="jsonData" column="jsonData" />
+        
+        
+		<result property="hpNo" column="HP_NO"/>
+		<result property="messageEn" column="MESSAGE_EN"/>
+		<result property="messageIn" column="MESSAGE_IN"/>
+		<result property="created" column="CREATED"/>
+		<result property="titleEn" column="TITLE_EN"/>
+		<result property="titleIn" column="TITLE_IN"/>
+		<result property="parent" column="PARENT"/>
+		<result property="keyword" column="KEYWORD"/>
+    </resultMap>
+
+    <select id="generateHistoryId" resultType="Long">
+		SELECT MB_HISTORY_SEQ.NEXTVAL FROM DUAL
+    </select>
+    
+    <select id="getHistoryList" resultMap="historyResult" parameterType="string">
+		SELECT (history_id, transaction_type, ref_no, transaction_date, amount) FROM mb_history where user_id = #{userId}
+    </select>
+    
+    <insert id="saveHistory" parameterType="com.adidata.mb.entities.MBHistory">
+    	INSERT INTO mb_history (history_id, user_id, transaction_type, ref_no, transaction_date, amount, jsonData, created, modified)
+    					Values (#{historyId}, #{userId}, #{transactionType}, #{refNo}, #{transactionDate}, #{amount}, #{jsonData}, sysdate, sysdate)
+    </insert>
+    
+    
+    <select id="getHistoryByRefNo" resultMap="historyResult">
+		SELECT HISTORY_ID, HP_NO, REF_NO, TRANSACTION_TYPE, MESSAGE_EN, MESSAGE_IN, CREATED, TITLE_EN, TITLE_IN, PARENT, KEYWORD FROM MB_HISTORY2
+		WHERE REF_NO = #{refNo}
+	</select>
+	
+	<update id="updateStatusHistory">
+		UPDATE MB_HISTORY2
+		SET MESSAGE_EN = #{messageEn}, MESSAGE_IN = #{messageIn}
+		WHERE HP_NO = #{hpNo} AND HISTORY_ID = #{historyId}
+	</update>
+</mapper>

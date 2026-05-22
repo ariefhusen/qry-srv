@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.CurrencyDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.Currency">
+        <id property="currencyCode" column="currency_code" />
+        <result property="isoCurrencyId" column="iso_currency_id" />
+        <result property="name" column="name" />          
+    </resultMap>
+	
+	<select id="getByIsoCurrencyId" parameterType="string" resultMap="result">
+		SELECT currency_code, iso_currency_id, name FROM ge_currency 
+		WHERE iso_currency_id = #{isoCurrencyId}
+	</select>
+	
+	<select id="getByCurrencyCode" parameterType="string" resultMap="result">
+		SELECT currency_code, iso_currency_id, name FROM ge_currency 
+		WHERE currency_code = #{currencyCode}
+	</select>
+	
+	<select id="getCurrency" parameterType="string" resultMap="result">
+		SELECT currency_code, iso_currency_id, name FROM ge_currency
+	</select>
+	
+</mapper>

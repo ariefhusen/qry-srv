@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.AtmLocationDao">
+
+	<resultMap id="atmLocationResult" type="com.adidata.mb.entities.AtmLocation">
+        <id property="id" column="id" />
+        <result property="created" column="created" />
+        <result property="modified" column="modified" />
+        <result property="utype" column="utype" />
+        <result property="wsid" column="wsid" />
+        <result property="name" column="name" />
+        <result property="address" column="address" />
+        <result property="city" column="city" />
+        <result property="postcode" column="postcode" />
+        <result property="state" column="state" />
+        <result property="country" column="country" />
+        <result property="phone" column="phone" />
+        <result property="fax" column="fax" />
+        <result property="email" column="email" />
+        <result property="bizHour" column="biz_hour" />
+        <result property="latitude" column="latitude" />
+        <result property="longitude" column="longitude" />
+        <result property="createdBy" column="created_by" />
+        <result property="modifiedBy" column="modified_by" />
+    </resultMap>
+    
+	<select id="getCityList" resultType="String">
+		select distinct city from ge_atm_location order by city
+	</select>
+	
+	<select id="getAtmLocationDetail" parameterType="long" resultMap="atmLocationResult">
+		select * from ge_atm_location where id = #{id}
+	</select>
+	
+	<select id="searchAtmLocation" parameterType="map" resultMap="atmLocationResult">
+		select * from ge_atm_location
+		<if test="city != '' ">
+			where city =#{city}
+		</if>
+		
+		<if test="city != '' and address != '' ">
+			and upper(address) like concat(concat('%', upper(#{address})), '%' ) 							   
+		</if>
+		
+		<if test="city == '' and address != '' ">
+			where upper(address) like concat(concat('%', upper(#{address})), '%' )
+		</if>
+	</select>
+	
+</mapper>

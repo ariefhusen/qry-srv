@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.esamsat.EsamsatPaymentCodeDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.MbEsamsatPaymentCode">
+		<id property="id" column="id" />
+		<result property="userId" column="user_id" />
+		<result property="inquiryId" column="inquiry_id" />
+		<result property="noRangka" column="no_rangka" />
+		<result property="noKtp" column="no_ktp" />
+		<result property="namaWp" column="nama_wp" />
+		<result property="phoneWp" column="phone_wp" />
+		<result property="emailWp" column="email_wp" />
+		<result property="tglCetakKodeBayar" column="tgl_cetak_kode_bayar" />
+		<result property="kodeBayar" column="kode_bayar" />
+		<result property="noPolisi" column="no_polisi" />
+		<result property="jumlahBayar" column="jumlah_bayar" />
+		<result property="expiresAt" column="expires_at" />
+		<result property="status" column="status" />
+		<result property="statusReason" column="status_reason" />
+		<result property="createdAt" column="created_at" />
+		<result property="updatedAt" column="updated_at" />
+		<result property="cancelledAt" column="cancelled_at" />
+		<result property="paidAt" column="paid_at" />
+		<result property="idempotencyKey" column="idempotency_key" />
+		<result property="paymentRef" column="payment_ref" />
+	</resultMap>
+
+	<insert id="insertPaymentCode" parameterType="com.adidata.mb.entities.MbEsamsatPaymentCode">
+		INSERT INTO mb_esamsat_payment_code
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">id,</if>
+			<if test="userId != null">user_id,</if>
+			<if test="inquiryId != null">inquiry_id,</if>
+			<if test="noRangka != null">no_rangka,</if>
+			<if test="noKtp != null">no_ktp,</if>
+			<if test="namaWp != null">nama_wp,</if>
+			<if test="phoneWp != null">phone_wp,</if>
+			<if test="emailWp != null">email_wp,</if>
+			<if test="tglCetakKodeBayar != null">tgl_cetak_kode_bayar,</if>
+			<if test="kodeBayar != null">kode_bayar,</if>
+			<if test="noPolisi != null">no_polisi,</if>
+			<if test="jumlahBayar != null">jumlah_bayar,</if>
+			<if test="expiresAt != null">expires_at,</if>
+			<if test="status != null">status,</if>
+			<if test="statusReason != null">status_reason,</if>
+			<if test="createdAt != null">created_at,</if>
+			<if test="updatedAt != null">updated_at,</if>
+			<if test="cancelledAt != null">cancelled_at,</if>
+			<if test="paidAt != null">paid_at,</if>
+			<if test="idempotencyKey != null">idempotency_key,</if>
+			<if test="paymentRef != null">payment_ref,</if>
+		</trim>
+		<trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+			<if test="id != null">#{id},</if>
+			<if test="userId != null">#{userId},</if>
+			<if test="inquiryId != null">#{inquiryId},</if>
+			<if test="noRangka != null">#{noRangka},</if>
+			<if test="noKtp != null">#{noKtp},</if>
+			<if test="namaWp != null">#{namaWp},</if>
+			<if test="phoneWp != null">#{phoneWp},</if>
+			<if test="emailWp != null">#{emailWp},</if>
+			<if test="tglCetakKodeBayar != null">#{tglCetakKodeBayar},</if>
+			<if test="kodeBayar != null">#{kodeBayar},</if>
+			<if test="noPolisi != null">#{noPolisi},</if>
+			<if test="jumlahBayar != null">#{jumlahBayar},</if>
+			<if test="expiresAt != null">#{expiresAt},</if>
+			<if test="status != null">#{status},</if>
+			<if test="statusReason != null">#{statusReason},</if>
+			<if test="createdAt != null">#{createdAt},</if>
+			<if test="updatedAt != null">#{updatedAt},</if>
+			<if test="cancelledAt != null">#{cancelledAt},</if>
+			<if test="paidAt != null">#{paidAt},</if>
+			<if test="idempotencyKey != null">#{idempotencyKey},</if>
+			<if test="paymentRef != null">#{paymentRef},</if>
+		</trim>
+	</insert>
+
+	<update id="updatePaymentCode" parameterType="com.adidata.mb.entities.MbEsamsatPaymentCode">
+		UPDATE mb_esamsat_payment_code
+		<set>
+			<if test="userId != null">user_id = #{userId},</if>
+			<if test="inquiryId != null">inquiry_id = #{inquiryId},</if>
+			<if test="noRangka != null">no_rangka = #{noRangka},</if>
+			<if test="noKtp != null">no_ktp = #{noKtp},</if>
+			<if test="namaWp != null">nama_wp = #{namaWp},</if>
+			<if test="phoneWp != null">phone_wp = #{phoneWp},</if>
+			<if test="emailWp != null">email_wp = #{emailWp},</if>
+			<if test="tglCetakKodeBayar != null">tgl_cetak_kode_bayar = #{tglCetakKodeBayar},</if>
+			<if test="kodeBayar != null">kode_bayar = #{kodeBayar},</if>
+			<if test="noPolisi != null">no_polisi = #{noPolisi},</if>
+			<if test="jumlahBayar != null">jumlah_bayar = #{jumlahBayar},</if>
+			<if test="expiresAt != null">expires_at = #{expiresAt},</if>
+			<if test="status != null">status = #{status},</if>
+			<if test="statusReason != null">status_reason = #{statusReason},</if>
+			<if test="createdAt != null">created_at = #{createdAt},</if>
+			<if test="updatedAt != null">updated_at = #{updatedAt},</if>
+			<if test="cancelledAt != null">cancelled_at = #{cancelledAt},</if>
+			<if test="paidAt != null">paid_at = #{paidAt},</if>
+			<if test="idempotencyKey != null">idempotency_key = #{idempotencyKey},</if>
+			<if test="paymentRef != null">payment_ref = #{paymentRef},</if>
+		</set>
+		WHERE id = #{id}
+		<if test="userId != null">
+			AND user_id = #{userId}
+		</if>
+	</update>
+
+	<select id="getPaymentCodeById" parameterType="string" resultMap="result">
+		SELECT * FROM mb_esamsat_payment_code WHERE id = #{id}
+	</select>
+
+	<select id="getPaymentCodeByKodeBayar" parameterType="string" resultMap="result">
+		SELECT * FROM mb_esamsat_payment_code WHERE kode_bayar = #{kodeBayar}
+	</select>
+
+	<select id="getPaymentCodeByInquiryId" parameterType="string" resultMap="result">
+		SELECT * FROM mb_esamsat_payment_code WHERE inquiry_id = #{inquiryId}
+	</select>
+
+	<select id="getPaymentCodesByUserId" parameterType="string" resultMap="result">
+		SELECT * FROM mb_esamsat_payment_code WHERE user_id = #{userId}
+	</select>
+
+</mapper>

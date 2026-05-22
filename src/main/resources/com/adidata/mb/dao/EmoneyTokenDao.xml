@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.EmoneyTokenDao">
+
+	<resultMap id="emoneyTokenResult" type="com.adidata.mb.entities.MbEmoneyTokens">
+		<id property="username" column="USERNAME" />
+		<result property="token" column="TOKEN" />
+		<result property="lastModified" column="LAST_MODIFIED" />
+    </resultMap>
+
+	<resultMap id="emoneyAccountResult" type="com.adidata.mb.entities.MbEmoneyAccounts">
+		<id property="id" column="ID" />
+		<result property="userName" column="USER_NAME" />
+		<result property="name" column="NAME" />
+		<result property="password" column="PASSWORD" />
+		<result property="firstName" column="FIRST_NAME" />
+		<result property="lastName" column="LAST_NAME" />
+		<result property="msisdn" column="MSISDN" />
+		<result property="pin" column="PIN" />
+		<result property="accountNumber" column="ACCOUNT_NUMBER" />
+		<result property="statusEmoney" column="STATUS_EMONEY" />
+		<result property="responseCode" column="RESPONSE_CODE" />
+		<result property="status" column="STATUS" />
+		<result property="timeRequest" column="TIME_REQUEST" />
+		<result property="timeActivation" column="TIME_ACTIVATION" />
+		<result property="timeUpgrade" column="TIME_UPGRADE" />
+		<result property="reference" column="REFERENCE" />
+		<result property="userId" column="USER_ID" />
+		<result property="refNo" column="REF_NO" />
+    </resultMap>
+
+	<insert id="saveEmoneyToken" parameterType="com.adidata.mb.entities.MbEmoneyTokens">
+		INSERT INTO MB_EMONEY_TOKENS (
+			USERNAME
+			,TOKEN
+			,LAST_MODIFIED
+			,EXPIRED
+		) VALUES (
+			#{username}
+			,#{token}
+			,#{lastModified}
+			,(SYSDATE + INTERVAL '50' MINUTE) <!-- Expired 1 hours -->
+		)	
+	</insert>
+
+	<select id="getToken" parameterType="String" resultMap="emoneyTokenResult">
+		SELECT USERNAME, TOKEN, LAST_MODIFIED
+		FROM MB_EMONEY_TOKENS 
+		WHERE USERNAME = #{username}
+		AND EXPIRED &gt; SYSDATE
+	</select>
+
+	<delete id="removeToken" parameterType="String">
+		DELETE FROM MB_EMONEY_TOKENS
+		WHERE username=#{username}
+	</delete>
+	
+	<select id="getEmoneyAccount" resultMap="emoneyAccountResult">
+		SELECT
+			USER_NAME
+			,MSISDN
+			,PASSWORD
+			,PIN
+			,ACCOUNT_NUMBER
+			,STATUS_EMONEY
+			,STATUS
+		FROM MB_EMONEY_ACCOUNTS
+		WHERE USER_ID=#{userId}
+		AND MSISDN=#{msisdn}
+	</select>
+
+</mapper>

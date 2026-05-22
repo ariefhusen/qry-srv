@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.History2Dao">
+
+    <insert id="saveHistory" parameterType="com.adidata.mb.entities.MbHistory2">
+	    INSERT INTO MB_HISTORY2(HISTORY_ID, HP_NO, REF_NO, 
+	    	TRANSACTION_TYPE, MESSAGE_EN, MESSAGE_IN, 
+	    	CREATED, TITLE_EN, TITLE_IN, PARENT, KEYWORD)
+		VALUES (#{historyId}, #{hpNo}, #{refNo}, 
+			#{transactionType}, #{messageEn}, #{messageIn}, 
+			#{created}, #{titleEn}, #{titleIn}, #{parent,jdbcType=VARCHAR}, #{keyword,jdbcType=VARCHAR})
+    </insert>
+    
+</mapper>

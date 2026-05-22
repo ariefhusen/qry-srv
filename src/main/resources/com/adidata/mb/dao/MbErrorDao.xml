@@ -1,0 +1,148 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.MbErrorDao">
+	<resultMap id="errorResult" type="org.patimura.util.datatype.Error">
+        <id property="errorCode" column="ERROR_CODE" />
+        <result property="problemOwner" column="PROBLEM_OWNER" />     
+        <result property="severityLevel" column="SEVERITY_LEVEL" />     
+        <result property="possibilityOfOccurence" column="POSSIBILITY_OF_OCCURENCE" />
+        <result property="whatToDoE" column="WHAT_TO_DO_E" />
+        <result property="whatToDoI" column="WHAT_TO_DO_I" />
+        <result property="errorDescription" column="ERROR_DESCRIPTION" />
+        <result property="appFlag" column="APP_FLAG" />
+        
+        <collection property="details" ofType="org.patimura.util.datatype.ErrorDetail">
+        	<id property="errorCode" column="ERROR_CODE" />     
+	        <id property="order" column="ORDERS" />
+	        <result property="wordingE" column="WORDING_E" />
+	        <result property="wordingI" column="WORDING_I" />
+        </collection>
+    </resultMap>
+    
+    
+    <resultMap id="errorCustomResult" type="com.adidata.mb.entities.ErrorCust">
+        <id property="errorCode" column="ERROR_CODE" />
+        <result property="problemOwner" column="PROBLEM_OWNER" />     
+        <result property="severityLevel" column="SEVERITY_LEVEL" />     
+        <result property="possibilityOfOccurence" column="POSSIBILITY_OF_OCCURENCE" />
+        <result property="whatToDoE" column="WHAT_TO_DO_E" />
+        <result property="whatToDoI" column="WHAT_TO_DO_I" />
+        <result property="errorDescription" column="ERROR_DESCRIPTION" />
+        <result property="appFlag" column="APP_FLAG" />
+        
+        <collection property="detailsCust" ofType="com.adidata.mb.entities.ErrorDetailCust">
+        	<id property="errorCode" column="ERROR_CODE" />     
+	        <id property="order" column="ORDERS" />
+	        <id property="errorType" column="ERROR_TYPE" />
+	        <result property="wordingE" column="WORDING_E" />
+	        <result property="wordingI" column="WORDING_I" />
+	      
+        </collection>
+    </resultMap>
+    
+    <resultMap id="erroDetailResult" type="com.adidata.mb.entities.ErrorDetailCust">
+        	<id property="errorCode" column="ERROR_CODE" />     
+	        <id property="order" column="ORDERS" />
+	        <id property="errorType" column="ERROR_TYPE" />
+	        <result property="wordingE" column="WORDING_E" />
+	        <result property="wordingI" column="WORDING_I" />
+    </resultMap>
+    
+    <resultMap id="errorTypeResult" type="com.adidata.mb.entities.ErrorType">
+        <id property="errorType" column="ERROR_TYPE" />
+        <result property="activityType" column="ACTIVITY_TYPE" />     
+        <result property="subCode" column="SUB_CODE" />     
+    </resultMap>
+    
+    <select id="getListAll" resultMap="errorResult">
+		select e.error_code,
+			e.problem_owner,
+			e.severity_level,
+			e.possibility_of_occurence,
+			e.what_to_do_e,
+			e.what_to_do_i,
+			e.error_description,
+			e.app_flag,
+			ed.orders,
+			ed.wording_e,
+			ed.wording_i
+		from 
+			ge_errors e 
+			join ge_error_details ed on ed.error_code = e.error_code
+		where 
+			e.app_flag = #{appFlag}	
+		order by ed.orders
+    </select>
+
+    <select id="getErrorMessage" resultMap="errorResult">
+		SELECT e.error_code,
+			e.error_description, 
+			e.problem_owner,
+			e.severity_level,
+			e.possibility_of_occurence,
+			e.what_to_do_e,
+			e.what_to_do_i,
+			ed.orders,
+			ed.wording_e,
+			ed.wording_i
+		FROM ge_errors e 
+			JOIN ge_error_details ed ON ed.error_code = e.error_code
+		WHERE
+			e.error_code = #{errorCode}
+			AND e.app_flag = #{appFlag}
+		ORDER BY ed.orders
+    </select>
+    
+    
+      <select id="getListErrorByErrorCode" resultMap="errorCustomResult">
+		select e.error_code,
+			e.problem_owner,
+			e.severity_level,
+			e.possibility_of_occurence,
+			e.what_to_do_e,
+			e.what_to_do_i,
+			e.error_description,
+			e.app_flag,
+			ed.orders,
+			ed.wording_e,
+			ed.wording_i,
+			ed.error_type
+		from 
+			ge_errors e 
+			join ge_error_details ed on ed.error_code = e.error_code
+		where 
+			e.app_flag = #{appFlag}
+			and e.error_code = #{errorCode}		
+		order by ed.orders
+    </select>
+    
+    <select id="getDetailErrorMessageBy" resultMap="erroDetailResult">
+		select e.error_code,
+			e.problem_owner,
+			e.severity_level,
+			e.possibility_of_occurence,
+			e.what_to_do_e,
+			e.what_to_do_i,
+			e.error_description,
+			e.app_flag,
+			ed.orders,
+			ed.wording_e,
+			ed.wording_i,
+			ed.error_type
+		from 
+			ge_errors e 
+			join ge_error_details ed on ed.error_code = e.error_code
+		where 
+			e.error_code = #{errorCode}
+			and ed.error_type= #{errorType}
+		order by ed.orders
+    </select>
+    
+    <select id="getListErrorType" resultMap="errorTypeResult">
+		SELECT 
+			et.activity_type,
+			et.sub_code,
+			et.error_type 
+		FROM ge_error_type et		 
+    </select>
+    
+</mapper>

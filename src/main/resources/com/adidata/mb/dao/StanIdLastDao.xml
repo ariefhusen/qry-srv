@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.StanIdLastDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.MbStan">
+		<id property="id" column="ID" />
+		<result property="last" column="LAST" />
+	</resultMap>
+
+	<insert id="insert" parameterType="com.adidata.mb.entities.MbStan">
+		INSERT INTO MB_STAN (
+			ID
+			,LAST
+		) VALUES (
+			#{id}
+			,#{last}
+		)
+	</insert>
+
+	<select id="getById" parameterType="Integer" resultMap="result">
+		SELECT
+			ID
+			,LAST
+		FROM MB_STAN
+		WHERE ID = #{id}
+	</select>
+
+	<update id="update" parameterType="com.adidata.mb.entities.MbStan">
+		UPDATE MB_STAN
+		SET LAST = #{last}
+		WHERE ID = #{id}
+	</update>
+
+	<delete id="deleteById" parameterType="Integer">
+		DELETE FROM MB_STAN
+		WHERE ID = #{id}
+	</delete>
+	
+	<update id="increment">
+		UPDATE MB_STAN
+		SET LAST=LAST+1
+		WHERE ID = #{id}
+	</update>
+</mapper>

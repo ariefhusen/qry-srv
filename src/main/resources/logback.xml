@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+	<!-- appender -->
+	<appender name="stdout" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>%d{yyyyMMdd HH:mm:ss.SSS}|[%t]|%c{1}|%X|%-5p|%m%n</pattern>
+		</encoder>
+	</appender>
+	<appender name="bjb-queryservice-system"
+		class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>/data/logs/bjb/engine/services/query/system.log</file>
+		<rollingPolicy
+			class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+			<fileNamePattern>
+				/data/logs/bjb/engine/services/query/system.%d{yyyy-MM-dd}.%i.log.gz
+			</fileNamePattern>
+			<maxFileSize>100MB</maxFileSize>
+			<maxHistory>30</maxHistory>
+		</rollingPolicy>
+		<encoder>
+			<pattern>%d{yyyyMMdd HH:mm:ss.SSS}|[%t]|%c{1}|%X|%-5p|%m%n</pattern>
+		</encoder>
+	</appender>
+	<appender name="bjb-queryservice-spring"
+		class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>/data/logs/bjb/engine/services/query/spring.log</file>
+		<rollingPolicy
+			class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+			<fileNamePattern>
+				/data/logs/bjb/engine/services/query/spring.%d{yyyy-MM-dd}.%i.log.gz
+			</fileNamePattern>
+			<maxFileSize>100MB</maxFileSize>
+			<maxHistory>30</maxHistory>
+		</rollingPolicy>
+		<encoder>
+			<pattern>%d{yyyyMMdd HH:mm:ss.SSS}|[%t]|%c{1}|%X|%-5p|%m%n</pattern>
+		</encoder>
+	</appender>
+	
+	<!-- logger -->
+	<logger name="com.adidata" level="INFO" additivity="false">
+		<appender-ref ref="bjb-queryservice-system" />
+	</logger>
+	<logger name="org.patimura" level="INFO" additivity="false">
+		<appender-ref ref="bjb-queryservice-system" />
+	</logger>
+	<logger name="org.springframework" level="WARN" additivity="false">
+		<appender-ref ref="bjb-queryservice-spring" />
+	</logger>
+	<!-- root -->
+	<root level="WARN">
+		<appender-ref ref="stdout" />
+	</root>
+</configuration>

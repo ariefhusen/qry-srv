@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.BankDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.Bank">
+        <id property="bankId" column="bank_id" />
+        <result property="biCode" column="bi_code" />
+        <result property="bicCode" column="bic_code" />
+        <result property="name" column="name" />
+        <result property="sknFlag" column="skn_flag" />
+        <result property="rtgsFlag" column="rtgs_flag" />    
+        <result property="realtimeFlag" column="realtime_flag" />
+        <result property="internalFlag" column="internal_flag" />
+        <result property="biFastFlag" column="bi_fast_flag" />
+        <result property="flipFlag" column="flip_flag" />
+        <result property="flipName" column="flip_name" />
+        <result property="flipCode" column="flip_code" />
+        <result property="groupName" column="group_name" />       
+    </resultMap>
+	
+	<select id="getClearingBank" resultMap="result">
+		SELECT bank_id, bi_code, bic_code, name, skn_flag, rtgs_flag, realtime_flag, internal_flag 
+		FROM ge_bank 
+		WHERE status = 1 
+		and internal_flag = 0
+		and (skn_flag = 1 or rtgs_flag = 1)
+		order by ordering
+	</select>
+	
+	<select id="getRealtimeBank" resultMap="result">
+		SELECT bank_id, bi_code, name, skn_flag, rtgs_flag, realtime_flag, internal_flag 
+		FROM ge_bank 
+		WHERE status = 1
+		and realtime_flag = 1 
+		and internal_flag = 0
+		order by ordering
+	</select>
+	
+	<select id="getAllBank" resultMap="result">
+		SELECT bank_id, bi_code, name, skn_flag, rtgs_flag, realtime_flag, internal_flag, bi_fast_flag, flip_flag, group_name, flip_name, flip_code
+		FROM ge_bank 
+		WHERE status = 1
+		order by ordering
+	</select>
+	
+	<select id="getInternalBank" resultMap="result">
+		SELECT bank_id, bi_code, name, skn_flag, rtgs_flag, realtime_flag, internal_flag 
+		FROM ge_bank 
+		WHERE status = 1 and internal_flag = 1 and bi_code = '110'
+	</select>
+	
+	<select id="getBank" parameterType="long" resultMap="result">
+		SELECT bank_id, bi_code, bic_code, name, skn_flag, rtgs_flag, realtime_flag, internal_flag, flip_name, flip_code
+		FROM ge_bank 
+		WHERE bank_id = #{bankId}		
+	</select>
+
+	<select id="getBifastBank" resultMap="result">
+		SELECT BANK_ID
+		    , BI_CODE
+		    , BIC_CODE
+		    , NAME
+		    , SKN_FLAG
+		    , RTGS_FLAG
+		    , REALTIME_FLAG
+		    , INTERNAL_FLAG 
+		    , BI_FAST_FLAG 
+		    , GROUP_NAME
+		FROM GE_BANK 
+		WHERE STATUS = 1
+		AND BI_FAST_FLAG = 1 
+		AND INTERNAL_FLAG = 0
+		ORDER BY ORDERING
+	</select>
+	
+	<select id="getBankByBicCode" resultMap="result">
+		SELECT BANK_ID
+		    , BI_CODE
+		    , BIC_CODE
+		    , FLIP_CODE
+		    , FLIP_NAME
+		    , NAME
+		    , SKN_FLAG
+		    , RTGS_FLAG
+		    , REALTIME_FLAG
+		    , INTERNAL_FLAG 
+		    , FLIP_FLAG
+		    , BI_FAST_FLAG 
+		    , GROUP_NAME
+		FROM GE_BANK 
+		WHERE STATUS = 1
+		and BIC_CODE = #{bicCode}
+	</select>
+	
+	<select id="getBankByFlipCode" resultMap="result">
+		SELECT BANK_ID
+		    , BI_CODE
+		    , BIC_CODE
+		    , FLIP_CODE
+		    , FLIP_NAME
+		    , NAME
+		    , SKN_FLAG
+		    , RTGS_FLAG
+		    , REALTIME_FLAG
+		    , INTERNAL_FLAG 
+		    , FLIP_FLAG
+		    , BI_FAST_FLAG 
+		    , GROUP_NAME
+		FROM GE_BANK 
+		WHERE STATUS = 1
+		and FLIP_CODE = #{flipCode}
+	</select>
+	
+	<select id="getFlipBank" resultMap="result">
+		SELECT bank_id, bi_code, bic_code, name, skn_flag, rtgs_flag, realtime_flag, internal_flag, flip_flag, flip_name, flip_code
+		FROM ge_bank 
+		WHERE status = 1
+		and flip_status = 1
+		order by ordering
+	</select>
+	
+	<select id="getBankByBiCode" resultMap="result">
+		SELECT bank_id, bi_code, bic_code, name, skn_flag, rtgs_flag, realtime_flag, internal_flag, flip_name, flip_code
+		FROM ge_bank 
+		WHERE status = 1
+		and bi_code = #{biCode}
+	</select>
+
+	<select id="getBifastBank2" resultMap="result">
+		SELECT BIC_CODE, BANK_NAME AS NAME
+		FROM GE_BIFAST_BANK 
+		WHERE STATUS = 1
+	</select>
+
+	
+	<select id="getBifastBankByBICCode" resultMap="result">
+		SELECT BIC_CODE, BANK_NAME AS NAME
+		FROM GE_BIFAST_BANK 
+		WHERE STATUS = 1
+		AND BIC_CODE = #{bicCode}
+	</select>
+	
+</mapper>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.escrowtransfer.EtTransferWithinBankDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.MbTransferWithinBank">
+		<id property="refNo" column="ref_no" />
+        <result property="user.userId" column="user_id" />
+        <result property="account.accountNo" column="from_account_no" />
+        <result property="toAccount.accountNo" column="to_account_no" />
+        <result property="toAccountNo" column="to_account_no" />
+        <result property="toNameOwner" column="to_name_owner" />
+        <result property="toCurrency.currencyCode" column="to_currency_code" />
+        <result property="amount" column="amount" />
+        <result property="description" column="description" />
+        <result property="accMode" column="acc_mode" />
+        <result property="dateTransfer" column="date_transfer" />
+        <result property="statusConfirm" column="status_confirm" />
+        <result property="responseCode" column="response_code" />      
+        <result property="adminFee" column="admin_fee" />
+        <result property="metadata" column="metadata" />
+        <result property="retrievalRefNo" column="retreival_ref_no" />
+    </resultMap>
+
+	<insert id="insertTransfer" parameterType="com.adidata.mb.entities.MbTransferWithinBank">
+		insert into mb_transfer_within_bank 
+		(
+			ref_no,
+			user_id,
+			from_account_no,
+			to_account_no,
+			to_name_owner,
+			to_currency_code,
+			amount,
+			description,
+			acc_mode,
+			date_transfer,			
+			status_confirm,
+			response_code,
+			admin_fee,
+			metadata
+			) 
+		values (
+			#{refNo},
+			#{user.userId},
+			#{account.accountNo},
+			#{toAccountNo},
+			#{toNameOwner, jdbcType=VARCHAR},
+			#{toCurrency.currencyCode, jdbcType=VARCHAR},
+			#{amount},
+			#{description, jdbcType=VARCHAR},
+			#{accMode},
+			SYSDATE,			
+			#{statusConfirm},
+			#{responseCode, jdbcType=VARCHAR},
+			#{adminFee},
+			#{metadata, jdbcType=VARCHAR}					
+			)	
+	</insert>
+	
+	<!-- Added by Ibnu on 20191104 -->
+	<insert id="insertTransferTemp" parameterType="com.adidata.mb.entities.MbTransferWithinBank">
+		insert into mb_transfer_within_bank_temp 
+		(
+			ref_no,
+			user_id,
+			from_account_no,
+			to_account_no,
+			to_name_owner,
+			to_currency_code,
+			amount,
+			description,
+			acc_mode,
+			date_transfer,			
+			status_confirm,
+			response_code,
+			admin_fee,
+			metadata
+			) 
+		values (
+			#{refNo},
+			#{user.userId},
+			#{account.accountNo},
+			#{toAccount.accountNo},
+			#{toNameOwner, jdbcType=VARCHAR},
+			#{toCurrency.currencyCode, jdbcType=VARCHAR},
+			#{amount},
+			#{description, jdbcType=VARCHAR},
+			#{accMode},
+			SYSDATE,			
+			#{statusConfirm},
+			#{responseCode, jdbcType=VARCHAR},
+			#{adminFee},
+			#{metadata, jdbcType=VARCHAR}					
+			)	
+	</insert>
+
+	<update id="updateTransfer" parameterType="com.adidata.mb.entities.MbTransferWithinBank">
+		UPDATE mb_transfer_within_bank SET
+			date_transfer = #{dateTransfer}, 
+			status_confirm = #{statusConfirm}, 
+			response_code = #{responseCode},
+			retrieval_ref_no = #{retrievalRefNo},
+			admin_fee =  #{adminFee}
+		WHERE ref_no = #{refNo} and user_id = #{user.userId}
+	</update>
+
+	<select id="getInquiryTransfer" parameterType="map" resultMap="result">
+		select ref_no, user_id, from_account_no, to_account_no, 
+		to_name_owner, to_currency_code, amount, description, 
+		acc_mode, date_transfer, status_confirm, response_code, 
+		admin_fee, metadata from mb_transfer_within_bank where user_id = #{userId} and ref_no = #{refNo}
+	</select>
+
+</mapper>

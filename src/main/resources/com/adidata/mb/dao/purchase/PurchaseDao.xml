@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.purchase.PurchaseDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.MbPurchase">
+		<id property="refNo" column="ref_no" />
+        <result property="user.userId" column="user_id" />
+        <result property="account.accountNo" column="from_account_no" />
+        <result property="account.name" column="from_name_owner" />
+        <result property="payee.payeeCode" column="payee_code" />
+        <result property="payeeProduct.payeeProductCode" column="payee_product_code" />
+        <result property="customerNo" column="customer_no" />
+        <result property="nominal" column="nominal" />
+        <result property="serialNo" column="serial_no" />
+        <result property="customerName" column="customer_name" />
+        <result property="tarifDaya" column="tarif_daya" />
+        <result property="totalPayment" column="total_payment" />
+        <result property="noMeter" column="meter_no" />
+        <result property="kwh" column="kwh" />
+        <result property="token" column="token" />
+        <result property="transactionId" column="transaction_id" />
+        <result property="billRefNo" column="bill_ref_no" />
+        <result property="purchaseType" column="purchase_type" />
+        <result property="datePurchase" column="date_purchase" />
+        <result property="statusConfirm" column="status_confirm" />
+        <result property="responseCode" column="response_code" />
+        <result property="adminFee" column="admin_fee" />
+        <result property="metadata" column="metadata" />
+        <result property="accessToken" column="ACCESS_TOKEN" />
+        <result property="retrievalRefNo" column="retrieval_ref_no" />
+        <result property="description" column="DESCRIPTION" />
+        <result property="countCkStatus" column="COUNT_CK_STATUS" />
+        <result property="lang" column="LANG" />
+    </resultMap>
+	
+	<resultMap id="taskResult" type="com.adidata.mb.entities.MbPurchase">
+		<id property="taskId" column="task_id" />
+		<result property="dateCreate" column="date_create" />
+		<result property="executionType" column="execution_type" />
+		<result property="transactionType" column="transaction_type" />
+		<result property="taskStatus" column="status" />
+		<result property="dateTrx" column="date_trx" />
+		<result property="recMode" column="rec_mode" />
+		<result property="recParam" column="rec_param" />
+		<result property="recDateInitiate" column="rec_date_initiate" />
+		<result property="recDateExpire" column="rec_date_expire" />
+ 		<result property="user.userId" column="user_id" />
+        <result property="user.hpNo" column="hp_no" />
+        <result property="user.name" column="name" />
+        <result property="user.email" column="email" />
+        <result property="user.lang" column="lang" />
+        <result property="account.accountNo" column="from_account_no" />
+		<result property="user.pan" column="from_account_no" />
+        <result property="account.accountType" column="from_account_type" />
+        <result property="account.product.productCode" column="product_code" />
+        <result property="account.product.name" column="product_name" />
+        <result property="account.currency.currencyCode" column="currency_code" />
+        <result property="payee.payeeCode" column="payee_code" />
+        <result property="customerNo" column="customer_no" />
+        <result property="customerName" column="customer_name" />
+        <result property="purchaseType" column="purchase_type" />
+        <result property="nominal" column="nominal" />
+        <result property="payeeProduct.payeeProductCode" column="payee_product_code" />
+         <result property="lang" column="LANG_TRX" />
+         <result property="description" column="DESCRIPTION" />
+    </resultMap>
+    
+    <insert id="insertPurchase" parameterType="com.adidata.mb.entities.MbPurchase">
+		insert into mb_purchase 
+		(
+			ref_no,
+			user_id,
+			from_account_no,
+			payee_code,
+			payee_product_code,
+			customer_no,
+			nominal,
+			serial_no,
+			customer_name,
+			tarif_daya,
+			total_payment,	
+			meter_no,	
+			kwh,
+			token,	
+			transaction_id,	
+			bill_ref_no,	
+			purchase_type,	
+			date_purchase,		
+			status_confirm,
+			response_code,
+			admin_fee,
+			metadata,
+			access_token,
+			description,
+			lang
+			) 
+		values (
+			#{refNo, jdbcType=VARCHAR},
+			#{user.userId, jdbcType=VARCHAR},
+			#{account.accountNo, jdbcType=VARCHAR},
+			#{payee.payeeCode, jdbcType=VARCHAR},
+			#{payeeProduct.payeeProductCode,jdbcType=VARCHAR},
+			#{customerNo, jdbcType=VARCHAR},
+			#{nominal, jdbcType=VARCHAR},
+			#{serialNo, jdbcType=VARCHAR},
+			#{customerName, jdbcType=VARCHAR},
+			#{tarifDaya, jdbcType=VARCHAR},
+			#{totalPayment, jdbcType=VARCHAR},
+			#{noMeter, jdbcType=VARCHAR},
+			#{kwh, jdbcType=VARCHAR},
+			#{token, jdbcType=VARCHAR},
+			#{transactionId, jdbcType=VARCHAR},
+			#{billRefNo, jdbcType=VARCHAR},
+			#{purchaseType, jdbcType=VARCHAR},
+			SYSDATE,			
+			#{statusConfirm, jdbcType=VARCHAR},
+			#{responseCode, jdbcType=VARCHAR},
+			#{adminFee, jdbcType=VARCHAR},
+			#{metadata, jdbcType=VARCHAR},
+			#{accessToken, jdbcType=VARCHAR},
+			#{description, jdbcType=VARCHAR},
+			#{lang, jdbcType=VARCHAR}
+			)	
+	</insert>
+	
+	<update id="updatePurchase" parameterType="com.adidata.mb.entities.MbPurchase">
+		UPDATE mb_purchase SET
+			<!-- admin_fee = #{adminFee, jdbcType=NUMERIC}, -->
+			date_purchase = SYSDATE,
+			bill_ref_no = #{billRefNo, jdbcType=VARCHAR},
+			serial_no = #{serialNo, jdbcType=VARCHAR},
+			transaction_id = #{transactionId, jdbcType=VARCHAR},
+			status_confirm = #{statusConfirm, jdbcType=VARCHAR},
+			response_code = #{responseCode, jdbcType=VARCHAR},
+			<!-- total_payment = #{totalPayment, jdbcType=NUMERIC}, -->
+			retrieval_ref_No = #{retrievalRefNo, jdbcType=NUMERIC},
+			metadata = #{metadata, jdbcType=VARCHAR}
+			
+		WHERE ref_no = #{refNo, jdbcType=VARCHAR} 
+			  and user_id = #{user.userId, jdbcType=VARCHAR}
+	</update>
+	
+	<update id="updateCheckStatus" parameterType="com.adidata.mb.entities.MbPurchase">
+		UPDATE mb_purchase SET
+			response_code_ck_status = #{responseCodeCkStatus, jdbcType=VARCHAR},
+			metadata_ck_status = #{metadataCkStatus, jdbcType=VARCHAR},
+			ref_no_ck_status =#{refNoCkStatus, jdbcType=VARCHAR},
+			count_ck_status=#{countCkStatus, jdbcType=VARCHAR}
+			
+		WHERE ref_no = #{refNo, jdbcType=VARCHAR} 
+			  and user_id = #{user.userId, jdbcType=VARCHAR}
+	</update>
+	<update id="updateTransactionStatus" parameterType="com.adidata.mb.entities.MbPurchase">
+		UPDATE mb_purchase SET
+			response_code = #{responseCode, jdbcType=VARCHAR},
+			metadata = #{metadata, jdbcType=VARCHAR}
+			
+		WHERE ref_no = #{refNo, jdbcType=VARCHAR} 
+			  and user_id = #{user.userId, jdbcType=VARCHAR}
+	</update>
+	<update id="updateCashBackPurchase" parameterType="map">
+		UPDATE mb_purchase SET
+			cashback = #{cashback}
+		WHERE ref_no = #{refNo} and user_id = #{userId}
+	</update>
+	
+	<select id="selectPurchaseData" parameterType="com.adidata.mb.entities.MbPurchase"  resultType="String">
+		SELECT metadata FROM mb_purchase WHERE ref_no = #{refNo}
+	</select>
+    
+    <select id="getSumAmountTodayPurchasePulsa" parameterType="String" resultType="string">
+		Select NVL(ROUND(SUM(nominal),0),'0') as nominal from mb_purchase 
+		where user_id =#{userId} and status_confirm =3 and response_code ='00' and TRUNC(date_purchase) = TRUNC(SYSDATE)
+		and purchase_type=#{purchasePulsaType}
+	</select>
+	
+	<select id="getSumAmountTodayPurchaseExcludePulsa" parameterType="String" resultType="string">
+		Select NVL(ROUND(SUM(nominal),0),'0') as nominal from mb_purchase 
+		where user_id =#{userId} and status_confirm =3 and response_code ='00' and TRUNC(date_purchase) = TRUNC(SYSDATE)
+		and purchase_type!=#{purchasePulsaType}
+	</select>
+	
+	<select id="getSuccessTransaction" parameterType="String" resultType="string">
+		Select user_id from mb_purchase 
+		where ref_no =#{refNo,jdbcType=VARCHAR} and status_confirm ='3'
+	</select>
+	
+	<select id="getSuccessTransactionMultiSof" parameterType="String" resultType="string">
+		Select user_id from mb_multisof_escrow_purchase
+		where ref_no =#{refNo,jdbcType=VARCHAR} and status_confirm ='3'
+	</select>
+	
+	<select id="getPurchase" parameterType="map" resultMap="result">
+		SELECT ref_no,
+			user_id,
+			from_account_no,
+			'' as from_name_owner,
+			payee_code,
+			payee_product_code,
+			customer_no,
+			nominal,
+			serial_no,
+			customer_name,
+			tarif_daya,
+			total_payment,	
+			meter_no,	
+			kwh,
+			token,	
+			transaction_id,	
+			bill_ref_no,	
+			purchase_type,	
+			date_purchase,		
+			status_confirm,
+			response_code,
+			admin_fee,
+			metadata,
+			access_token,
+			description,
+			retrieval_ref_no,
+			response_code_ck_status,
+			ref_no_ck_status,
+			count_ck_status,
+			lang
+			FROM mb_purchase WHERE ref_no = #{refNo} and user_id = #{userId}
+	</select>
+	
+	<select id="getTotalAmount" parameterType="String" resultType="bigdecimal">
+		Select total_payment from mb_purchase 
+		where ref_no =#{refNo}
+	</select>
+	
+	<insert id="insertPurchaseTemp" parameterType="com.adidata.mb.entities.MbPurchase">
+		insert into mb_purchase_temp 
+		(
+			ref_no,
+			user_id,
+			from_account_no,
+			payee_code,
+			payee_product_code,
+			customer_no,
+			nominal,
+			serial_no,
+			customer_name,
+			tarif_daya,
+			total_payment,	
+			meter_no,	
+			kwh,
+			token,	
+			transaction_id,	
+			bill_ref_no,	
+			purchase_type,	
+			date_purchase,		
+			status_confirm,
+			response_code,
+			admin_fee,
+			metadata,
+			access_token,
+			description,
+			lang
+			) 
+		values (
+			#{refNo, jdbcType=VARCHAR},
+			#{user.userId, jdbcType=VARCHAR},
+			#{account.accountNo, jdbcType=VARCHAR},
+			#{payee.payeeCode, jdbcType=VARCHAR},
+			#{payeeProduct.payeeProductCode,jdbcType=VARCHAR},
+			#{customerNo, jdbcType=VARCHAR},
+			#{nominal, jdbcType=VARCHAR},
+			#{serialNo, jdbcType=VARCHAR},
+			#{customerName, jdbcType=VARCHAR},
+			#{tarifDaya, jdbcType=VARCHAR},
+			#{totalPayment, jdbcType=VARCHAR},
+			#{noMeter, jdbcType=VARCHAR},
+			#{kwh, jdbcType=VARCHAR},
+			#{token, jdbcType=VARCHAR},
+			#{transactionId, jdbcType=VARCHAR},
+			#{billRefNo, jdbcType=VARCHAR},
+			#{purchaseType, jdbcType=VARCHAR},
+			SYSDATE,			
+			#{statusConfirm, jdbcType=VARCHAR},
+			#{responseCode, jdbcType=VARCHAR},
+			#{adminFee, jdbcType=VARCHAR},
+			#{metadata, jdbcType=VARCHAR},
+			#{accessToken, jdbcType=VARCHAR},
+			#{description, jdbcType=VARCHAR},
+			#{lang, jdbcType=VARCHAR}
+			)	
+	</insert>
+	
+	<select id="getPurchaseTemp" parameterType="map" resultMap="result">
+		SELECT ref_no,
+			user_id,
+			from_account_no,
+			'' as from_name_owner,
+			payee_code,
+			payee_product_code,
+			customer_no,
+			nominal,
+			serial_no,
+			customer_name,
+			tarif_daya,
+			total_payment,	
+			meter_no,	
+			kwh,
+			token,	
+			transaction_id,	
+			bill_ref_no,	
+			purchase_type,	
+			date_purchase,		
+			status_confirm,
+			response_code,
+			admin_fee,
+			metadata,
+			access_token,
+			description,
+			lang 
+			FROM mb_purchase_temp WHERE ref_no = #{refNo} and user_id = #{userId}
+	</select>
+	
+	<insert id="insertPayeeProduct" parameterType="com.adidata.mb.entities.PayeeProduct">
+		INSERT INTO GE_PAYEE_PRODUCTS(
+		PAYEE_CODE,
+		PAYEE_PRODUCT_CODE,
+		NOMINAL,
+		NAME_E,
+		NAME_I,
+		STATUS
+		) VALUES(
+		#{payeeCode,jdbcType=VARCHAR},
+	    #{payeeProductCode,jdbcType=VARCHAR},
+	    #{nominal,jdbcType=VARCHAR},
+	    #{nameE,jdbcType=VARCHAR},
+	    #{nameI,jdbcType=VARCHAR},
+  	    1)
+	  </insert>
+	  
+	  <delete id="deletePayeeProduct">
+	  		delete from GE_PAYEE_PRODUCTS where payee_code=#{payeeCode}
+	  </delete>
+
+	  <insert id="insertTask" parameterType="com.adidata.mb.entities.MbPurchase">
+		insert into
+		mb_task_purchase
+		(
+		task_id, user_id, from_account_no, payee_code, purchase_type, customer_no, nominal, admin_fee, total_payment,
+		 metadata, retrieval_ref_no, customer_name, payee_product_code, description ,lang
+		)
+		values (
+		#{taskId, jdbcType=VARCHAR},
+		#{user.userId, jdbcType=VARCHAR},
+		#{account.accountNo, jdbcType=VARCHAR},
+		#{payee.payeeCode, jdbcType=VARCHAR},
+		#{purchaseType, jdbcType=VARCHAR},
+		#{customerNo, jdbcType=VARCHAR},
+		#{nominal, jdbcType=VARCHAR},
+		#{adminFee, jdbcType=VARCHAR},
+		#{totalPayment, jdbcType=VARCHAR},
+		#{metadata, jdbcType=VARCHAR},
+		#{retrievalRefNo, jdbcType=NUMERIC},
+		#{customerName, jdbcType=VARCHAR},
+		#{payeeProduct.payeeProductCode, jdbcType=VARCHAR},
+		#{description, jdbcType=VARCHAR},
+		#{lang, jdbcType=VARCHAR}
+		)
+	</insert>
+
+	<select id="getInquiryPurchaseTemp" parameterType="string" resultMap="result">
+		SELECT ref_no,
+			user_id,
+			from_account_no,
+			'' as from_name_owner,
+			payee_code,
+			payee_product_code,
+			customer_no,
+			nominal,
+			serial_no,
+			customer_name,
+			tarif_daya,
+			total_payment,	
+			meter_no,	
+			kwh,
+			token,	
+			transaction_id,	
+			bill_ref_no,	
+			purchase_type,	
+			date_purchase,		
+			status_confirm,
+			response_code,
+			admin_fee,
+			metadata,
+			access_token,
+			description,
+			lang
+			FROM mb_purchase_temp WHERE ref_no = #{refNo} and user_id = #{userId}
+	</select>
+	
+	<update id="updateMetadata" parameterType="com.adidata.mb.entities.MbPurchase">
+		UPDATE mb_purchase SET
+			metadata = #{metadata, jdbcType=VARCHAR}
+		WHERE ref_no = #{refNo} and user_id = #{user.userId}
+	</update>
+	
+	<select id="getSuccessCount" parameterType="String" resultType="Long">		
+		Select count(*)
+		from mb_purchase
+		where user_id = #{userId} and 
+		<if test="payeeCode !=null">
+			payee_code = #{payeeCode} and
+		</if>
+		
+		status_confirm ='3' and
+		RESPONSE_CODE='00' and
+		TRUNC(DATE_PURCHASE) = TRUNC(SYSDATE)
+	</select>
+	
+	<select id="getSumAmountTodayPurchase" parameterType="String" resultType="string">
+		Select NVL(ROUND(SUM(total_payment),0),'0') as total_payment from mb_purchase 
+		where user_id =#{userId} 
+		
+		AND (status_confirm = 3 AND response_code IN('00','0000'))
+	    AND (response_code_ck_status  IS NULL OR response_code_ck_status in('00','0000')  )
+		
+		and TRUNC(date_purchase) = TRUNC(SYSDATE)
+	</select>
+	
+	<select id="getPurchaseByTransactionId" parameterType="String" resultMap="result">
+		SELECT ref_no,
+			user_id,
+			payee_code,
+			payee_product_code,
+			customer_no,
+			transaction_id,	
+			purchase_type,	
+			metadata
+			FROM mb_purchase WHERE transaction_id = #{transactionId}
+	</select>
+
+	<!-- From BatchService.PurchaseDao -->
+	
+	<select id="getDetailTaskForExec" parameterType="long" resultMap="taskResult">
+		select t.task_id, t.user_id, ui.hp_no, ui.name, ui.email, ui.lang, t.date_create, t.execution_type,
+			t.transaction_type, t.status, t.date_trx, t.rec_mode,
+			t.rec_param, t.rec_date_initiate, t.rec_date_expire, 
+			tc.from_account_no, tc.customer_no, tc.purchase_type, tc.payee_code,
+			tc.customer_name, tc.nominal, tc.payee_product_code,tc.lang as LANG_TRX, tc.description
+		from mb_task t
+		join mb_task_purchase tc on t.task_id = tc.task_id
+		join mb_user_information ui on t.user_id = ui.user_id
+		where t.task_id = #{0}
+	</select>
+
+	<update id="updateTaskPaymentAmount" parameterType="com.adidata.mb.entities.MbPurchase">
+		UPDATE mb_task_purchase
+		SET
+			NOMINAL = #{nominal, jdbcType=NUMERIC},
+			ADMIN_FEE = #{adminFee, jdbcType=NUMERIC},
+			TOTAL_PAYMENT = #{totalPayment, jdbcType=NUMERIC}
+		WHERE TASK_ID=#{taskId} AND USER_ID = #{user.userId}
+	</update>
+	
+	
+	<select id="getSelectAggregatedPurchaseToday" resultType="map">
+	  SELECT
+	    <!-- Total payment dari mb_purchase  --> 
+	    NVL(ROUND((
+	      SELECT SUM(total_payment)
+	      FROM mb_purchase
+	      WHERE user_id = #{userId}
+	        AND status_confirm = 3
+	        AND response_code IN ('00', '0000')
+	        AND (response_code_ck_status IS NULL OR response_code_ck_status IN ('00', '0000'))
+	        AND <![CDATA[   date_purchase >= TRUNC(SYSDATE)  AND date_purchase < TRUNC(SYSDATE + 1) ]]>
+	         <if test="payeeCode != null">
+	          AND payee_code = #{payeeCode}
+	        </if>
+	    ), 0), 0) AS total_payment_purchase,
+	
+	    <!-- Total payment dari MB_MULTISOF_ESCROW_PURCHASE -->
+	    NVL(ROUND((
+	      SELECT SUM(total_payment)
+	      FROM MB_MULTISOF_ESCROW_PURCHASE
+	      WHERE user_id = #{userId}
+	        AND status_confirm = 3
+	        AND response_code IN ('00', '0000')
+	        AND (response_code_ck_status IS NULL OR response_code_ck_status IN ('00', '0000'))
+	        AND <![CDATA[   date_purchase >= TRUNC(SYSDATE)  AND date_purchase < TRUNC(SYSDATE + 1) ]]>
+	        
+	         <if test="payeeCode != null">
+	          AND payee_code = #{payeeCode}
+	        </if>
+	        
+	    ), 0), 0) AS total_payment_escrow,
+	
+	    <!-- Count dari mb_purchase -->
+	    (
+	      SELECT COUNT(*)
+	      FROM mb_purchase
+	      WHERE user_id = #{userId}
+	        AND status_confirm = '3'
+	        AND response_code = '00'
+	        AND <![CDATA[   date_purchase >= TRUNC(SYSDATE)  AND date_purchase < TRUNC(SYSDATE + 1) ]]>
+	        <if test="payeeCode != null">
+	          AND payee_code = #{payeeCode}
+	        </if>
+	    ) AS total_count_purchase,
+	
+	    <!-- Count dari MB_MULTISOF_ESCROW_PURCHASE -->
+	    (
+	      SELECT COUNT(*)
+	      FROM MB_MULTISOF_ESCROW_PURCHASE
+	      WHERE user_id = #{userId}
+	        AND status_confirm = '3'
+	        AND response_code = '00'
+	        AND  <![CDATA[   date_purchase >= TRUNC(SYSDATE)  AND date_purchase < TRUNC(SYSDATE + 1) ]]>
+	        <if test="payeeCode != null">
+	          AND payee_code = #{payeeCode}
+	        </if>
+	    ) AS total_count_escrow
+	  FROM dual
+	</select>
+	
+	
+	<select id="getCheckSuccessTransactionByRefNo" parameterType="string" resultType="string">
+	  SELECT ref_no FROM (
+	    SELECT ref_no FROM mb_purchase
+	    WHERE ref_no = #{refNo, jdbcType=VARCHAR}
+	      AND status_confirm = '3' AND USER_ID=#{userId, jdbcType=VARCHAR}
+	
+	    UNION ALL
+	
+	    SELECT ref_no FROM mb_multisof_escrow_purchase
+	    WHERE ref_no = #{refNo, jdbcType=VARCHAR}
+	      AND status_confirm = '3' AND USER_ID=#{userId, jdbcType=VARCHAR}
+	  )
+	  FETCH FIRST 1 ROWS ONLY
+	</select>
+</mapper>

@@ -1,0 +1,542 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.MbUserInformationDao">
+	
+	<resultMap id="result" type="com.adidata.mb.entities.MbUserInformation">
+        <id property="userId" column="user_id" />
+        <result property="hpNo" column="hp_no" />
+        <result property="cif" column="cif" />
+        <result property="pan" column="pan" />
+        <result property="status" column="status" />
+        <result property="dateRegistration" column="date_registration" /> 
+        <result property="dateLastLogin" column="date_last_login" />
+        <result property="dateChangePin" column="date_change_pin" />   
+        <result property="numFailedInputPin" column="num_failed_input_pin" />  
+        <result property="oarStatus" column="oar_status" />
+        <result property="pin" column="pin" /> 
+        <result property="email" column="email" />
+        <result property="address1" column="address1" />
+        <result property="address2" column="address2" />
+        <result property="address3" column="address3" />
+        <result property="address4" column="address4" />
+        <result property="address5" column="address5" /> 
+        <result property="uePassword" column="ue_password" />
+        <result property="name" column="name" />
+        <result property="resetPin" column="reset_pin" />
+        <result property="statusUe" column="status_ue" />
+        <result property="ecsVa" column="ECS_VA" />
+        <result property="nik" column="NIK" />
+        <result property="fcmToken" column="FCM_TOKEN" />
+        <result property="segmentId" column="SEGMENT_ID" />
+        <result property="isUePremium" column="IS_UE_PREMIUM" />
+        <result property="dateOfBirth" column="date_of_birth" />
+        <collection property="accounts" ofType="com.adidata.mb.entities.MbAccountInformation" resultMap="aiResult" />
+    </resultMap>
+    
+    <resultMap id="aiResult" type="com.adidata.mb.entities.MbAccountInformation">
+    	<id property="accountNo" column="account_no"/>
+    	<id property="userId" column="account_user_id"/>
+    	<result property="accountType" column="account_type"/>
+    	<result property="name" column="account_name"/>
+    	<result property="primaryIndicator" column="primary_indicator" />
+		<association property="product" column="product_code" 
+				javaType="com.adidata.mb.entities.Product">
+        	<id property="productCode" column="product_code" />
+        	<id property="name" column="product_name" />
+        	<result property="serviceCode" column="service_code"/>
+        </association>
+        <association property="currency" column="currency_code" 
+				javaType="com.adidata.mb.entities.Currency">
+        	<id property="currencyCode" column="currency_code" />
+        	<result property="isoCurrencyId" column="iso_currency_id"/>
+        </association>
+    </resultMap>
+    
+    <resultMap id="cobUiResult" type="com.adidata.mb.entities.CobUserInformation">
+        <id property="refNo" column="ref_no" />
+        <result property="userId" column="user_id" />
+        <result property="timeRequest" column="time_request" />
+        <result property="accountNo" column="account_no" />        
+        <result property="accountType" column="account_type" />  
+        <result property="cardNo" column="card_no" />
+        <result property="noHp" column="no_hp" />
+        <result property="cif" column="cif" />
+        <result property="name" column="name" />
+        <result property="email" column="email" />
+        <result property="channelId" column="channel_id" />
+        <result property="moduleCode" column="module_code" />
+        <result property="status" column="status" />
+        <result property="statusResult" column="status_result" />
+        <result property="resultCode" column="result_code" />
+	    <result property="ktpPhoto" column="ktp_photo" jdbcType="BLOB"/>
+		<result property="npwpPhoto" column="npwp_photo" jdbcType="BLOB"/>
+		<result property="selfiePhoto" column="selfie_photo" jdbcType="BLOB"/>
+		<result property="hpNo" column="no_hp" />
+		<result property="productType" column="product_type" />
+		<result property="nama" column="name" />
+		<result property="placeofbirth" column="place_ofbirth" />
+		<result property="dateofbirth" column="date_ofbirth" />
+		<result property="gender" column="gender" />
+		<result property="mothersMaidenName" column="mothers_maiden_name" />
+		<result property="religion" column="religion" />
+		<result property="nik" column="nik" />
+		<result property="maritalStatus" column="marital_status" />
+		<result property="maritalStatusId" column="marital_status_id" />
+		<result property="checkPoint" column="check_point" />
+		<result property="purposeOfOpening" column="purpose_of_opening" />
+		<result property="sof" column="sof" />
+		<result property="averageAnnualTransaction" column="average_annual_trx" />
+		<result property="profession" column="profession" />
+		<result property="workingPeriod" column="working_period" />
+		<result property="mainAddress" column="main_address" />
+		<result property="mainKecamatan" column="main_kecamatan" />
+		<result property="mainCity" column="main_city" />
+		<result property="mainProvince" column="main_province" />
+		<result property="mainPostalCode" column="main_postalCode" />
+		<result property="address" column="address" />
+		<result property="kecamatan" column="kecamatan" />
+		<result property="city" column="city" />
+		<result property="province" column="province" />
+		<result property="postalCode" column="postal_code" />
+		<result property="bankBranchCode" column="bank_branchCode" />
+		<result property="statusDigitalSign" column="status_digitalsign" />
+		<result property="mainProvinceId" column="main_province_id" />
+		<result property="mainCityId" column="main_city_id" />
+		<result property="mainKecamatanId" column="main_kecamatan_id" />
+		<result property="npwp" column="npwp" />
+		<result property="userToken" column="user_token" />
+		<result property="privyId" column="privy_id" />
+		<result property="docToken" column="doc_token" />
+			
+		<!-- new -->
+		<result property="professionId" column="profession_id" />
+		<result property="noKk" column="no_kk" />
+		<result property="mainProvinceId" column="main_province_id" />
+		<result property="mainCityId" column="main_city_id" />
+		<result property="mainKecamatanId" column="main_kecamatan_id" />
+		<result property="mainKelurahanId" column="main_kelurahan_id" />
+		<result property="mainKelurahan" column="main_kelurahan" />
+		<result property="rt" column="rt" />
+		<result property="rw" column="rw" />
+		<result property="purposeOfOpeningId" column="purpose_of_opening_id" />
+    	<result property="sofId" column="sof_id" />
+    	<result property="averageAnnualTransactionId" column="average_annual_trx_id" />
+    	<result property="workingPeriodId" column="working_period_id" />
+    	<result property="annualIncomeId" column="annual_income_id" />
+    	<result property="annualIncome" column="annual_income" />
+    	<result property="educationId" column="education_id" />
+    	<result property="education" column="education" />
+    	<result property="golDarahId" column="gol_darah_id" />
+    	<result property="golDarah" column="gol_darah" />
+    	<result property="kecamatanId" column="kecamatan_id" />
+    	<result property="cityId" column="city_id" />
+    	<result property="provinceId" column="province_id" />
+    	<result property="kelurahan" column="kelurahan" />
+    	<result property="kelurahanId" column="kelurahan_id" />
+    	<result property="isWorking" column="is_working" />
+    	<result property="officeAddress" column="office_address" />
+    	<result property="officeProvince" column="office_province" />
+    	<result property="officeProvinceId" column="office_province_id" />
+    	<result property="officeCity" column="office_city" />
+    	<result property="officeCityId" column="office_city_id" />
+    	<result property="officeKecamatan" column="office_kecamatan" />
+    	<result property="officeKecamatanId" column="office_kecamatan_id" />
+    	<result property="officeKelurahan" column="office_kelurahan" />
+    	<result property="officeKelurahanId" column="office_kelurahan_id" />
+    	<result property="officePostalCode" column="office_postalCode" />
+    	<result property="officeTelp" column="office_telp" />
+    	<result property="officeRt" column="office_rt" />
+    	<result property="officeRw" column="office_rw" />
+    	<result property="bertindakUtk" column="bertindak_utk" />
+    	<result property="bertindakUtkId" column="bertindak_utk_id" />
+    	<result property="hubBank" column="hub_bank" />
+    	<result property="hubBankId" column="hub_bank_id" />
+    	<result property="hubTertanggungId" column="hub_tertanggung_id" />
+    	<result property="hubTertanggung" column="hub_tertanggung" />
+    	<result property="metaData" column="metadata" />
+    	<result property="kodeIdentitas" column="kode_identitas" />
+    	<result property="passwordUe" column="password_ue" />
+		<result property="statusRegUe" column="status_reg_ue" />		
+    </resultMap>
+	
+	<select id="getValidatedUserInformation" parameterType="string" resultMap="result">
+		SELECT ui.user_id, ui.hp_no, ui.cif, ui.pan, ui.date_last_login, ui.oar_status, ui.name, ui.email,  
+			ai.user_id account_user_id, ai.account_no, ai.account_type, ai.name account_name, 
+			ai.product_code, c.currency_code, c.iso_currency_id, p.name product_name
+		FROM mb_user_information ui
+		LEFT JOIN mb_account_information ai ON ai.user_id = ui.user_id AND ai.status = 1
+		LEFT JOIN ge_product p ON p.product_code = ai.product_code and p.currency_code = ai.currency_code
+		LEFT JOIN ge_currency c ON c.currency_code = ai.currency_code
+		WHERE 
+		ui.hp_no = #{hpNo}
+		AND ui.status = 4
+	</select>
+	
+	<select id="getRegisteredUserInformation" parameterType="string" resultMap="result">
+		SELECT ui.user_id, ui.hp_no, ui.cif, ui.pan, ui.date_last_login, ui.oar_status, ui.email, ui.name,ui.segment_id,
+			ai.user_id account_user_id, ai.account_no, ai.account_type, ai.name account_name, 
+			ai.product_code, c.currency_code, c.iso_currency_id, p.name product_name, ui.reset_pin
+		FROM mb_user_information ui
+		LEFT JOIN mb_account_information ai ON ai.user_id = ui.user_id AND ai.status = 1
+		LEFT JOIN ge_product p ON p.product_code = ai.product_code and p.currency_code = ai.currency_code
+		LEFT JOIN ge_currency c ON c.currency_code = ai.currency_code
+		WHERE 
+		ui.hp_no = #{hpNo}
+		AND ui.status != 5
+	</select>
+	
+	<select id="getAllUserInformation" parameterType="string" resultMap="result">
+		SELECT ui.user_id, ui.hp_no, ui.cif, ui.date_last_login, ui.oar_status, ui.name, ui.pin, ui.segment_id, ui.date_change_pin,
+		    ai.user_id account_user_id, ai.account_no, ai.primary_indicator, ai.account_type, ai.name account_name,
+			ai.product_code, ai.is_ue_premium, c.currency_code, c.iso_currency_id, p.name product_name, p.service_code,  
+			ui.status, ui.date_inserted, ui.ue_password, ui.status_ue, ui.reset_pin, ui.email, ui.pan, ui.ecs_va,ui.fcm_token
+		FROM mb_user_information ui
+		LEFT JOIN mb_account_information ai ON ai.user_id = ui.user_id AND ai.status = 1
+		LEFT JOIN ge_product p ON p.product_code = ai.product_code and p.currency_code = ai.currency_code
+		LEFT JOIN ge_currency c ON c.currency_code = ai.currency_code
+		WHERE 
+		ui.hp_no = #{hpNo}
+	</select>
+	
+	<select id="getRegisteredUserInformations" parameterType="string" resultMap="result">
+		SELECT ui.user_id, ui.cif
+		FROM mb_user_information ui
+		WHERE ui.status != 5 
+		AND ui.cif !='#'
+	</select>
+
+	<select id="getRegisteredUserInformationsNotInMBBigDataNasabah" parameterType="string" resultMap="result">
+		SELECT ui.user_id, ui.cif
+		FROM mb_user_information ui
+		WHERE ui.status != 5 
+		AND ui.cif !='#'
+		AND ui.user_id NOT IN (SELECT user_id FROM mb_bigdata_nasabah)
+	</select>
+	
+	<select id="getRegisteredUserInformationsSelected" parameterType="string" resultMap="result">
+		SELECT ui.user_id, ui.cif
+		FROM mb_user_information ui
+		WHERE ui.status != 5 
+		AND ui.cif !='#'
+		AND ui.user_id = #{userId}
+	</select>
+	
+	<select id="getActiveUserBasedOnCIF" parameterType="string" resultMap="result">
+		SELECT ui.user_id, ui.hp_no, ui.cif, ui.pan, ui.date_last_login, ui.oar_status,
+			ai.user_id account_user_id, ai.account_no, ai.account_type, ai.name account_name, 
+			ai.product_code, c.currency_code, c.iso_currency_id, p.name product_name, 
+			ui.status, ui.date_registration,ui.ue_password
+		FROM mb_user_information ui
+		LEFT JOIN mb_account_information ai ON ai.user_id = ui.user_id AND ai.status = 1
+		LEFT JOIN ge_product p ON p.product_code = ai.product_code and p.currency_code = ai.currency_code
+		LEFT JOIN ge_currency c ON c.currency_code = ai.currency_code
+		WHERE 
+		ui.cif = #{cif} AND ui.hp_no NOT LIKE ('%#%');
+	</select>
+	
+	<select id="getTotalSignUser" parameterType="string" resultType="int">
+		SELECT count(1) FROM mb_user_information WHERE hp_no like #{signHpNo}
+	</select>
+	
+	<select id="generateUserId" resultType="string">		
+		SELECT MB_USER_SEQ.NEXTVAL FROM DUAL
+	</select>
+	
+	<select id="getByUserId" parameterType="map" resultMap="result">
+		SELECT 
+			user_id,
+			hp_no,
+			cif, pan, date_last_login, oar_status, email, date_last_login, ue_password, segment_id, pin, name, reset_pin, ecs_Va,num_failed_input_pin  
+		FROM mb_user_information
+		WHERE user_id = #{userId}
+	</select>
+	
+	<insert id="insertUserInformation" parameterType="com.adidata.mb.entities.MbUserInformation">
+		INSERT INTO mb_user_information (
+			user_id, 
+			hp_no,
+			pan, 
+			pin, 
+			cif,
+			address1,
+			address2,
+			address3,
+			address4,
+			address5,
+			date_registration, 
+			date_last_login, 
+			date_change_pin, 
+			num_failed_input_pin, 
+			status,
+			oar_status,
+			segment_id,
+			name,
+			ue_password,
+			email,
+			status_ue,
+			ECS_VA,
+			DATE_OF_BIRTH
+			 ) 
+		VALUES (
+			#{userId}, 
+			#{hpNo}, 
+			#{pan,jdbcType=VARCHAR},
+			#{pin,jdbcType=VARCHAR}, 
+			#{cif,jdbcType=VARCHAR},
+			#{address1,jdbcType=VARCHAR},
+			#{address2,jdbcType=VARCHAR},
+			#{address3,jdbcType=VARCHAR},
+			#{address4,jdbcType=VARCHAR},
+			#{address5,jdbcType=VARCHAR},
+			SYSDATE, 
+			null, 
+			SYSDATE, 
+			0, 
+			1, 
+			0,
+			#{segmentId,jdbcType=CHAR},
+			#{name,jdbcType=VARCHAR}, 
+			#{uePassword,jdbcType=VARCHAR},
+			#{email,jdbcType=VARCHAR},
+			#{statusUe,jdbcType=VARCHAR},
+			#{ecsVa,jdbcType=VARCHAR},
+			#{dateOfBirth,jdbcType=VARCHAR}
+			
+			 )
+	</insert>
+	
+	<update id="updateUserInformation" parameterType="com.adidata.mb.entities.MbUserInformation">
+		UPDATE mb_user_information 
+			SET 
+			<if test="ecsVa">ECS_VA=#{ecsVa,jdbcType=VARCHAR},</if> 
+			<if test="pan">pan=#{pan,jdbcType=VARCHAR}, </if>
+			<if test="pin">pin=#{pin,jdbcType=VARCHAR},</if> 
+			<if test="cif">cif=#{cif,jdbcType=VARCHAR}, </if> 
+			<if test="address1">address1=#{address1,jdbcType=VARCHAR}, </if> 
+			<if test="address2">address2=#{address2,jdbcType=VARCHAR}, </if> 
+			<if test="address3">address3=#{address3,jdbcType=VARCHAR}, </if> 
+			<if test="address4">address4=#{address4,jdbcType=VARCHAR}, </if> 
+			<if test="address5">address5=#{address5,jdbcType=VARCHAR}, </if> 
+			<if test="dateRegistration">DATE_REGISTRATION=#{dateRegistration,jdbcType=VARCHAR}, </if> 
+			<if test="dateLastLogin">DATE_LAST_LOGIN=#{dateLastLogin,jdbcType=VARCHAR},  </if> 
+			<if test="status">status=#{status,jdbcType=VARCHAR}, </if> 
+			<if test="oarStatus">oar_status=#{oarStatus,jdbcType=VARCHAR}, </if> 
+			<if test="segmentId">segment_id=#{segmentId,jdbcType=VARCHAR}, </if> 
+			<if test="uePassword">ue_password=#{uePassword,jdbcType=VARCHAR}, </if> 
+			<if test="name">name=#{name,jdbcType=VARCHAR}, </if> 
+			<if test="email">email=#{email,jdbcType=VARCHAR}</if>
+			 
+		WHERE HP_NO = #{hpNo}
+	</update>
+	
+	<update id="updateUserRegistrasi" parameterType="com.adidata.mb.entities.MbUserInformation">
+		UPDATE mb_user_information 
+			SET 
+			<if test="pan">pan=#{pan,jdbcType=VARCHAR}, </if>
+			<if test="cif">cif=#{cif,jdbcType=VARCHAR}, </if> 
+			<if test="name">name=#{name,jdbcType=VARCHAR} </if> 
+		WHERE HP_NO = #{hpNo} 
+	</update>
+	
+	<update id="activateUser" parameterType="com.adidata.mb.entities.MbUserInformation">
+		UPDATE mb_user_information SET 
+			status = #{status},
+			fcm_token = #{fcmToken,jdbcType=VARCHAR}, 
+			date_activation = #{dateActivation}
+		WHERE user_id = #{userId}
+	</update>
+	
+	<update id="updateStatus" parameterType="com.adidata.mb.entities.MbUserInformation">
+		UPDATE mb_user_information SET status = #{status} WHERE user_id = #{userId}
+	</update>
+	
+	<update id="disableUser" parameterType="map">
+		UPDATE mb_user_information SET hp_no = #{hpNo}, status=5 WHERE user_id = #{userId}
+	</update>
+	
+	<update id="updateDateLastLogin" parameterType="string">
+		UPDATE mb_user_information SET date_last_login = SYSDATE WHERE user_id = #{userId}
+	</update>
+	
+	<update id="updatePin" parameterType="com.adidata.mb.entities.MbUserInformation">
+		UPDATE mb_user_information SET 
+			pin = #{newPin} ,
+			date_change_pin = #{dateChangePin},
+			num_failed_input_pin = 0,
+			reset_pin = '0'
+		WHERE user_id = #{userId}
+	</update>
+	
+	<update id="updateSuccessfulOar" parameterType="string">
+		update mb_user_information set oar_status=1 where user_id = #{userId}
+	</update>
+	
+	<update id="updateNumFailedInputPin" parameterType="com.adidata.mb.entities.MbUserInformation">
+		UPDATE mb_user_information SET 
+			num_failed_input_pin = #{numFailedInputPin}
+		WHERE user_id = #{userId}
+	</update>
+	
+	<update id="updateHpNo" parameterType="map">
+		UPDATE mb_user_information SET 
+			hp_no = #{hpNo}
+		WHERE user_id = #{userId}
+	</update>
+	
+	<update id="updateSegment" parameterType="com.adidata.mb.entities.MbUserInformation">
+		UPDATE mb_user_information SET 
+			segment_id = #{segmentId}
+		WHERE hp_no = #{hpNo}
+	</update>
+	
+	<select id="getProfile" parameterType="string" resultMap="result">
+		SELECT user_id, hp_no, cif, pan, date_last_login, oar_status, email, date_last_login, ue_password, segment_id, pin, name, reset_pin, nik, address3,date_of_birth   
+		FROM mb_user_information
+		WHERE 
+		hp_no = #{hpNo}
+	</select>
+	
+	<select id="getInfoUserUe" parameterType="string" resultMap="result">
+		SELECT MSISDN, STATUS  
+		FROM MB_EMONEY_ACCOUNTS
+		WHERE 
+		MSISDN = #{hpNo}
+	</select>
+	
+	<select id="getInfoUserByCif" parameterType="string" resultMap="result">
+		SELECT user_id, hp_no, cif 
+		FROM mb_user_information
+		WHERE 
+		cif = #{cif}
+	</select>
+	
+	<update id="updateEmail" parameterType="com.adidata.mb.entities.MbUserInformation">
+		UPDATE mb_user_information SET 
+			email = #{email}
+		WHERE user_id = #{userId}
+	</update>
+	
+		<select id="cobUserInformationByHpNo" parameterType="map" resultMap="cobUiResult">
+		select 
+			REF_NO,
+			TIME_REQUEST,
+			ACCOUNT_NO,
+			ACCOUNT_TYPE,
+			CARD_NO,
+			NO_HP,
+			CIF,
+			NAME,
+			EMAIL,
+			CHANNEL_ID,
+			MODULE_CODE,
+			STATUS,
+			STATUS_RESULT,
+			RESULT_CODE,
+			PRODUCT_TYPE,
+			KTP_PHOTO,
+			NPWP_PHOTO,
+			SELFIE_PHOTO,
+			PLACE_OFBIRTH,
+			DATE_OFBIRTH,
+			GENDER,
+			MOTHERS_MAIDEN_NAME,
+			RELIGION,
+			MARITAL_STATUS,
+			CHECK_POINT,
+			PURPOSE_OF_OPENING,
+			SOF,
+			AVERAGE_ANNUAL_TRX,
+			PROFESSION,
+			WORKING_PERIOD,
+			MAIN_ADDRESS,
+			MAIN_KECAMATAN,
+			MAIN_CITY,
+			MAIN_PROVINCE,
+			MAIN_POSTALCODE,
+			ADDRESS,
+			KECAMATAN,
+			CITY,
+			PROVINCE,
+			POSTAL_CODE,
+			BANK_BRANCHCODE,
+			NIK,
+			status_digitalsign,
+			MAIN_PROVINCE_ID,
+			MAIN_CITY_ID,
+			MAIN_KECAMATAN_ID,
+			NPWP,						
+			GOL_DARAH_ID,
+			GOL_DARAH,
+			GENDER_ID,
+			RELIGION_ID,
+			MARITAL_STATUS_ID,
+			PURPOSE_OF_OPENING_ID,
+			SOF_ID,
+			AVERAGE_ANNUAL_TRX_ID,
+			PROFESSION_ID,
+			WORKING_PERIOD_ID,
+			MAIN_KELURAHAN,
+			MAIN_KELURAHAN_ID,
+			KELURAHAN,
+			KELURAHAN_ID,
+			KECAMATAN_ID,
+			CITY_ID,
+			PROVINCE_ID,
+			EDUCATION,
+			EDUCATION_ID,
+			ANNUAL_INCOME,
+			ANNUAL_INCOME_ID,
+			KEWARGANEGARAAN,
+			KODE_IDENTITAS,
+			STATUS_PENDUDUK,
+			STATUS_PENDUDUK_ID,
+			BERTINDAK_UTK,
+			BERTINDAK_UTK_ID,
+			HUB_BANK,
+			HUB_BANK_ID,
+			HUB_TERTANGGUNG,
+			HUB_TERTANGGUNG_ID,
+			NO_KK,
+			IS_WORKING,
+			OFFICE_ADDRESS,
+			OFFICE_PROVINCE,
+			OFFICE_PROVINCE_ID,
+			OFFICE_CITY,
+			OFFICE_CITY_ID,
+			OFFICE_KECAMATAN,
+			OFFICE_KECAMATAN_ID,
+			OFFICE_KELURAHAN,
+			OFFICE_KELURAHAN_ID,
+			OFFICE_POSTAL_CODE,
+			OFFICE_TELP,
+			OFFICE_RT,
+			OFFICE_RW,
+			RT,
+			RW,
+			METADATA,
+			status_reg_ue,
+			password_ue
+		from mb_user_cob
+		where no_hp = #{NO_HP}
+	</select>
+
+	<update id="updateResetPin" parameterType="com.adidata.mb.entities.MbUserInformation">
+		UPDATE MB_USER_INFORMATION
+			SET RESET_PIN = #{resetPin}
+		WHERE USER_ID = #{userId}
+	</update>
+
+	<select id="getCountUserByHpNoOrEmail" parameterType="com.adidata.mb.entities.MbUserInformation" resultType="Integer">
+		SELECT count(*)  
+		FROM mb_user_information
+		WHERE 
+		hp_no = #{hpNo} or UPPER(email) = UPPER(#{email})
+	</select>
+	
+	<select id="getStatusUser" parameterType="String" resultType="map">
+		SELECT status,pin,NUM_FAILED_INPUT_PIN,RESET_PIN, PDP_STATUS, RESET_PIN
+		FROM mb_user_information
+		WHERE 
+		hp_no = #{hpNo}
+	</select>
+</mapper>

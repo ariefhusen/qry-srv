@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.BifastCategoryPurposeDao">
+
+	<resultMap id="bifastCategoryPurposeResult" type="com.adidata.mb.entities.BifastCategoryPurpose">
+		<id property="id" column="ID" />
+		<result property="nameE" column="NAME_E" />
+		<result property="nameI" column="NAME_I" />
+    </resultMap>
+
+	<select id="getAll" resultMap="bifastCategoryPurposeResult">
+		SELECT ID, NAME_E, NAME_I
+		FROM GE_BIFAST_CATEGORY_PURPOSE
+	</select>
+
+	<select id="getById" parameterType="string" resultMap="bifastCategoryPurposeResult">
+		SELECT ID, NAME_E, NAME_I
+		FROM GE_BIFAST_CATEGORY_PURPOSE
+		WHERE ID=#{id}
+	</select>
+</mapper>

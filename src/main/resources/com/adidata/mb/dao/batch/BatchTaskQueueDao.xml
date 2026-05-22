@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.batch.BatchTaskQueueDao">
+	<resultMap id="taskQueueResult" type="com.adidata.mb.entities.MbTaskQueue">
+		<id property="task.taskId" column="task_id" />
+		<id property="dateTrx" column="date_trx" />
+		<result property="task.user.userId" column="user_id" />
+		<result property="priority" column="priority" />
+		<result property="status" column="status" />
+		<result property="counter" column="COUNTER" />
+		<result property="task.transactionType" column="TRANSACTION_TYPE" />
+		<result property="task.relRefNo" column="REL_REF_NO" />
+		<result property="task.executionType" column="EXECUTION_TYPE" />
+		<result property="task.recMode" column="REC_MODE" />
+		<result property="task.recParam" column="REC_PARAM" />
+		<result property="task.recDateExpire" column="REC_DATE_EXPIRE" />
+	</resultMap>
+
+<!-- 
+	A.DATE_TRX &lt;= SYSDATE >>> Only select task from mb_task_queue that has date_trx less than current time (to minute precision)
+	AND TRUNC(A.DATE_TRX) &gt; TRUNC(SYSDATE-1) >>> Only select task that has  date_trx greater than yesterday (to day in month precision)
+	AND A.COUNTER &lt; #{maxRetry} >>> only select task that has value of counter less than maxRetry configuration
+ -->
+	<update id="markAsProcessingByType">
+		UPDATE (
+			SELECT A.STATUS AS OLD_STATUS 
+			FROM MB_TASK_QUEUE A
+				JOIN MB_USER_INFORMATION B ON A.USER_ID = B.USER_ID
+				JOIN MB_TASK C ON A.TASK_ID = C.TASK_ID 
+			WHERE 
+				A.DATE_TRX &lt;= SYSDATE
+				<!-- AND TRUNC(A.DATE_TRX) &gt; TRUNC(SYSDATE-1) -->
+				AND ( A.STATUS = 0 OR A.STATUS = 13 )
+				AND A.COUNTER &lt;= #{maxRetry}
+				AND B.STATUS = 4
+				AND C.MAIN_FLAG = 1 <!-- not child multi-sof -->
+				AND C.REL_REF_NO NOT IN (
+					SELECT D.REF_NO FROM MB_MULTISOF_TRANSACTION D
+				) <!-- not parent of multi-sof -->
+				AND C.TRANSACTION_TYPE IN
+				<foreach item="item" collection="transactionTypeList" open="(" separator="," close=")">
+					#{item}
+				</foreach>
+		) T
+		SET T.OLD_STATUS = 1
+	</update>
+	
+	<select id="retrieveByType" resultMap="taskQueueResult">
+		SELECT A.TASK_ID
+			,A.DATE_TRX
+			,A.USER_ID
+			,A.PRIORITY
+			,A.STATUS
+			,C.TRANSACTION_TYPE
+			,C.REL_REF_NO
+			,C.EXECUTION_TYPE
+			,C.REC_MODE
+			,C.REC_PARAM
+			,C.REC_DATE_EXPIRE
+			,A.COUNTER
+		FROM MB_TASK_QUEUE A
+		JOIN MB_USER_INFORMATION B ON A.USER_ID = B.USER_ID
+		JOIN MB_TASK C ON A.TASK_ID = C.TASK_ID
+		WHERE 
+			A.STATUS = 1
+			AND B.STATUS = 4
+			AND C.MAIN_FLAG = 1 <!-- not child multi-sof -->
+			AND C.REL_REF_NO NOT IN (
+				SELECT D.REF_NO FROM MB_MULTISOF_TRANSACTION D
+			) <!-- not parent of multi-sof -->
+			AND C.TRANSACTION_TYPE IN
+			<foreach item="item" collection="transactionTypeList" open="(" separator="," close=")">
+				#{item}
+			</foreach>		
+		ORDER BY PRIORITY ASC, DATE_TRX ASC
+	</select>
+	
+	<update id="markAsDone" parameterType="com.adidata.mb.entities.MbTaskQueue">
+	   	UPDATE MB_TASK_QUEUE
+	   	<set>
+			<if test="status != null">STATUS = #{status,jdbcType=NUMERIC}</if>	   	
+			<if test="dateTrxRetry != null">,DATE_TRX = #{dateTrxRetry,jdbcType=TIMESTAMP}</if>	   	
+			<if test="counter != null">,COUNTER = #{counter,jdbcType=NUMERIC}</if>	   	
+	   	</set>
+	   	WHERE TASK_ID = #{task.taskId}
+		AND DATE_TRX = #{dateTrx, jdbcType=TIMESTAMP, javaType=java.util.Date}
+	</update>
+	
+	<delete id="removeToday" parameterType="long">
+    	DELETE FROM MB_TASK_QUEUE 
+    	WHERE
+    		TASK_ID = #{taskId}
+			AND DATE_TRX = #{dateTrx, jdbcType=TIMESTAMP, javaType=java.util.Date}
+	</delete>
+	
+	<select id="countActive" resultType="int">
+	    SELECT COUNT(TASK_ID)
+	    FROM MB_TASK_QUEUE
+	    WHERE TASK_ID = #{taskId}
+	        AND STATUS = 0
+	</select>
+	
+
+<!-- 
+	TQ.DATE_TRX &lt;= SYSDATE >>> Only update task from mb_task_queue that has date_trx less than current time (to minute precision)
+	AND TRUNC(TQ.DATE_TRX) &gt; TRUNC(SYSDATE-1) &gt; TRUNC(SYSDATE-1) >>> Only update task that has  date_trx greater than yesterday (to day in month precision)
+	AND TQ.COUNTER &lt; #{maxRetry} >>> only update task that has value of counter less than maxRetry configuration
+ -->
+	<update id="markMultiSofAsProcessingByType">
+		UPDATE MB_TASK_QUEUE TQ
+		SET TQ.STATUS = 1
+		WHERE 
+			TQ.DATE_TRX &lt;= SYSDATE
+			AND TQ.TASK_ID IN
+			( 
+				SELECT DISTINCT AA.TASK_ID 
+				FROM MB_TASK_QUEUE AA
+					JOIN MB_USER_INFORMATION BB ON AA.USER_ID = BB.USER_ID
+					JOIN MB_TASK CC ON AA.TASK_ID = CC.TASK_ID 
+					JOIN MB_MULTISOF_TRANSACTION DD ON CC.REL_REF_NO = DD.REF_NO
+				WHERE 
+					AA.DATE_TRX &lt;= SYSDATE
+					AND ( AA.STATUS = 0 OR AA.STATUS = 13 )
+					AND BB.STATUS = 4
+					AND CC.MAIN_FLAG = 1
+					AND CC.TRANSACTION_TYPE = #{transactionType}
+			)
+			AND TQ.COUNTER &lt;= #{maxRetry}
+	</update>
+	
+	<select id="retrieveMultiSofByType" resultMap="taskQueueResult">
+		SELECT DISTINCT A.TASK_ID
+			,A.DATE_TRX
+			,A.USER_ID
+			,A.PRIORITY
+			,A.STATUS
+			,C.TRANSACTION_TYPE
+			,C.REL_REF_NO
+			,C.EXECUTION_TYPE
+			,C.REC_MODE
+			,C.REC_PARAM
+			,C.REC_DATE_EXPIRE
+			,A.COUNTER
+		FROM MB_TASK_QUEUE A
+		JOIN MB_USER_INFORMATION B ON A.USER_ID = B.USER_ID
+		JOIN MB_TASK C ON A.TASK_ID = C.TASK_ID
+		JOIN MB_MULTISOF_TRANSACTION D ON C.REL_REF_NO = D.REF_NO
+		WHERE 
+			A.STATUS = 1
+			AND B.STATUS = 4
+			AND C.MAIN_FLAG = 1
+			AND C.TRANSACTION_TYPE = #{transactionType}
+		ORDER BY PRIORITY ASC, DATE_TRX ASC
+	</select>
+	
+	
+<!-- 
+	A.DATE_TRX &lt;= SYSDATE >>> Only retrieve child task from mb_task_queue that has date_trx less than current time (to minute precision)
+	AND TQ.COUNTER &lt; #{maxRetry} >>> only retrieve child task that has value of counter less than maxRetry configuration
+	<if test="counter != 0"> AND A.COUNTER = #{counter} </if>   >>> If parent task's counter is larger bigger than 0, only select child that has same counter value
+ -->
+	<select id="retrieveMultiSofChildrenByParent" resultMap="taskQueueResult">
+		SELECT A.TASK_ID
+			,A.DATE_TRX
+			,A.USER_ID
+			,A.PRIORITY
+			,A.STATUS
+			,C.TRANSACTION_TYPE
+			,C.REL_REF_NO
+			,C.EXECUTION_TYPE
+			,C.REC_MODE
+			,C.REC_PARAM
+			,C.REC_DATE_EXPIRE
+			,A.COUNTER
+		FROM MB_TASK_QUEUE A
+		JOIN MB_USER_INFORMATION B ON A.USER_ID = B.USER_ID
+		JOIN MB_TASK C ON A.TASK_ID = C.TASK_ID
+		JOIN MB_MULTISOF_TRANSACTION D ON C.REL_REF_NO = D.REF_REF_NO
+		WHERE 
+			A.DATE_TRX &lt;= SYSDATE
+			AND ( A.STATUS = 0 OR A.STATUS = 13 )
+			AND A.COUNTER &lt;= #{maxRetry}
+			AND B.STATUS = 4
+			AND C.MAIN_FLAG = 0
+			AND D.REF_NO = #{parentRefNo}
+			<if test="counter != 0">
+				AND A.COUNTER = #{counter}
+			</if>
+			<if test="dateTrx != null">
+				AND A.DATE_TRX &lt; #{dateTrx, jdbcType=TIMESTAMP, javaType=java.util.Date}
+				AND TRUNC(A.DATE_TRX) = TRUNC(#{dateTrx, jdbcType=TIMESTAMP, javaType=java.util.Date})
+			</if>
+		ORDER BY PRIORITY ASC, DATE_TRX ASC
+	</select>
+</mapper>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.escrowtransfer.EtMultiSofTransactionDao">
+
+	<resultMap id="mstResult" type="com.adidata.mb.entities.MbMultiSofTransaction">
+		<result property="refNo" column="REF_NO" />
+		<result property="refRefNo" column="REF_REF_NO" />
+		<result property="refTransactionType" column="REF_TRANSACTION_TYPE" />
+        <result property="account.accountNo" column="FROM_ACCOUNT_NO" />
+		<result property="toAccountNo" column="TO_ACCOUNT_NO" />
+        <result property="amount" column="AMOUNT" />
+    </resultMap>
+
+	<insert id="create">
+		INSERT INTO MB_MULTISOF_TRANSACTION (
+			REF_NO
+			,REF_REF_NO
+			,REF_TRANSACTION_TYPE
+		) VALUES (
+			#{refNo, jdbcType=VARCHAR}
+			,#{refRefNo, jdbcType=VARCHAR}
+			,#{refTransactionType, jdbcType=VARCHAR}
+		) 
+	</insert>
+
+	<select id="getByRefNoAndActivityType" resultMap="mstResult">
+		SELECT
+			MST.REF_NO
+			,MST.REF_REF_NO
+			,MST.REF_TRANSACTION_TYPE
+			,COALESCE(TUE.FROM_ACCOUNT_NO,TWB.FROM_ACCOUNT_NO) AS FROM_ACCOUNT_NO 
+			,COALESCE(TUE.TO_ACCOUNT_NO,TWB.TO_ACCOUNT_NO) AS TO_ACCOUNT_NO 
+			,COALESCE(TUE.AMOUNT,TWB.AMOUNT) AS AMOUNT
+		FROM MB_MULTISOF_TRANSACTION MST
+		<if test="activityType != null">
+			JOIN MB_USER_ACTIVITY UA ON MST.REF_NO=UA.REF_NO
+		</if>
+
+		LEFT JOIN MB_UE_TRANSFER_TO_BANK TUE ON MST.REF_REF_NO=TUE.REF_NO
+		<if test="activityType == null">
+			AND TUE.USER_ID = #{userId} 
+			AND TUE.STATUS_CONFIRM = '1' 
+			AND TUE.RESPONSE_CODE IN ('00', '0000')
+		</if>
+
+		LEFT JOIN MB_TRANSFER_WITHIN_BANK TWB ON MST.REF_REF_NO=TWB.REF_NO
+		<if test="activityType == null">
+			AND TWB.USER_ID = #{userId} 
+			AND TWB.STATUS_CONFIRM = '1' 
+			AND TWB.RESPONSE_CODE IN ('00', '0000')
+		</if>
+		WHERE MST.REF_NO=#{refNo}
+		<if test="activityType != null">
+			AND UA.USER_ID=#{userId}
+			AND UA.ACTIVITY_TYPE=#{activityType}
+		</if>
+	</select>
+</mapper>

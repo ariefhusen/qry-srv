@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.payment.PaymentSaveListDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.PaymentSave">
+        <id property="user.userId" column="user_id" />
+        <id property="payee.payeeCode" column="payee_code" />
+        <id property="custNo" column="customer_no" />
+        <result property="areaCode" column="area_code" />
+        <result property="custName" column="customer_name" />
+	    <result property="alias" column="alias" />
+	    <result property="dateLastModified" column="date_last_modified" />
+		<result property="payee.nameE" column="name_e" />
+		<result property="payee.nameI" column="name_i" />
+		<result property="payee.parent" column="parent" />
+    </resultMap>
+	
+	<select id="getPaymentSaveList" parameterType="string" resultMap="result">
+		SELECT bps.user_id,
+  			bps.payee_code,
+  			bps.customer_no,
+ 			bps.customer_name,
+ 			bps.area_code,
+  			bps.alias,
+  			bps.date_last_modified,
+  			gp.name_e,
+  			gp.name_i,
+  			gp.parent
+		FROM mb_payment_save bps
+		LEFT JOIN ge_payee gp ON gp.payee_code = bps.payee_code
+		WHERE  bps.user_id = #{userId}
+	</select>
+	
+	<select id="getPaymentSaveListByType" parameterType="map" resultMap="result">
+		SELECT bps.user_id,
+  			bps.payee_code,
+  			bps.customer_no,
+ 			bps.customer_name,
+ 			bps.area_code,
+  			bps.alias,
+  			bps.date_last_modified,
+  			gp.name_e,
+  			gp.name_i,
+  			gp.parent
+		FROM mb_payment_save bps
+		LEFT JOIN ge_payee gp ON gp.payee_code = bps.payee_code
+		WHERE  bps.user_id = #{userId} AND gp.parent= #{type}
+	</select>
+	
+	
+	<select id="getByUserIdAndCustNo" parameterType="map" resultType="int">
+		SELECT count(1)		
+		FROM mb_payment_save
+		WHERE 
+			user_id = #{userId}
+			and customer_no = #{custNo} 			
+	</select>
+	
+	<!-- ada kemungkinan custName berubah ?  -->
+	<update id="updatePaymentSaveList" parameterType="com.adidata.mb.entities.PaymentSave">
+		UPDATE mb_payment_save SET 
+			customer_name = #{custName}, alias = #{alias}, 
+			payee_code = #{payee.payeeCode}, date_last_modified = SYSDATE
+		WHERE user_id = #{user.userId} AND customer_no = #{custNo}
+	</update>
+	
+	<update id="editPaymentSaveList" parameterType="com.adidata.mb.entities.PaymentSave">
+		UPDATE mb_payment_save SET alias = #{alias},date_last_modified = SYSDATE
+		WHERE user_id = #{user.userId} AND customer_no = #{custNo}
+	</update>
+	
+	<insert id="insertPaymentSaveList" parameterType="com.adidata.mb.entities.PaymentSave">
+		insert into mb_payment_save (
+			user_id,
+			payee_code,
+			customer_no,
+			area_code,
+			customer_name,
+			alias,
+			date_last_modified
+			)
+		values (
+			#{user.userId},
+			#{payee.payeeCode},
+			#{custNo},
+			#{areaCode},
+			#{custName},
+			#{alias},
+			SYSDATE
+		)
+	</insert>
+	
+	<delete id="deletePaymentSaveList" parameterType="map">
+		DELETE FROM mb_payment_save WHERE user_id = #{userId} AND customer_no = #{custNo}
+	</delete>
+	
+	<delete id="deleteAllPaymentSaveList" parameterType="map">
+		DELETE FROM mb_payment_save WHERE user_id = #{userId}
+	</delete>
+	
+</mapper>

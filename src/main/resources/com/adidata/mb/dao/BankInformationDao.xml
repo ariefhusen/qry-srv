@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.BankInformationDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.BankInformation">
+        <id property="informationId" column="information_id" />
+        <result property="nameE" column="name_e" />
+        <result property="nameI" column="name_i" />
+        <result property="descriptionE" column="description_e" />
+        <result property="descriptionI" column="description_i" />    
+    </resultMap>
+	
+	<select id="getBankInformation" parameterType="int" resultMap="result">
+		SELECT information_id, name_e, name_i, description_e, description_i
+		FROM ge_bank_information
+		WHERE status = 1 and information_type = #{informationType}
+	</select>
+	
+	<select id="getById" parameterType="int" resultMap="result">
+		SELECT information_id, name_e, name_i, description_e, description_i
+		FROM ge_bank_information where information_id = #{informationId}
+	</select>
+	
+</mapper>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.MbAccountInformationDao">
+	
+	<resultMap id="result" type="com.adidata.mb.entities.MbAccountInformation">
+        <id property="userId" column="user_id" />
+        <id property="accountNo" column="account_no" />
+        <result property="accountType" column="account_type" />
+        <result property="dateInserted" column="date_inserted" />        
+        <result property="name" column="name" />  
+        <result property="product.productCode" column="product_code" />
+        <result property="product.name" column="product_name" />
+        <result property="product.shortName" column="product_short_name" />
+        <result property="currency.currencyCode" column="currency_code" />
+        <result property="currency.isoCurrencyId" column="iso_currency_id" />
+        <result property="currency.name" column="currency_name" />
+    </resultMap>
+    
+    <!-- get active and inactive account -->
+    <select id="getAllAccountInformation" parameterType="string" resultMap="result">
+		SELECT 
+			ai.user_id, ai.account_no, ai.account_type, ai.product_code, ai.name , ai.date_inserted,
+			p.currency_code, p.name as product_name, p.short_name as product_short_name, 
+			c.iso_currency_id, c.name as currency_name
+		FROM mb_account_information ai
+		LEFT JOIN ge_product p on p.product_code = ai.product_code and p.currency_code = ai.currency_code
+		LEFT JOIN ge_currency c on c.currency_code = p.currency_code
+		WHERE ai.user_id = #{userId}
+	</select>
+	
+	<!-- get active account -->
+    <select id="getAccountInformation" parameterType="string" resultMap="result">
+		SELECT 
+			ai.user_id, ai.account_no, ai.account_type, ai.product_code, ai.name , ai.date_inserted,
+			p.currency_code, p.name as product_name, p.short_name as product_short_name, 
+			c.iso_currency_id, c.name as currency_name
+		FROM mb_account_information ai
+		LEFT JOIN ge_product p on p.product_code = ai.product_code and p.currency_code = ai.currency_code
+		LEFT JOIN ge_currency c on c.currency_code = p.currency_code
+		WHERE ai.user_id = #{userId}
+			AND ai.status = 1
+	</select>
+	
+	<select id="getByUserIdAndCurrencyCode" parameterType="map" resultMap="result">
+		SELECT 
+			ai.user_id, ai.account_no, ai.account_type, ai.product_code, ai.name , ai.date_inserted,
+			p.currency_code, p.name as product_name, p.short_name as product_short_name, p.service_code as product_service_code,
+			c.iso_currency_id, c.name as currency_name
+		FROM mb_account_information ai
+		LEFT JOIN ge_product p on p.product_code = ai.product_code and p.currency_code = ai.currency_code
+		LEFT JOIN ge_currency c on c.currency_code = p.currency_code
+		WHERE ai.user_id = #{userId} 
+			AND p.currency_code = #{currencyCode}
+			AND ai.status = 1
+	</select>
+	
+	<select id="getByUserIdAndAccountNo" parameterType="map" resultMap="result">
+		SELECT 
+			ai.user_id, ai.account_no, ai.account_type, ai.product_code, ai.name , ai.date_inserted,
+			p.currency_code, p.name as product_name, p.short_name as product_short_name, 
+			c.iso_currency_id, c.name as currency_name
+		FROM mb_account_information ai
+		LEFT JOIN ge_product p on p.product_code = ai.product_code and p.currency_code = ai.currency_code
+		LEFT JOIN ge_currency c on c.currency_code = p.currency_code
+		WHERE ai.user_id = #{userId} 
+			AND ai.account_no = #{accountNo}
+			AND ai.status = 1
+	</select>
+	
+	<select id="getAccProductByUserIdAndAccNo" parameterType="map" resultMap="result">
+		SELECT 
+			ai.product_code, ai.name , p.name as product_name, p.short_name as product_short_name
+		FROM mb_account_information ai
+		JOIN ge_product p on p.product_code = ai.product_code and p.currency_code = ai.currency_code
+		WHERE ai.user_id = #{userId} 
+			AND ai.account_no = #{accountNo}
+			AND ai.status = 1
+	</select>
+	
+	<select id="getTotalByUserIdAndAccountNo" parameterType="map" resultType="int">
+		SELECT count(1) FROM mb_account_information WHERE user_id = #{userId} and account_no = #{accountNo} and status = 1
+	</select>
+	
+	<insert id="insertAccountInformation" parameterType="com.adidata.mb.entities.MbAccountInformation">
+		INSERT INTO mb_account_information (
+			user_id, 
+			account_no, 
+			account_type, 
+			product_code, 
+			currency_code, 
+			name, 
+			status, 
+			date_inserted) VALUES (
+			#{userId}, 
+			#{accountNo}, 
+			#{accountType}, 
+			#{product.productCode}, 
+			#{currency.currencyCode},					
+			#{name},
+			1, SYSDATE)
+	</insert>
+	
+	<update id="updateAccountInformation" parameterType="com.adidata.mb.entities.MbAccountInformation">
+		UPDATE mb_account_information SET
+			account_type = #{accountType},
+			product_code = #{product.productCode},
+			currency_code = #{currency.currencyCode},
+			name = #{name},
+			status = 1
+		WHERE
+			user_id = #{userId} and account_no = #{accountNo}	
+	</update>
+	
+	<update id="deleteAccount" parameterType="map">
+		UPDATE mb_account_information SET
+			status = 2
+		WHERE
+			user_id = #{userId} and account_no = #{accountNo}	
+	</update>
+	
+</mapper>

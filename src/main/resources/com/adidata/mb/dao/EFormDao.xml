@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.EFormDao">
+	
+	<resultMap id="form_type" type="com.adidata.mb.entities.MbEFormType">
+        <id property="formTypeId" column="eForm_type_id" />
+        <result property="nameE" column="name_e" />
+        <result property="nameI" column="name_i" />
+    </resultMap>
+	
+	<insert id="insertEForm" parameterType="com.adidata.mb.entities.MbEForm">
+		insert into mb_eform
+		(
+			ref_no,
+			eform_type_id,
+			name,
+			address,
+			email,
+			hp_no,
+			date_request
+			) 
+		values (
+			#{refNo},
+			#{formType.formTypeId},
+			#{name},
+			#{address},
+			#{email},
+			#{hpNo},			
+			SYSDATE	
+			)	
+	</insert>
+	
+	<select id="getEFormType" resultMap="form_type">
+		select eform_type_id, name_e, name_i from mb_eform_type where status = 1
+	</select>
+	
+</mapper>

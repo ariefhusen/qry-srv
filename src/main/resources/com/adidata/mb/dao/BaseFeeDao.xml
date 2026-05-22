@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.BaseFeeDao">
+	
+	<resultMap id="result" type="com.adidata.mb.entities.BaseFee">
+        <id property="bfId" column="bf_id" />
+        <result property="transactionType" column="transaction_type" />
+        <result property="subTransactionType" column="sub_transaction_type" />
+        <result property="descriptionE" column="description_e" />
+        <result property="descriptionI" column="description_i" />
+        <result property="charge" column="charge" />
+    </resultMap>
+	
+	<select id="getBaseFee" parameterType="map" resultMap="result">
+		select bf_id, transaction_type, sub_transaction_type, 
+			description_e, description_i, charge
+		from mb_base_fee 
+		<where>
+			transaction_type = #{transactionType} 
+			<if test="subTransactionType != null">
+				and sub_transaction_type = #{subTransactionType}
+			</if>
+		</where>
+	</select>
+	
+	<select id="getBaseFeeByMethod" parameterType="map" resultMap="result">
+		select bf.bf_id, bf.transaction_type, bf.sub_transaction_type, 
+			bf.description_e, bf.description_i, bf.charge
+		from mb_activity_method am
+		left join mb_activity_type act on act.activity_type = am.activity_type
+		right join mb_base_fee bf on bf.transaction_type = act.transaction_type
+		<where>
+			am.method = #{activityMethod} 
+			<if test="subTransactionType != null">
+				and bf.sub_transaction_type = #{subTransactionType}
+			</if>
+			<if test="subTransactionType == null">
+				and bf.sub_transaction_type IS NULL
+			</if>
+		</where>
+	</select>
+	
+</mapper>

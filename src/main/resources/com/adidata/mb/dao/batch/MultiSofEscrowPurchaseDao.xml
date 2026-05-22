@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.batch.MultiSofEscrowPurchaseDao">
+
+    <resultMap id="trfResult" type="com.adidata.mb.entities.MbPurchase">
+		<id property="refNo" column="TRF_REF_NO" />
+		<result property="transactionType" column="REF_TRANSACTION_TYPE" />
+		<result property="user.userId" column="USER_ID" />
+		<result property="account.userId" column="USER_ID" />
+		<result property="account.accountNo" column="FROM_ACCOUNT_NO" />
+		<result property="customerNo" column="CUSTOMER_NO" />
+		<result property="nominal" column="nominal" />
+		<result property="datePurchase" column="DATE_PURCHASE" />
+    </resultMap>
+
+	<resultMap id="msfTrxResult" type="com.adidata.mb.entities.MbMultiSofEscrowPurchase">
+		<id property="refNo" column="REF_NO" />
+        <result property="user.userId" column="USER_ID" />
+		<result property="fromAccountNo" column="FROM_ACCOUNT_NO" />
+        <result property="payee.payeeCode" column="PAYEE_CODE" />
+        <result property="payeeProduct.payeeProductCode" column="payee_product_code" />
+		<result property="customerNo" column="CUSTOMER_NO" />
+		<result property="nominal" column="NOMINAL" />
+		<result property="serialNo" column="serial_no" />
+        <result property="customerName" column="customer_name" />
+        <result property="tarifDaya" column="tarif_daya" />
+        <result property="totalPayment" column="total_payment" />
+        <result property="noMeter" column="meter_no" />
+        <result property="kwh" column="kwh" />
+        <result property="token" column="token" />
+        <result property="transactionId" column="transaction_id" />
+        <result property="billRefNo" column="bill_ref_no" />
+        <result property="purchaseType" column="purchase_type" />
+        <result property="datePurchase" column="date_purchase" />
+        <result property="statusConfirm" column="status_confirm" />
+        <result property="responseCode" column="response_code" />
+        <result property="adminFee" column="admin_fee" />
+        <result property="metadata" column="metadata" />
+        <result property="cashback" column="cashback" />        
+        <result property="retrievalRefNo" column="retrieval_ref_no" />
+        <result property="accessToken" column="ACCESS_TOKEN" />
+        <result property="description" column="description" />
+        <result property="lang" column="LANG_TRX" />
+	</resultMap>
+
+	<resultMap id="taskResult" type="com.adidata.mb.entities.MbMultiSofEscrowPurchase">
+		<id property="taskId" column="TASK_ID" />
+		<result property="dateCreate" column="DATE_CREATE" />
+		<result property="executionType" column="EXECUTION_TYPE" />
+		<result property="transactionType" column="TRANSACTION_TYPE" />
+		<result property="taskStatus" column="STATUS" />
+		<result property="dateTrx" column="DATE_TRX" />
+		<result property="recMode" column="REC_MODE" />
+		<result property="recParam" column="REC_PARAM" />
+		<result property="recDateInitiate" column="REC_DATE_INITIATE" />
+		<result property="recDateExpire" column="REC_DATE_EXPIRE" />
+        <result property="user.userId" column="USER_ID" />
+        <result property="user.hpNo" column="HP_NO" />
+        <result property="user.name" column="NAME" />
+        <result property="user.email" column="EMAIL" />
+        <result property="user.lang" column="LANG" />
+        <result property="account.accountNo" column="FROM_ACCOUNT_NO" />
+        <result property="fromAccountNo" column="FROM_ACCOUNT_NO" />
+        <result property="customerNo" column="CUSTOMER_NO" />
+        <result property="payee.payeeCode" column="PAYEE_CODE" />
+        <result property="payeeProduct.payeeProductCode" column="payee_product_code" />
+        <result property="customerName" column="CUSTOMER_NAME" />
+        <result property="nominal" column="NOMINAL" />
+        <result property="adminFee" column="ADMIN_FEE" />
+        <result property="totalPayment" column="TOTAL_PAYMENT" />
+        <result property="retrievalRefNo" column="RETRIEVAL_REF_NO" />
+        <result property="metadata" column="METADATA" />
+        <result property="lang" column="LANG_TRX" />
+         <result property="description" column="description" />
+    </resultMap>
+
+	<insert id="insertPurchase">
+		insert into mb_multisof_escrow_purchase  
+		(
+			ref_no,
+			user_id,
+			from_account_no,
+			payee_code,
+			payee_product_code,
+			customer_no,
+			nominal,
+			serial_no,
+			customer_name,
+			tarif_daya,
+			total_payment,	
+			meter_no,	
+			kwh,
+			token,	
+			transaction_id,	
+			bill_ref_no,	
+			purchase_type,	
+			date_purchase,		
+			status_confirm,
+			response_code,
+			admin_fee,
+			metadata,
+			cashback,
+			retrieval_ref_no,
+			access_token,
+			description
+			) 
+		values (
+			#{refNo, jdbcType=VARCHAR},
+			#{user.userId, jdbcType=VARCHAR},
+			#{account.accountNo, jdbcType=VARCHAR},
+			#{payee.payeeCode, jdbcType=VARCHAR},
+			#{payeeProduct.payeeProductCode,jdbcType=VARCHAR},
+			#{customerNo, jdbcType=VARCHAR},
+			#{nominal, jdbcType=VARCHAR},
+			#{serialNo, jdbcType=VARCHAR},
+			#{customerName, jdbcType=VARCHAR},
+			#{tarifDaya, jdbcType=VARCHAR},
+			#{totalPayment, jdbcType=VARCHAR},
+			#{noMeter, jdbcType=VARCHAR},
+			#{kwh, jdbcType=VARCHAR},
+			#{token, jdbcType=VARCHAR},
+			#{transactionId, jdbcType=VARCHAR},
+			#{billRefNo, jdbcType=VARCHAR},
+			#{purchaseType, jdbcType=VARCHAR},
+			SYSDATE,			
+			#{statusConfirm, jdbcType=VARCHAR},
+			#{responseCode, jdbcType=VARCHAR},
+			#{adminFee},
+			#{metadata, jdbcType=VARCHAR},
+			#{cashback, jdbcType=VARCHAR},
+			#{retrievalRefNo, jdbcType=VARCHAR},
+			#{accessToken, jdbcType=VARCHAR},
+			#{description, jdbcType=VARCHAR}
+			)	
+	</insert>
+	
+	<select id="getTransaction" resultMap="msfTrxResult">
+		SELECT
+			REF_NO
+			,USER_ID
+			,FROM_ACCOUNT_NO
+			,CUSTOMER_NO
+			,CUSTOMER_NAME
+			,PAYEE_CODE
+			,PAYEE_PRODUCT_CODE
+			,CUSTOMER_NO
+			,NOMINAL
+			,SERIAL_NO
+			,CUSTOMER_NAME
+			,TARIF_DAYA
+			,TOTAL_PAYMENT
+			,METER_NO
+			,KWH
+			,TOKEN
+			,TRANSACTION_ID
+			,BILL_REF_NO
+			,PURCHASE_TYPE
+			,DATE_PURCHASE
+			,STATUS_CONFIRM
+			,RESPONSE_CODE
+			,ADMIN_FEE
+			,METADATA
+			,CASHBACK
+			,RETRIEVAL_REF_NO
+			,ACCESS_TOKEN
+			,DESCRIPTION
+			,LANG
+		FROM MB_MULTISOF_ESCROW_PURCHASE
+		WHERE REF_NO=#{refNo}
+	</select>
+
+	<update id="updatePurchase">
+		UPDATE MB_MULTISOF_ESCROW_PURCHASE
+		SET
+			DATE_PURCHASE = #{datePurchase}
+			,STATUS_CONFIRM = #{statusConfirm}
+			,RESPONSE_CODE = #{responseCode}
+			,RETRIEVAL_REF_NO = #{retrievalRefNo, jdbcType=VARCHAR}
+			<if test="metadata!=null">
+			
+			,METADATA = #{metadata, jdbcType=VARCHAR}
+			
+			</if>
+		WHERE REF_NO=#{refNo}
+	</update>
+
+	<insert id="insertPurchaseTemp">
+		insert into mb_multisof_escrow_purchase_temp
+		(
+			ref_no,
+			user_id,
+			from_account_no,
+			payee_code,
+			payee_product_code,
+			customer_no,
+			nominal,
+			serial_no,
+			customer_name,
+			tarif_daya,
+			total_payment,	
+			meter_no,	
+			kwh,
+			token,	
+			transaction_id,	
+			bill_ref_no,	
+			purchase_type,	
+			date_purchase,		
+			status_confirm,
+			response_code,
+			admin_fee,
+			metadata,
+			cashback,
+			retrieval_ref_no
+			) 
+		values (
+			#{refNo, jdbcType=VARCHAR},
+			#{user.userId, jdbcType=VARCHAR},
+			#{account.accountNo, jdbcType=VARCHAR},
+			#{payee.payeeCode, jdbcType=VARCHAR},
+			#{payeeProduct.payeeProductCode,jdbcType=VARCHAR},
+			#{customerNo, jdbcType=VARCHAR},
+			#{nominal, jdbcType=VARCHAR},
+			#{serialNo, jdbcType=VARCHAR},
+			#{customerName, jdbcType=VARCHAR},
+			#{tarifDaya, jdbcType=VARCHAR},
+			#{totalPayment, jdbcType=VARCHAR},
+			#{noMeter, jdbcType=VARCHAR},
+			#{kwh, jdbcType=VARCHAR},
+			#{token, jdbcType=VARCHAR},
+			#{transactionId, jdbcType=VARCHAR},
+			#{billRefNo, jdbcType=VARCHAR},
+			#{purchaseType, jdbcType=VARCHAR},
+			SYSDATE,			
+			#{statusConfirm, jdbcType=VARCHAR},
+			#{responseCode, jdbcType=VARCHAR},
+			#{adminFee},
+			#{metadata, jdbcType=VARCHAR},
+			#{cashback, jdbcType=VARCHAR},
+			#{retrievalRefNo, jdbcType=VARCHAR}
+			)	
+	</insert>
+	
+	<insert id="insertTask">
+		INSERT INTO MB_TASK_MULTISOF_ESCROW_PURCHASE (
+			TASK_ID
+			,USER_ID
+			,FROM_ACCOUNT_NO
+			,CUSTOMER_NO
+			,PAYEE_CODE
+			,CUSTOMER_NAME
+			,NOMINAL
+			,ADMIN_FEE
+			,TOTAL_PAYMENT
+			,PURCHASE_TYPE
+			,METADATA
+			,RETRIEVAL_REF_NO
+			,PAYEE_PRODUCT_CODE
+		) VALUES (
+			#{taskId}
+			,#{user.userId}
+			,#{fromAccountNo}
+			,#{customerNo}
+			,#{payeeCode}
+			,#{customerName}
+			,#{nominal}
+			,#{adminFee}
+			,#{totalPayment}
+			,#{purchaseType}
+			,#{metadata}
+			,#{retrievalRefNo}
+			,#{payeeProduct.payeeProductCode}
+		)
+	</insert>
+	
+	<select id="getDetailTaskForExec" resultMap="taskResult">
+		SELECT T.TASK_ID, T.USER_ID, UI.HP_NO, UI.EMAIL, UI.NAME, UI.LANG, T.DATE_CREATE, T.EXECUTION_TYPE,
+			T.TRANSACTION_TYPE, T.STATUS, T.DATE_TRX, T.REC_MODE,
+			T.REC_PARAM, T.REC_DATE_INITIATE, T.REC_DATE_EXPIRE, 
+			TW.FROM_ACCOUNT_NO, TW.CUSTOMER_NO, TW.CUSTOMER_NAME, TW.PAYEE_CODE,
+			TW.NOMINAL, TW.TOTAL_PAYMENT, TW.METADATA, TW.ADMIN_FEE, TW.RETRIEVAL_REF_NO, TW.payee_product_code, TW.LANG as LANG_TRX, tw.description
+		FROM MB_TASK T
+		JOIN MB_TASK_MULTISOF_ESCROW_PURCHASE TW ON T.TASK_ID = TW.TASK_ID
+		JOIN MB_USER_INFORMATION UI ON T.USER_ID = UI.USER_ID
+		WHERE T.TASK_ID = #{taskId}
+	</select>
+
+	
+	<select id="getPayeeCodeByTaskId" resultType="string">
+		SELECT
+			PAYEE_CODE
+		FROM MB_TASK_MULTISOF_ESCROW_PURCHASE
+		WHERE TASK_ID=#{taskId}
+	</select>
+
+	
+	<update id="updateTaskPaymentAmount" parameterType="com.adidata.mb.entities.MbMultiSofEscrowPurchase">
+		UPDATE MB_TASK_MULTISOF_ESCROW_PURCHASE
+		SET
+			NOMINAL = #{nominal, jdbcType=NUMERIC},
+			ADMIN_FEE = #{adminFee, jdbcType=NUMERIC},
+			TOTAL_PAYMENT = #{totalPayment, jdbcType=NUMERIC}
+		WHERE TASK_ID=#{taskId} AND USER_ID = #{user.userId}
+	</update>
+	
+</mapper>

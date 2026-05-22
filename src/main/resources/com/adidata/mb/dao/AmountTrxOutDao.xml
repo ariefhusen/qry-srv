@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.AmountTrxOutDao">
+
+	<select id="getSumAmountTodayTransaction" parameterType="string" resultType="java.math.BigDecimal">
+		select NVL(ROUND(SUM(amount_trx),0),'0') as amount_trx
+		from mb_v_amount_out_trx
+		where user_id = #{userId}
+		and TRUNC(date_trx) = TRUNC(SYSDATE)
+	</select>
+
+</mapper>

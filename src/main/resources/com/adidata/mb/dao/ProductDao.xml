@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.ProductDao">
+
+	<resultMap id="result" type="com.adidata.mb.entities.Product">
+        <id property="productCode" column="product_code" />
+        <id property="currency.currencyCode" column="currency_code" />
+        <result property="name" column="name" />
+        <result property="shortName" column="short_name" />          
+        <result property="serviceCode" column="service_code" />
+        <result property="currency.isoCurrencyId" column="iso_currency_id" />
+    </resultMap>
+	
+	<insert id="insertProduct" parameterType="com.adidata.mb.entities.Product">
+		INSERT INTO ge_product (
+			product_code, 
+			currency_code, 
+			name, 
+			short_name) VALUES (
+			#{productCode}, 
+			#{currency.currencyCode},			
+			#{name}, 
+			#{shortName})
+	</insert>
+	
+	<select id="getByCodeAndIsoCurrency" parameterType="map" resultMap="result">
+		select p.product_code, p.currency_code, p.name, p.short_name, c.iso_currency_id 
+		from ge_product p, ge_currency c
+		where p.product_code = #{productCode}
+		and p.currency_code = c.currency_code		
+		and c.iso_currency_id = #{isoCurrencyId}
+	</select>
+	
+	<select id="getByCodeAndCurrencyCode" parameterType="map" resultMap="result">
+		select product_code, currency_code, name, short_name 
+		from ge_product
+		where product_code = #{productCode}
+		and currency_code = #{currencyCode}
+	</select>
+	
+</mapper>

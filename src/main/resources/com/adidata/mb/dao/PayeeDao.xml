@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.PayeeDao">
+
+	<resultMap id="resultpayment" type="com.adidata.mb.entities.Payee">
+        <id property="payeeCode" column="payee_code" />
+        <result property="nameE" column="name_e" />
+        <result property="nameI" column="name_i" />
+        <result property="status" column="status" />
+        <result property="parent" column="parent" />          
+        <result property="payeeType" column="payee_type" />
+        <result property="payeeValue" column="payee_value" />
+        <result property="menuId" column="menu_id" />
+    </resultMap>
+    
+	<resultMap id="resultpurchase" type="com.adidata.mb.entities.Payee">
+        <id property="payeeCode" column="payee_code" />
+        <result property="nameE" column="name_e" />
+        <result property="nameI" column="name_i" />
+        <result property="status" column="status" />
+        <result property="parent" column="parent" />          
+        <result property="payeeType" column="payee_type" />
+        <result property="payeeValue" column="payee_value" />
+        <result property="menuId" column="menu_id" />
+        <collection property="payeeProducts" resultMap="products" ofType="com.adidata.mb.entities.PayeeProduct"/>
+    </resultMap>
+    
+    <resultMap id="products" type="com.adidata.mb.entities.PayeeProduct">
+        <id property="payeeCode" column="payee_code" />
+        <id property="payeeProductCode" column="payee_product_code" />
+        <result property="nominal" column="nominal" />
+        <result property="nameE" column="gpp_name_e" />
+        <result property="nameI" column="gpp_name_i" />          
+        <result property="status" column="status" />
+    </resultMap>
+	
+	<select id="getPayeeByPayeeCode" resultMap="resultpayment">
+		SELECT payee_code, name_e, name_i, status, parent, payee_type,payee_value, menu_id FROM ge_payee
+    	WHERE status = 1 and payee_code = #{payeeCode}
+	</select>
+	
+	<select id="getPayee" resultMap="resultpayment">
+		SELECT  payee_code, name_e, name_i, status, parent, payee_type,payee_value,menu_id FROM ge_payee
+    	WHERE status = 1 and payee_type = 'BP'
+	</select>
+	
+	<select id="getPayeePaymentByType" resultMap="resultpayment" parameterType="string">
+		SELECT  payee_code, name_e, name_i, status, parent, payee_type,payee_value,menu_id FROM ge_payee
+    	WHERE status = 1 and payee_type = 'BP' and parent=#{paymentType}
+	</select>
+	
+	<select id="getPurchase" resultMap="resultpurchase">
+		SELECT  gp.payee_code, gp.name_e, gp.name_i, gp.status, gp.parent, gp.payee_type,gp.payee_value, gpp.payee_product_code, gpp.nominal, gpp.name_e gpp_name_e, gpp.name_i gpp_name_i, gpp.status,gp.menu_id FROM ge_payee gp LEFT OUTER JOIN ge_payee_products gpp
+    	ON gp.payee_code = gpp.payee_code  WHERE gp.status = 1 and gpp.status = 1 and payee_type = 'PU'
+    	
+    	ORDER BY GP.PAYEE_CODE, GPP.NOMINAL ASC
+	</select>
+	
+	<select id="getPurchaseByType" resultMap="resultpurchase" parameterType="string">
+		SELECT  gp.payee_code, gp.name_e, gp.name_i, gp.status, gp.parent, gp.payee_type,gp.payee_value, gpp.payee_product_code, gpp.nominal, gpp.name_e gpp_name_e, gpp.name_i gpp_name_i, gpp.status,gp.menu_id FROM ge_payee gp LEFT OUTER JOIN ge_payee_products gpp
+    	ON gp.payee_code = gpp.payee_code  WHERE gp.status = 1
+    	 and payee_type = 'PU' and gp.parent = #{purchaseType}
+    	 ORDER BY GP.PAYEE_CODE, GPP.NOMINAL ASC
+	</select>
+	
+	<select id="getPayeeProductByPayeeProductCode" resultMap="resultpurchase" parameterType="string">
+		SELECT  gp.payee_code, gp.name_e, gp.name_i, gp.status, gp.parent, gp.payee_type,gp.payee_value, gpp.payee_product_code, gpp.nominal, gpp.name_e gpp_name_e, gpp.name_i gpp_name_i, gpp.status,gp.menu_id FROM ge_payee gp LEFT OUTER JOIN ge_payee_products gpp
+    	ON gp.payee_code = gpp.payee_code  WHERE gp.status = 1 and gpp.status = 1 and payee_type = 'PU' and gp.PAYEE_CODE = #{payeeCode}
+    	AND PAYEE_PRODUCT_CODE = #{payeeProductCode}
+    	ORDER BY GP.PAYEE_CODE, GPP.NOMINAL ASC
+	</select>
+	
+	
+	
+	<select id="getPayeeCardless" resultMap="resultpurchase">
+			SELECT  payee_code, name_e, name_i, status, parent, payee_type,menu_id FROM GE_PAYEE
+    	WHERE status = 1 and payee_type = 'CL'
+	</select>
+	
+	<select id="getPayeeCardlessByType" resultMap="resultpurchase" parameterType="string">
+		SELECT gc.payee_code, gc.name_e, gc.name_i, gc.status, gc.parent,
+			gc.payee_type, gcp.payee_product_code, gcp.nominal, gcp.name_e gpp_name_e, gcp.name_i gpp_name_i,
+			gcp.status, gc.menu_id
+		FROM
+			GE_PAYEE gc
+		LEFT OUTER JOIN GE_PAYEE_PRODUCTS gcp ON
+			gc.payee_code = gcp.payee_code
+		WHERE
+			gc.status = 1
+			AND gc.payee_type = 'CL'
+		 	AND gc.parent = #{cardLessType}
+		ORDER BY
+			GC.PAYEE_CODE,
+			GCP.NOMINAL ASC
+	</select>
+	
+	<select id="getCardlessByPayeeCode" resultMap="resultpurchase">
+			SELECT  payee_code, name_e, name_i, status, parent, payee_type,menu_id FROM GE_PAYEE
+    		WHERE status = 1 and payee_code = #{payeeCode}
+	</select>
+	
+</mapper>

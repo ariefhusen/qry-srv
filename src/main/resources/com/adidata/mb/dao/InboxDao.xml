@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.InboxDao">
+	
+	<resultMap id="inboxResult" type="com.adidata.mb.entities.MbInbox">
+		<id property="inboxId" column="inbox_id" />
+		<result property="userId" column="user_id" />
+		<result property="enMessage" column="en_message" />
+		<result property="inMessage" column="in_message" />
+		<result property="inboxStatus" column="status" />
+		<result property="inboxDate" column="created" />
+    </resultMap>
+	
+	<insert id="insertInbox" parameterType="com.adidata.mb.entities.MbInbox">
+		insert into mb_inbox 
+		(
+			inbox_id,
+			user_id,
+			en_message, 
+			in_message,
+			status,
+			created,
+			modified
+			) 
+		values (
+			#{inboxId},
+			#{userId},
+			#{enMessage},
+			#{inMessage},
+			#{inboxStatus},
+			SYSDATE,
+			SYSDATE			
+			)	
+	</insert>
+	
+	<select id="getInbox" parameterType="String" resultMap="inboxResult">
+		select inbox_id, user_id, en_message, in_message , TO_CHAR(created,'&#37;Y-&#37;m-&#37;d &#37;H:&#37;i:&#37;f') as created
+		from mb_inbox 
+		where user_id = #{userId} and status ='N' order by created desc OFFSET 20 ROWS
+	</select>
+	
+	<delete id="updateInboxStatus" parameterType="String">
+		UPDATE mb_inbox set status = #{status}, modified =SYSDATE WHERE inbox_id = #{inboxId}
+	</delete>
+	
+	<delete id="updateInboxStatusByUserId" parameterType="String">
+		UPDATE mb_inbox set status = #{newStatus}, modified =SYSDATE WHERE user_id = #{userId} and status != #{prevStatus}
+	</delete>
+	
+	<delete id="updateInboxStatusByUserIdLimited" parameterType="String">
+		UPDATE mb_inbox set status = #{newStatus}, modified =SYSDATE WHERE user_id = #{userId} and status in (SELECT status FROM mb_inbox WHERE user_id = #{userId} AND status != #{prevStatus} order by created desc OFFSET 20 ROWS)
+	</delete>
+	
+	<delete id="deletAllInboxByUserId" parameterType="String">
+		UPDATE mb_inbox set status = #{newStatus}, modified =SYSDATE WHERE user_id = #{userId} and status = #{prevStatus}
+	</delete>
+		
+	<select id="getInboxId" resultType="long">		
+		SELECT MB_INBOX_SEQ.NEXTVAL FROM DUAL
+	</select> 
+	
+</mapper>

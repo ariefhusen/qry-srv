@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.adidata.mb.dao.GenericMapper">
+
+
+	<insert id="insertRecord">
+		INSERT INTO ${table}
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<foreach collection="data.keys" item="key">
+				${key},
+			</foreach>
+		</trim>
+		<trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+			<foreach collection="data.values" item="val">
+				#{val},
+			</foreach>
+		</trim>
+	</insert>
+
+	<select id="selectRecords" resultType="map">
+		SELECT * FROM ${table}
+		<where>
+			<foreach collection="where.keys" item="key" separator="AND">
+				${key} = #{where[${key}]}
+			</foreach>
+		</where>
+	</select>
+
+	<update id="updateRecord">
+		UPDATE ${table}
+		<set>
+			<foreach collection="data.keys" item="key" separator=",">
+				${key} = #{data[${key}]}
+			</foreach>
+		</set>
+		<where>
+			<foreach collection="where.keys" item="key" separator="AND">
+				${key} = #{where[${key}]}
+			</foreach>
+		</where>
+	</update>
+
+	<delete id="deleteRecord">
+		DELETE FROM ${table}
+		<where>
+			<foreach collection="where.keys" item="key" separator="AND">
+				${key} = #{where[${key}]}
+			</foreach>
+		</where>
+	</delete>
+
+
+	<select id="customSql" resultType="hashmap">
+		${sql}
+	</select>
+
+</mapper>
